@@ -678,7 +678,7 @@
         $('agent-guide-status').innerHTML = '<span class="w-2.5 h-2.5 rounded-full bg-emerald-500"></span> เชื่อมต่อแล้ว · ' + esc(s.osLabel || '');
       } else if (state.lnaState === 'denied') {
         banner.className = 'bg-red-50 border-b border-red-200 px-4 py-2 text-xs text-red-900';
-        $('agent-banner-text').innerHTML = '<strong>เบราว์เซอร์บล็อกการเข้าถึง Local Agent (Local Network Access = denied)</strong> — คลิกไอคอนที่แถบ address bar → เปิด “Local network access” (หรือไปที่ chrome://settings/content/localNetworkAccess) แล้วกด <button data-retry-agent class="underline font-semibold">ตรวจสอบการเชื่อมต่ออีกครั้ง</button>';
+        $('agent-banner-text').innerHTML = '<strong>เบราว์เซอร์บล็อกการเข้าถึง Local Agent (Local Network Access = denied)</strong> — ทางออกที่ง่ายที่สุด: เปิดหน้านี้ผ่าน Agent โดยตรงที่ <a class="underline font-semibold" href="http://127.0.0.1:45800/" target="_blank">http://127.0.0.1:45800/</a> หรือคลิกไอคอนที่ address bar → เปิด “Local network access” แล้วกด <button data-retry-agent class="underline font-semibold">ตรวจสอบการเชื่อมต่ออีกครั้ง</button>';
       } else {
         banner.className = 'bg-amber-50 border-b border-amber-200 px-4 py-2 text-xs text-amber-900';
         $('agent-banner-text').innerHTML = (state.lnaState === 'prompt'
@@ -1383,14 +1383,20 @@ Invoke-WebRequest "${ps1}" -OutFile "$env:USERPROFILE\\printhub-agent\\PrintHubA
 powershell -ExecutionPolicy Bypass -File "$env:USERPROFILE\\printhub-agent\\PrintHubAgent.ps1"
 
 # อยากลองก่อนไม่แก้อะไร: เพิ่ม -DryRun ต่อท้าย
-# จำกัด origin: เพิ่ม -AllowedOrigin "https://your.site"`;
+# จำกัด origin: เพิ่ม -AllowedOrigin "https://your.site"
+
+# เปิดหน้าเว็บผ่าน Agent เอง (same-origin ไม่ติด LNA): http://127.0.0.1:45800/`;
       $('cmd-macos').textContent =
 `mkdir -p ~/printhub-agent && cd ~/printhub-agent
 curl -fsSLO "${py}"
 python3 printhub_agent.py
 
+
 # อยากลองก่อนไม่แก้อะไร: python3 printhub_agent.py --dry-run
-# เปิดจากไฟล์ในเครื่อง (file://): เพิ่ม --allow-origin null`;
+# เปิดจากไฟล์ในเครื่อง (file://): เพิ่ม --allow-origin null
+
+# ทางที่ชัวร์ที่สุด: เปิดหน้าเว็บผ่าน Agent เอง (same-origin ไม่ติด CORS/LNA)
+open http://127.0.0.1:45800/`;
     }
 
     /* ---------------- Events ---------------- */

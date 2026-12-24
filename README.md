@@ -54,6 +54,10 @@ python3 printhub_agent.py
 เปิดหน้าเว็บ https://methanam.github.io/printhub-deploy/ — แบนเนอร์ด้านบนจะเปลี่ยนเป็นเขียว
 “เชื่อมต่อ Local Agent แล้ว” เอง (หน้าเว็บ poll ทุก 4 วินาที)
 
+> **ทางที่ชัวร์ที่สุด**: เปิดหน้าเว็บผ่าน Agent เองที่ **http://127.0.0.1:45800/** — Agent จะ proxy `index.html` +
+> `catalog/printers.json` จาก GitHub Pages มาเสิร์ฟ (cache ไว้ใน `~/.printhub/webcache`) จึงเป็น same-origin
+> ไม่ติด CORS และไม่ติด Local Network Access ของ Chrome เลย
+
 ### ทดลองก่อนโดยไม่แก้อะไร
 
 ```bash

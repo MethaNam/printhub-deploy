@@ -359,6 +359,61 @@ class TestHttpApi(unittest.TestCase):
         status, _ = self._req("GET", "/api/nope")
         self.assertEqual(status, 404)
 
+    def test_web_ui_root_or_404(self):
+        # หน้าเว็บต้องเปิดผ่าน agent ได้ (same-origin) — ถ้าออฟไลน์จะได้ 404 แทน
+        req = urllib.request.Request(self.BASE + "/", method="GET")
+        try:
+            with urllib.request.urlopen(req, timeout=20) as resp:
+                self.assertEqual(resp.status, 200)
+                self.assertIn("text/html", resp.headers.get("Content-Type", ""))
+                body = resp.read().decode("utf-8", "replace")
+                self.assertIn("PrintHub Deploy", body)
+        except urllib.error.HTTPError as exc:
+            self.assertEqual(exc.code, 404)
+
+
+class TestWebProxy(unittest.TestCase):
+    def test_serves_allowlisted_paths_only_and_caches(self):
+        page = b"<!doctype html><title>PrintHub test</title>"
+
+        class Upstream(BaseHTTPRequestHandler):
+            def log_message(self, *a):
+                return
+
+            def do_GET(self):
+                if self.path == "/index.html":
+                    self.send_response(200)
+                    self.send_header("Content-Length", str(len(page)))
+                    self.end_headers()
+                    self.wfile.write(page)
+                else:
+                    self.send_response(404)
+                    self.end_headers()
+
+        srv = HTTPServer(("127.0.0.1", 0), Upstream)
+        port = srv.server_address[1]
+        threading.Thread(target=srv.serve_forever, daemon=True).start()
+        tmp = tempfile.mkdtemp(prefix="printhub-web-")
+        old_up, old_cache = agent.WEB_UPSTREAM, agent.WEB_CACHE_DIR
+        agent.WEB_UPSTREAM = f"http://127.0.0.1:{port}/"
+        agent.WEB_CACHE_DIR = os.path.join(tmp, "webcache")
+        try:
+            body, ctype = agent.serve_web_file("/index.html")
+            self.assertIn(b"PrintHub test", body)
+            self.assertIn("text/html", ctype)
+            # อุปกรณ์ออฟไลน์: ยังเสิร์ฟจาก cache ได้
+            srv.shutdown()
+            srv.server_close()
+            body2, _ = agent.serve_web_file("/index.html")
+            self.assertEqual(body2, body)
+            # path นอก allowlist ต้องไม่ถูก proxy
+            self.assertIsNone(agent.serve_web_file("/etc/passwd"))
+            self.assertIsNone(agent.serve_web_file("/agent/../../secret"))
+            self.assertIsNone(agent.serve_web_file("/index.html/../index.html"))
+        finally:
+            agent.WEB_UPSTREAM, agent.WEB_CACHE_DIR = old_up, old_cache
+            shutil.rmtree(tmp, ignore_errors=True)
+
 
 if __name__ == "__main__":
     unittest.main(verbosity=2)

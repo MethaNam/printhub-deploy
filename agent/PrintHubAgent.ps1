@@ -33,6 +33,8 @@ $script:LogFile     = Join-Path $script:AppDir "logs.json"
 $script:IsDryRun   = ($DryRun.IsPresent -eq $true)
 $script:MaxUpload   = 64MB
 $script:MaxLogs     = 200
+$script:WebUpstream = "https://methanam.github.io/printhub-deploy/"
+$script:WebCache    = @{}   # path -> @{ bytes = [byte[]]; type = string; time = [datetime] }
 $script:LogLock     = New-Object System.Object
 
 if (-not (Test-Path $script:DriverDir)) { New-Item -ItemType Directory -Path $script:DriverDir -Force | Out-Null }
@@ -539,6 +541,34 @@ function Get-DriverFiles {
 }
 
 # ----------------------------------------------------------------------------
+# web ui proxy: เสิร์ฟหน้าเว็บจาก GitHub Pages ที่ http://127.0.0.1:45800/ (same-origin)
+# ----------------------------------------------------------------------------
+function Get-WebFile([string]$path) {
+  $routes = @{
+    "/"                        = @("index.html", "text/html; charset=utf-8", 300)
+    "/index.html"              = @("index.html", "text/html; charset=utf-8", 300)
+    "/catalog/printers.json"   = @("catalog/printers.json", "application/json; charset=utf-8", 120)
+    "/agent/PrintHubAgent.ps1" = @("agent/PrintHubAgent.ps1", "text/plain; charset=utf-8", 600)
+  }
+  if (-not $routes.ContainsKey($path)) { return $null }
+  $rel, $ctype, $ttl = $routes[$path]
+  $cached = $script:WebCache[$path]
+  if ($cached -and ((Get-Date) - $cached.time).TotalSeconds -lt $ttl) {
+    return [pscustomobject]@{ bytes = $cached.bytes; type = $cached.type }
+  }
+  if ($script:WebUpstream) {
+    try {
+      $resp = Invoke-WebRequest -Uri ($script:WebUpstream + $rel) -UseBasicParsing -TimeoutSec 10
+      $bytes = $resp.RawContentStream.ToArray()
+      $script:WebCache[$path] = @{ bytes = $bytes; type = $ctype; time = (Get-Date) }
+      return [pscustomobject]@{ bytes = $bytes; type = $ctype }
+    } catch { }
+  }
+  if ($cached) { return [pscustomobject]@{ bytes = $cached.bytes; type = $cached.type } }
+  return $null
+}
+
+# ----------------------------------------------------------------------------
 # HTTP (TcpListener — ไม่ต้องมีสิทธิ์จอง URL เหมือน HttpListener)
 # ----------------------------------------------------------------------------
 function Get-HeaderValue($headers, [string]$key) {
@@ -553,12 +583,12 @@ function Test-OriginAllowed([string]$origin) {
   return $false
 }
 
-function Send-HttpResponse($stream, [int]$status, [string]$jsonBody, $requestHeaders) {
+function Send-HttpResponse($stream, [int]$status, [string]$jsonBody, $requestHeaders, [byte[]]$rawBody = $null, [string]$contentType = "application/json; charset=utf-8") {
   $reason = switch ($status) { 200 { "OK" } 204 { "No Content" } 400 { "Bad Request" } 401 { "Unauthorized" } 403 { "Forbidden" } 404 { "Not Found" } default { "Error" } }
-  $bodyBytes = [System.Text.Encoding]::UTF8.GetBytes($jsonBody)
+  if ($null -ne $rawBody) { $bodyBytes = $rawBody } else { $bodyBytes = [System.Text.Encoding]::UTF8.GetBytes($jsonBody) }
   $sb = New-Object System.Text.StringBuilder
   [void]$sb.Append("HTTP/1.1 $status $reason`r`n")
-  [void]$sb.Append("Content-Type: application/json; charset=utf-8`r`n")
+  [void]$sb.Append("Content-Type: $contentType`r`n")
   [void]$sb.Append("Content-Length: $($bodyBytes.Length)`r`n")
   [void]$sb.Append("Cache-Control: no-store`r`n")
   [void]$sb.Append("Connection: close`r`n")
@@ -668,6 +698,10 @@ function Handle-Request($request) {
     }
 
     if ($method -ne "POST") {
+      $web = Get-WebFile $path
+      if ($null -ne $web) {
+        return [pscustomobject]@{ status = 200; body = ""; raw = $web.bytes; contentType = $web.type }
+      }
       return [pscustomobject]@{ status = 404; body = (ConvertTo-JsonSafe @{ ok = $false; error = "ไม่พบ endpoint" }) }
     }
 
@@ -760,7 +794,9 @@ try {
       $request = Read-HttpRequest $stream
       if ($null -ne $request) {
         $response = Handle-Request $request
-        Send-HttpResponse $stream $response.status $response.body $request.headers
+        $raw = $null; $ctype = "application/json; charset=utf-8"
+        if ($response.PSObject.Properties.Name -contains "raw" -and $null -ne $response.raw) { $raw = $response.raw; $ctype = $response.contentType }
+        Send-HttpResponse $stream $response.status $response.body $request.headers $raw $ctype
       }
     } catch {
       # ไม่ให้ request เดียวทำให้ agent ดับ

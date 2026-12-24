@@ -52,6 +52,15 @@ LOG_FILE = os.path.join(APP_DIR, "logs.json")
 MAX_UPLOAD = 64 * 1024 * 1024
 MAX_LOGS = 200
 GITHUB_PAGES_ORIGIN = "https://methanam.github.io"
+WEB_UPSTREAM = "https://methanam.github.io/printhub-deploy/"
+WEB_CACHE_DIR = os.path.join(APP_DIR, "webcache")
+WEB_ROUTES = {
+    "/": ("index.html", "text/html; charset=utf-8", 300),
+    "/index.html": ("index.html", "text/html; charset=utf-8", 300),
+    "/catalog/printers.json": ("catalog/printers.json", "application/json; charset=utf-8", 120),
+    "/agent/printhub_agent.py": ("agent/printhub_agent.py", "text/x-python; charset=utf-8", 600),
+    "/agent/PrintHubAgent.ps1": ("agent/PrintHubAgent.ps1", "text/plain; charset=utf-8", 600),
+}
 DEFAULT_ORIGINS = [
     GITHUB_PAGES_ORIGIN,
     "http://localhost:8000",
@@ -952,6 +961,41 @@ def save_driver_file(filename: str, content_b64: str) -> dict:
     return {"ok": True, "file": name, "size": len(raw), "sha256": digest, "path": path}
 
 
+def serve_web_file(path: str):
+    """เสิร์ฟหน้าเว็บ/ไฟล์ประกอบจาก upstream (GitHub Pages) แบบ cache ในเครื่อง
+
+    ทำให้เปิด UI ผ่าน http://127.0.0.1:45800/ ได้ = same-origin ไม่ติด CORS / Local Network Access
+    คืน (body_bytes, content_type) หรือ None ถ้า path ไม่อยู่ในรายการที่อนุญาต
+    """
+    route = WEB_ROUTES.get(path)
+    if not route:
+        return None
+    rel_path, content_type, ttl = route
+    ensure_dirs()
+    cache_path = os.path.join(WEB_CACHE_DIR, rel_path.replace("/", "__"))
+    now = time.time()
+    try:
+        if os.path.isfile(cache_path) and now - os.path.getmtime(cache_path) < ttl:
+            with open(cache_path, "rb") as fh:
+                return fh.read(), content_type
+    except Exception:
+        pass
+    if WEB_UPSTREAM:
+        try:
+            with urllib.request.urlopen(WEB_UPSTREAM + rel_path, timeout=10) as resp:
+                data = resp.read()
+            os.makedirs(WEB_CACHE_DIR, exist_ok=True)
+            with open(cache_path, "wb") as fh:
+                fh.write(data)
+            return data, content_type
+        except Exception:
+            pass
+    if os.path.isfile(cache_path):  # ออฟไลน์: ใช้ cache เก่า
+        with open(cache_path, "rb") as fh:
+            return fh.read(), content_type
+    return None
+
+
 def list_driver_files() -> list:
     ensure_dirs()
     items = []
@@ -992,6 +1036,14 @@ class Handler(BaseHTTPRequestHandler):
                 if self.headers.get("Access-Control-Request-Private-Network") == "true":
                     self.send_header("Access-Control-Allow-Private-Network", "true")
         self.send_header("Cache-Control", "no-store")
+
+    def _send_bytes(self, status: int, body: bytes, content_type: str):
+        self.send_response(status)
+        self.send_header("Content-Type", content_type)
+        self.send_header("Content-Length", str(len(body)))
+        self._cors()
+        self.end_headers()
+        self.wfile.write(body)
 
     def _send(self, status: int, payload):
         body = json.dumps(payload, ensure_ascii=False).encode("utf-8")
@@ -1057,6 +1109,9 @@ class Handler(BaseHTTPRequestHandler):
                 return self._send(200, {"ok": True, "drivers": list_driver_files()})
             if path == "/api/logs":
                 return self._send(200, {"ok": True, "logs": load_logs()})
+            web = serve_web_file(path)
+            if web is not None:
+                return self._send_bytes(200, web[0], web[1])
             return self._send(404, {"ok": False, "error": "ไม่พบ endpoint"})
         except Exception as exc:
             return self._send(500, {"ok": False, "error": str(exc)})
@@ -1097,6 +1152,7 @@ class Handler(BaseHTTPRequestHandler):
 
 
 def main(argv=None) -> int:
+    global WEB_UPSTREAM
     parser = argparse.ArgumentParser(description="PrintHub Local Agent")
     parser.add_argument("--port", type=int, default=45800)
     parser.add_argument("--dry-run", action="store_true", help="แสดงคำสั่งที่จะรัน ไม่แก้ระบบจริง")
@@ -1105,6 +1161,8 @@ def main(argv=None) -> int:
     parser.add_argument("--allow-origin", action="append", default=[],
                         help="origin เพิ่มเติมที่อนุญาต (เช่น https://intranet.example)")
     parser.add_argument("--no-mdns", action="store_true", help="ปิด mDNS discovery")
+    parser.add_argument("--web-upstream", default=WEB_UPSTREAM,
+                        help="base URL ของหน้าเว็บที่จะให้ agent proxy ไว้เสิร์ฟที่ http://127.0.0.1:<port>/ (ค่าว่าง = ปิด)")
     parser.add_argument("--no-admin-prompt", action="store_true",
                         help="macOS: ห้ามเด้ง dialog ขอสิทธิ์ admin (จะติดตั้งได้เฉพาะคิวที่ผู้ใช้มีสิทธิ์)")
     parser.add_argument("--version", action="store_true")
@@ -1117,6 +1175,7 @@ def main(argv=None) -> int:
     CONFIG["token"] = args.token
     CONFIG["discovery_mdns"] = not args.no_mdns
     CONFIG["allow_admin_prompt"] = not args.no_admin_prompt
+    WEB_UPSTREAM = args.web_upstream or ""
     for extra in args.allow_origin:
         if extra not in CONFIG["origins"]:
             CONFIG["origins"].append(extra)
@@ -1128,6 +1187,7 @@ def main(argv=None) -> int:
     print(f"  listening : http://127.0.0.1:{args.port}")
     print(f"  dry-run   : {'ON (ไม่แก้ระบบ)' if CONFIG['dry_run'] else 'OFF (ติดตั้งจริง)'}")
     print(f"  origins   : {', '.join(CONFIG['origins'])}")
+    print(f"  web ui    : http://127.0.0.1:{args.port}/ (proxy จาก {WEB_UPSTREAM or '-'})")
     print(f"  driver dir: {DRIVER_DIR}")
     try:
         server.serve_forever()
