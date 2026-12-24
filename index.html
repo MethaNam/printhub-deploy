@@ -683,7 +683,7 @@
         banner.className = 'bg-amber-50 border-b border-amber-200 px-4 py-2 text-xs text-amber-900';
         $('agent-banner-text').innerHTML = (state.lnaState === 'prompt'
           ? '<strong>ต้องอนุญาต Local Network Access</strong> — กด “Allow” ในกล่องที่เบราว์เซอร์ถาม เพื่อให้หน้านี้คุยกับ Agent ที่ 127.0.0.1:45800 ได้'
-          : '<strong>ยังไม่ได้เชื่อมต่อ Local Agent</strong> — ดูเครื่องพิมพ์/ติดตั้งจริงต้องเปิด Agent บนเครื่องนี้ (ดูวิธีในแท็บ “คู่มือ Local Agent”)');
+          : '<strong>ยังไม่ได้เชื่อมต่อ Local Agent</strong> — เปิด Agent บนเครื่องนี้ก่อน (วิธีในแท็บ “คู่มือ Local Agent”) หรือเปิดหน้านี้ผ่าน Agent โดยตรงที่ <a class="underline font-semibold" href="http://127.0.0.1:45800/" target="_blank">http://127.0.0.1:45800/</a>');
         dot.className = 'relative inline-flex rounded-full h-2.5 w-2.5 bg-amber-500';
         ping.className = 'animate-ping absolute inline-flex h-full w-full rounded-full bg-amber-400 opacity-75';
         $('side-agent-text').textContent = 'ยังไม่ได้เชื่อมต่อ';
