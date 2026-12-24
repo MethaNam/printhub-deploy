@@ -145,17 +145,53 @@ python3 printhub_agent.py --dry-run          # หรือ PowerShell: -DryRun
 - คำสั่งทั้งหมดเรียกผ่าน argv list (ไม่ผ่าน shell) — ไม่มี command injection จากชื่อ/IP
 - ไม่มีการดาวน์โหลดไดรเวอร์จากอินเทอร์เน็ตอัตโนมัติในเวอร์ชันนี้ (กันการติดตั้งไฟล์ที่ไม่ผ่านการตรวจ)
 
-## 6. ทดสอบ
+## 6. รองรับผู้ใช้พร้อมกัน 100 คน (Capacity)
+
+สถาปัตยกรรมนี้ไม่มีเซิร์ฟเวอร์กลาง — แต่ละคนรัน Agent บนเครื่องตัวเอง (127.0.0.1) ส่วนที่แชร์กันคือหน้าเว็บ static บน GitHub Pages
+
+| ชั้น | ภาระที่ 100 ผู้ใช้พร้อมกัน | ผลทดสอบจริง (`tests/loadtest.py`) |
+|---|---|---|
+| GitHub Pages (หน้าเว็บ + CSS + catalog) | 100 users × 3 ไฟล์ = 300 req ต่อ burst (~12.8 MB) | 300/300 OK, wall 18 วิ, p50 ~3 วิ (PoP ของ GitHub Pages/Fastly ไกลจากไทย), p95 ~11 วิ |
+| GitHub Pages ซ้ำ 3 รอบ (900 req) | ~38 MB | 898/900 OK, 2 read timeout (soft limit ของ Pages — burst เดียว 100 user ผ่าน) |
+| Local Agent (Python) — static/proxy | 300 req | 300/300 OK, wall 0.17 วิ (1,719 req/s), p95 72 ms |
+| Local Agent (Python) — API (`/health`,`/api/system`,`/api/printers`) × 100 users | 300 req | 300/300 OK, wall 1.71 วิ (175 req/s), p95 1.16 วิ |
+| Local Agent (PowerShell) — `/health` × 100 users | 100 req | 100/100 OK, wall 2.06 วิ (49 req/s — ทำงานทีละ connection) |
+
+สิ่งที่แก้เพื่อรองรับ 100 คน (วัดผลก่อน/หลัง):
+
+- **listen backlog**: `socketserver` ดีฟอลต์ backlog = 5 → ยิง 100 connection พร้อมกันได้ `Connection reset by peer`
+  (เจอจาก `test_100_concurrent_requests`) → ตั้ง `AgentServer.request_queue_size = 512` (Python) และ `$listener.Start(256)` (PowerShell)
+- **เลิกใช้ Tailwind CDN**: เดิมทุกเบราว์เซอร์โหลด `cdn.tailwindcss.com` (~120 KB JS) + compile CSS ในเครื่องเอง
+  → compile ไว้ล่วงหน้าเป็น `assets/app.css` (23 KB / ~5 KB gzip) เสิร์ฟจาก Pages/agent ตรง ๆ (ไม่ต้องมี Node ตอน runtime)
+- **ฟอนต์ไม่บล็อก render**: `media="print" onload="this.media='all'"` + fallback เป็นฟอนต์ระบบถ้าเครือข่ายองค์กรบล็อก Google Fonts
+- **agent เสิร์ฟ UI เอง** (ดูข้อ 1) → ในการใช้งานจริง Pages ถูกเรียกแค่ครั้งแรก/5 นาที (มี cache TTL 300 วิที่ `~/.printhub/webcache`)
+  เพราะฉะนั้นโหลดที่ Pages จริง ≈ 100 req / 5 นาที = เบามาก
+- `index.html` ตอนนี้ ~91 KB + `app.css` 23 KB + `catalog/printers.json` 8 KB ต่อผู้ใช้ 1 คน (browser cache ต่อได้ตามปกติ)
+
+ข้อจำกัดที่ควรรู้: GitHub Pages เป็น static hosting ไม่มี SLA — ถ้าต้องรองรับมากกว่า 100 คนพร้อมกันหรือต้องการ latency ต่ำในไทย
+ให้ mirror ขึ้น CDN อื่น (Cloudflare Pages / S3+CloudFront) โดยใช้ไฟล์ชุดเดียวกัน — repo นี้ไม่ผูกกับ GitHub Pages
 
 ```bash
-# ฝั่ง Python agent (22 tests: IPP encode/parse, mDNS packet parser, HTTP API, CORS, validation, upload)
+# วัดซ้ำเองได้ (ไม่ต้องติดตั้งอะไร)
+python3 tests/loadtest.py https://methanam.github.io/printhub-deploy/ --users 100
+python3 tests/loadtest.py http://127.0.0.1:45800/ --users 100 --paths /health,/api/system,/api/printers
+```
+
+## 7. ทดสอบ
+
+```bash
+# ฝั่ง Python agent (26 tests: IPP encode/parse, mDNS packet parser, HTTP API, CORS, validation,
+# upload, web proxy/allowlist, 100 concurrent requests)
 python3 tests/test_agent.py -v
+
+# load test 100 ผู้ใช้พร้อมกัน (ดูข้อ 6)
+python3 tests/loadtest.py https://methanam.github.io/printhub-deploy/ --users 100
 
 # ฝั่ง PowerShell agent: ตรวจ IPP encoder/decoder เทียบ fixture ชุดเดียวกับ Python
 pwsh -File agent/PrintHubAgent.ps1 -SelfTest        # หรือ powershell.exe บน Windows
 ```
 
-## 7. สถานะการตรวจสอบ (ซื่อสัตย์กับสิ่งที่ยังไม่ได้ทดสอบ)
+## 8. สถานะการตรวจสอบ (ซื่อสัตย์กับสิ่งที่ยังไม่ได้ทดสอบ)
 
 ตรวจแล้วกับเครื่องจริง (macOS 27.3.1, Apple Silicon, Python 3.13 / pwsh 7):
 
@@ -171,7 +207,7 @@ pwsh -File agent/PrintHubAgent.ps1 -SelfTest        # หรือ powershell.ex
 - **การติดตั้งสำเร็จจนได้คิวพิมพ์บน macOS** — `lpadmin -m everywhere` ต้องต่อถึงเครื่องพิมพ์จริงก่อนจึงจะสร้างคิวได้ (ทดสอบได้แค่ error path)
 - **ฝั่ง Windows**: โค้ด PowerShell ผ่าน syntax check + self-test ของ IPP แล้ว แต่คำสั่ง `Add-Printer*`/`pnputil` ยังไม่ได้รันบน Windows จริง — ควรลองบนเครื่องทดสอบก่อน rollout
 
-## 8. Deploy ขึ้น GitHub Pages
+## 9. Deploy ขึ้น GitHub Pages
 
 ```bash
 gh repo create printhub-deploy --public --source . --push
