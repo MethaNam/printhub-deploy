@@ -432,8 +432,9 @@ class TestWebProxy(unittest.TestCase):
         port = srv.server_address[1]
         threading.Thread(target=srv.serve_forever, daemon=True).start()
         tmp = tempfile.mkdtemp(prefix="printhub-web-")
-        old_up, old_cache = agent.WEB_UPSTREAM, agent.WEB_CACHE_DIR
-        agent.WEB_UPSTREAM = f"http://127.0.0.1:{port}/"
+        old_ups, old_cache = list(agent.WEB_UPSTREAMS), agent.WEB_CACHE_DIR
+        # ตัวแรกตาย (พิสูจน์ fallback) → ตัวที่สองคือ fake upstream
+        agent.WEB_UPSTREAMS = ["http://127.0.0.1:1/", f"http://127.0.0.1:{port}/"]
         agent.WEB_CACHE_DIR = os.path.join(tmp, "webcache")
         try:
             body, ctype = agent.serve_web_file("/index.html")
@@ -449,7 +450,7 @@ class TestWebProxy(unittest.TestCase):
             self.assertIsNone(agent.serve_web_file("/agent/../../secret"))
             self.assertIsNone(agent.serve_web_file("/index.html/../index.html"))
         finally:
-            agent.WEB_UPSTREAM, agent.WEB_CACHE_DIR = old_up, old_cache
+            agent.WEB_UPSTREAMS, agent.WEB_CACHE_DIR = old_ups, old_cache
             shutil.rmtree(tmp, ignore_errors=True)
 
 

@@ -34,8 +34,9 @@ $script:LogFile     = Join-Path $script:AppDir "logs.json"
 $script:IsDryRun   = ($DryRun.IsPresent -eq $true)
 $script:MaxUpload   = 64MB
 $script:MaxLogs     = 200
-if (-not $WebUpstream) { $WebUpstream = "https://methanam.github.io/printhub-deploy/" }
-$script:WebUpstream = $WebUpstream
+# canonical = repo หลัก (methadevil-ux/auto-driver) → fallback = mirror เดิม
+$script:WebUpstreams = @("https://methadevil-ux.github.io/auto-driver/", "https://methanam.github.io/printhub-deploy/")
+if ($WebUpstream) { $script:WebUpstreams = @($WebUpstream) }
 $script:WebCache    = @{}   # path -> @{ bytes = [byte[]]; type = string; time = [datetime] }
 $script:LogLock     = New-Object System.Object
 
@@ -559,13 +560,13 @@ function Get-WebFile([string]$path) {
   if ($cached -and ((Get-Date) - $cached.time).TotalSeconds -lt $ttl) {
     return [pscustomobject]@{ bytes = $cached.bytes; type = $cached.type }
   }
-  if ($script:WebUpstream) {
+  foreach ($upstream in $script:WebUpstreams) {
     try {
-      $resp = Invoke-WebRequest -Uri ($script:WebUpstream + $rel) -UseBasicParsing -TimeoutSec 10
+      $resp = Invoke-WebRequest -Uri ($upstream + $rel) -UseBasicParsing -TimeoutSec 10
       $bytes = $resp.RawContentStream.ToArray()
       $script:WebCache[$path] = @{ bytes = $bytes; type = $ctype; time = (Get-Date) }
       return [pscustomobject]@{ bytes = $bytes; type = $ctype }
-    } catch { }
+    } catch { continue }
   }
   if ($cached) { return [pscustomobject]@{ bytes = $cached.bytes; type = $cached.type } }
   return $null

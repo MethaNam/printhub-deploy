@@ -52,7 +52,14 @@ LOG_FILE = os.path.join(APP_DIR, "logs.json")
 MAX_UPLOAD = 64 * 1024 * 1024
 MAX_LOGS = 200
 GITHUB_PAGES_ORIGIN = "https://methanam.github.io"
-WEB_UPSTREAM = os.environ.get("PRINTHUB_WEB_UPSTREAM") or "https://methanam.github.io/printhub-deploy/"
+# canonical = repo หลัก (methadevil-ux/auto-driver) · ตัวถัดไป = mirror ที่ยังออนไลน์
+# ถ้า canonical ยังไม่เปิด Pages จะ fallback ไป mirror ให้เอง (หรือ override ด้วย PRINTHUB_WEB_UPSTREAM)
+WEB_DEFAULT_UPSTREAMS = [
+    "https://methadevil-ux.github.io/auto-driver/",
+    "https://methanam.github.io/printhub-deploy/",
+]
+WEB_UPSTREAMS = list(WEB_DEFAULT_UPSTREAMS)
+WEB_UPSTREAM = WEB_UPSTREAMS[0]
 WEB_CACHE_DIR = os.path.join(APP_DIR, "webcache")
 WEB_ROUTES = {
     "/": ("index.html", "text/html; charset=utf-8", 300),
@@ -982,16 +989,18 @@ def serve_web_file(path: str):
                 return fh.read(), content_type
     except Exception:
         pass
-    if WEB_UPSTREAM:
+    for upstream in WEB_UPSTREAMS:
+        if not upstream:
+            continue
         try:
-            with urllib.request.urlopen(WEB_UPSTREAM + rel_path, timeout=10) as resp:
+            with urllib.request.urlopen(upstream + rel_path, timeout=10) as resp:
                 data = resp.read()
             os.makedirs(WEB_CACHE_DIR, exist_ok=True)
             with open(cache_path, "wb") as fh:
                 fh.write(data)
             return data, content_type
         except Exception:
-            pass
+            continue
     if os.path.isfile(cache_path):  # ออฟไลน์: ใช้ cache เก่า
         with open(cache_path, "rb") as fh:
             return fh.read(), content_type
@@ -1166,7 +1175,7 @@ class AgentServer(ThreadingHTTPServer):
 
 
 def main(argv=None) -> int:
-    global WEB_UPSTREAM
+    global WEB_UPSTREAM, WEB_UPSTREAMS
     parser = argparse.ArgumentParser(description="PrintHub Local Agent")
     parser.add_argument("--port", type=int, default=45800)
     parser.add_argument("--dry-run", action="store_true", help="แสดงคำสั่งที่จะรัน ไม่แก้ระบบจริง")
@@ -1175,8 +1184,8 @@ def main(argv=None) -> int:
     parser.add_argument("--allow-origin", action="append", default=[],
                         help="origin เพิ่มเติมที่อนุญาต (เช่น https://intranet.example)")
     parser.add_argument("--no-mdns", action="store_true", help="ปิด mDNS discovery")
-    parser.add_argument("--web-upstream", default=WEB_UPSTREAM,
-                        help="base URL ของหน้าเว็บที่จะให้ agent proxy ไว้เสิร์ฟที่ http://127.0.0.1:<port>/ (ค่าว่าง = ปิด)")
+    parser.add_argument("--web-upstream", default=os.environ.get("PRINTHUB_WEB_UPSTREAM", ""),
+                        help="base URL ของหน้าเว็บที่จะให้ agent proxy (ค่าว่าง = ใช้ค่าเริ่มต้น: canonical แล้ว fallback mirror · '-', = ปิด)")
     parser.add_argument("--no-admin-prompt", action="store_true",
                         help="macOS: ห้ามเด้ง dialog ขอสิทธิ์ admin (จะติดตั้งได้เฉพาะคิวที่ผู้ใช้มีสิทธิ์)")
     parser.add_argument("--version", action="store_true")
@@ -1189,7 +1198,11 @@ def main(argv=None) -> int:
     CONFIG["token"] = args.token
     CONFIG["discovery_mdns"] = not args.no_mdns
     CONFIG["allow_admin_prompt"] = not args.no_admin_prompt
-    WEB_UPSTREAM = args.web_upstream or ""
+    if args.web_upstream == "-":
+        WEB_UPSTREAMS = []
+    elif args.web_upstream:
+        WEB_UPSTREAMS = [args.web_upstream]
+    WEB_UPSTREAM = WEB_UPSTREAMS[0] if WEB_UPSTREAMS else ""
     for extra in args.allow_origin:
         if extra not in CONFIG["origins"]:
             CONFIG["origins"].append(extra)
@@ -1200,7 +1213,7 @@ def main(argv=None) -> int:
     print(f"  listening : http://127.0.0.1:{args.port}")
     print(f"  dry-run   : {'ON (ไม่แก้ระบบ)' if CONFIG['dry_run'] else 'OFF (ติดตั้งจริง)'}")
     print(f"  origins   : {', '.join(CONFIG['origins'])}")
-    print(f"  web ui    : http://127.0.0.1:{args.port}/ (proxy จาก {WEB_UPSTREAM or '-'})")
+    print(f"  web ui    : http://127.0.0.1:{args.port}/ (proxy จาก {', '.join(WEB_UPSTREAMS) if WEB_UPSTREAMS else '-'})")
     print(f"  driver dir: {DRIVER_DIR}")
     try:
         server.serve_forever()
