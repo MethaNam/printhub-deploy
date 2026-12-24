@@ -422,6 +422,8 @@
               <div id="agent-required-notice" class="hidden bg-amber-50 border border-amber-200 text-amber-900 text-xs rounded-xl p-4 leading-relaxed">
                 <strong>ยังไม่ได้เชื่อมต่อ Local Agent</strong> — เบราว์เซอร์ไม่สามารถสร้างคิวพิมพ์เองได้
                 ให้เปิด Agent (ดูแท็บ “คู่มือ Local Agent”) หรือใช้สคริปต์ในแท็บ “สคริปต์อัตโนมัติ”
+                <div class="mt-1.5">ถ้าเปิด Agent แล้วแต่ยังไม่ต่อ: Chrome 142+ ต้องกด <strong>Allow</strong> ให้หน้าเว็บเข้าถึง
+                “Local network access” (ไอคอนที่แถบ address bar)</div>
               </div>
 
               <div id="driver-plan-box" class="bg-slate-50 border border-slate-200 rounded-xl p-4 text-xs space-y-1">
@@ -556,7 +558,22 @@
       drivers: [],
       modal: null,              // { printerId, ip, name, protocol, driverless, driverName, dryRun }
       logsFromAgent: false,
+      lnaState: 'unknown',      // Local Network Access (Chrome 142+/158) : granted | prompt | denied
     };
+
+    async function refreshLnaState() {
+      try {
+        if (!navigator.permissions || !navigator.permissions.query) return 'unknown';
+        const st = await navigator.permissions.query({ name: 'local-network-access' });
+        state.lnaState = st.state;
+        if (st.onchange !== undefined) {
+          st.onchange = () => { state.lnaState = st.state; renderAgentStatus(); };
+        }
+      } catch (e) {
+        state.lnaState = 'unknown';   // เบราว์เซอร์รุ่นเก่าไม่มี permission นี้
+      }
+      return state.lnaState;
+    }
 
     const $ = (id) => document.getElementById(id);
     const esc = (s) => String(s == null ? '' : s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
@@ -587,7 +604,16 @@
       }
     }
 
-    async function pingAgent() {
+    async function pingAgent(force = false) {
+      await refreshLnaState();
+      if (state.lnaState === 'denied' && !force) {
+        // เบราว์เซอร์ปิดกั้น request ไป localhost/loopback — ไม่ต้องยิงซ้ำให้รก console
+        if (state.agent.connected) { state.agent = { connected: false, info: null, system: null, dryRun: false }; }
+        renderAgentStatus();
+        if (state.osSource === 'agent') await detectOSWithoutAgent();
+        renderOS();
+        return;
+      }
       try {
         const health = await agentFetch('/health', { method: 'GET' }, 2500);
         const sys = await agentFetch('/api/system', { method: 'GET' }, 3000);
@@ -650,9 +676,14 @@
         $('side-agent-sub').textContent = (s.hostname || '') + ' · ' + (s.localIp || '');
         $('agent-guide-status').className = 'inline-flex items-center gap-2 px-4 py-2 rounded-xl bg-emerald-50 border border-emerald-200 text-emerald-800 text-xs font-semibold shrink-0';
         $('agent-guide-status').innerHTML = '<span class="w-2.5 h-2.5 rounded-full bg-emerald-500"></span> เชื่อมต่อแล้ว · ' + esc(s.osLabel || '');
+      } else if (state.lnaState === 'denied') {
+        banner.className = 'bg-red-50 border-b border-red-200 px-4 py-2 text-xs text-red-900';
+        $('agent-banner-text').innerHTML = '<strong>เบราว์เซอร์บล็อกการเข้าถึง Local Agent (Local Network Access = denied)</strong> — คลิกไอคอนที่แถบ address bar → เปิด “Local network access” (หรือไปที่ chrome://settings/content/localNetworkAccess) แล้วกด <button data-retry-agent class="underline font-semibold">ตรวจสอบการเชื่อมต่ออีกครั้ง</button>';
       } else {
         banner.className = 'bg-amber-50 border-b border-amber-200 px-4 py-2 text-xs text-amber-900';
-        $('agent-banner-text').innerHTML = '<strong>ยังไม่ได้เชื่อมต่อ Local Agent</strong> — ดูเครื่องพิมพ์/ติดตั้งจริงต้องเปิด Agent บนเครื่องนี้ (ดูวิธีในแท็บ “คู่มือ Local Agent”)';
+        $('agent-banner-text').innerHTML = (state.lnaState === 'prompt'
+          ? '<strong>ต้องอนุญาต Local Network Access</strong> — กด “Allow” ในกล่องที่เบราว์เซอร์ถาม เพื่อให้หน้านี้คุยกับ Agent ที่ 127.0.0.1:45800 ได้'
+          : '<strong>ยังไม่ได้เชื่อมต่อ Local Agent</strong> — ดูเครื่องพิมพ์/ติดตั้งจริงต้องเปิด Agent บนเครื่องนี้ (ดูวิธีในแท็บ “คู่มือ Local Agent”)');
         dot.className = 'relative inline-flex rounded-full h-2.5 w-2.5 bg-amber-500';
         ping.className = 'animate-ping absolute inline-flex h-full w-full rounded-full bg-amber-400 opacity-75';
         $('side-agent-text').textContent = 'ยังไม่ได้เชื่อมต่อ';
@@ -1440,7 +1471,8 @@ python3 printhub_agent.py
       $('btn-copy-script').addEventListener('click', () => copyText($('script-code-output').textContent, 'คัดลอกสคริปต์แล้ว'));
       $('btn-download-script').addEventListener('click', downloadScript);
       $('btn-test-print').addEventListener('click', () => testPrint($('btn-test-print').dataset.queue));
-      $('btn-retry-agent').addEventListener('click', async () => { await pingAgent(); showToast(state.agent.connected ? 'เชื่อมต่อ Agent แล้ว' : 'ยังไม่พบ Agent ที่ 127.0.0.1:45800'); });
+      $('btn-retry-agent').addEventListener('click', retryAgent);
+      document.addEventListener('click', (e) => { if (e.target.closest('[data-retry-agent]')) retryAgent(); });
 
       // logs
       $('btn-clear-logs').addEventListener('click', clearLogs);
@@ -1480,6 +1512,14 @@ python3 printhub_agent.py
       renderAgentStatus();
       setInterval(pingAgent, 4000);
     });
+
+    async function retryAgent() {
+      state.lnaState = 'unknown';
+      await pingAgent(true);
+      showToast(state.agent.connected ? 'เชื่อมต่อ Agent แล้ว'
+        : state.lnaState === 'denied' ? 'เบราว์เซอร์ยังบล็อก Local Network Access — ต้องเปิดสิทธิ์ใน site settings ก่อน'
+        : 'ยังไม่พบ Agent ที่ 127.0.0.1:45800');
+    }
 
     async function testPrint(queue) {
       if (!state.agent.connected) { showToast('ต้องเชื่อมต่อ Agent'); return; }

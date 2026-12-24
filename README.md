@@ -127,6 +127,11 @@ python3 printhub_agent.py --dry-run          # หรือ PowerShell: -DryRun
 
 ## 5. ความปลอดภัย
 
+- **Chrome 142+/158 — Local Network Access**: เมื่อเปิดหน้าเว็บจาก GitHub Pages (https) แล้วเรียก `http://127.0.0.1:45800`
+  เบราว์เซอร์จะถามสิทธิ์ “access devices on your local network” ครั้งแรก → ต้องกด **Allow**
+  ถ้าเคยกด Block ไปแล้ว หน้าเว็บจะขึ้นแบนเนอร์แดงแจ้งทางแก้: คลิกไอคอนที่ address bar → เปิด Local network access
+  หรือไปที่ `chrome://settings/content/localNetworkAccess` แล้วกด “ตรวจสอบการเชื่อมต่ออีกครั้ง”
+  (ผลข้างเคียงที่เป็นประโยชน์: เว็บอื่นในอินเทอร์เน็ตไม่สามารถเรียก Agent ของคุณได้ ถ้าไม่ได้ผ่านสิทธิ์นี้ และ agent ยังตรวจ Origin allowlist ซ้ำอีกชั้น)
 - Agent bind แค่ `127.0.0.1` — เครื่องอื่นในวงมองไม่เห็น
 - **Origin allowlist**: ค่าเริ่มต้น `https://methanam.github.io` + `http://localhost:*` / `http://127.0.0.1:*`
   หน้าเว็บอื่น (หรือไฟล์ `file://` ที่ origin เป็น `null`) จะได้ 403 — ถ้าจะเปิดจาก `file://` ให้เพิ่ม `--allow-origin null`
