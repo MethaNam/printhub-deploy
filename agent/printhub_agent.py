@@ -60,6 +60,7 @@ WEB_ROUTES = {
     "/catalog/printers.json": ("catalog/printers.json", "application/json; charset=utf-8", 120),
     "/agent/printhub_agent.py": ("agent/printhub_agent.py", "text/x-python; charset=utf-8", 600),
     "/agent/PrintHubAgent.ps1": ("agent/PrintHubAgent.ps1", "text/plain; charset=utf-8", 600),
+    "/assets/app.css": ("assets/app.css", "text/css; charset=utf-8", 600),
 }
 DEFAULT_ORIGINS = [
     GITHUB_PAGES_ORIGIN,
@@ -1151,6 +1152,18 @@ class Handler(BaseHTTPRequestHandler):
             return self._send(500, {"ok": False, "error": str(exc)})
 
 
+class AgentServer(ThreadingHTTPServer):
+    """server ที่ตั้ง listen backlog ให้รับ connection พร้อมกันได้มาก ๆ
+
+    ค่า default ของ socketserver คือ backlog 5 — ถ้าเบราว์เซอร์/สคริปต์ยิงเข้ามา 100 connection
+    พร้อมกันจะโดน Connection reset (พิสูจน์ด้วย tests/test_agent.py::test_100_concurrent_requests)
+    """
+
+    daemon_threads = True
+    allow_reuse_address = True
+    request_queue_size = 512
+
+
 def main(argv=None) -> int:
     global WEB_UPSTREAM
     parser = argparse.ArgumentParser(description="PrintHub Local Agent")
@@ -1181,8 +1194,7 @@ def main(argv=None) -> int:
             CONFIG["origins"].append(extra)
 
     info = system_info()
-    server = ThreadingHTTPServer(("127.0.0.1", args.port), Handler)
-    server.daemon_threads = True
+    server = AgentServer(("127.0.0.1", args.port), Handler)
     print(f"PrintHub Local Agent v{AGENT_VERSION} — {info['osLabel']} ({info['arch']})")
     print(f"  listening : http://127.0.0.1:{args.port}")
     print(f"  dry-run   : {'ON (ไม่แก้ระบบ)' if CONFIG['dry_run'] else 'OFF (ติดตั้งจริง)'}")

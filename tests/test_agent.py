@@ -372,6 +372,34 @@ class TestHttpApi(unittest.TestCase):
             self.assertEqual(exc.code, 404)
 
 
+    def test_web_assets_css(self):
+        req = urllib.request.Request(self.BASE + "/assets/app.css", method="GET")
+        try:
+            with urllib.request.urlopen(req, timeout=20) as resp:
+                self.assertEqual(resp.status, 200)
+                self.assertIn("text/css", resp.headers.get("Content-Type", ""))
+                body = resp.read()
+                self.assertIn(b".bg-brand", body)       # utility ที่หน้าเว็บใช้
+                self.assertIn(b".animate-fade-in", body)
+        except urllib.error.HTTPError as exc:
+            self.assertEqual(exc.code, 404)             # ออฟไลน์ + ไม่มี cache
+
+    def test_100_concurrent_requests(self):
+        # พิสูจน์ว่า agent รับ 100 request พร้อมกันได้ (ThreadingHTTPServer)
+        from concurrent.futures import ThreadPoolExecutor
+        started = time.time()
+
+        def one(_):
+            status, _body = self._req("GET", "/health")
+            return status
+
+        with ThreadPoolExecutor(max_workers=100) as pool:
+            results = list(pool.map(one, range(100)))
+        elapsed = time.time() - started
+        self.assertEqual(results.count(200), 100)
+        self.assertLess(elapsed, 15, f"100 concurrent requests ใช้เวลา {elapsed:.1f}s")
+
+
 class TestWebProxy(unittest.TestCase):
     def test_serves_allowlisted_paths_only_and_caches(self):
         page = b"<!doctype html><title>PrintHub test</title>"

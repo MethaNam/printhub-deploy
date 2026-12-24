@@ -549,6 +549,7 @@ function Get-WebFile([string]$path) {
     "/index.html"              = @("index.html", "text/html; charset=utf-8", 300)
     "/catalog/printers.json"   = @("catalog/printers.json", "application/json; charset=utf-8", 120)
     "/agent/PrintHubAgent.ps1" = @("agent/PrintHubAgent.ps1", "text/plain; charset=utf-8", 600)
+    "/assets/app.css"          = @("assets/app.css", "text/css; charset=utf-8", 600)
   }
   if (-not $routes.ContainsKey($path)) { return $null }
   $rel, $ctype, $ttl = $routes[$path]
@@ -783,7 +784,8 @@ Write-Host "  origins   : $($AllowedOrigin -join ', ')"
 Write-Host "  driver dir: $script:DriverDir"
 
 $listener = New-Object System.Net.Sockets.TcpListener([System.Net.IPAddress]::Loopback, $Port)
-$listener.Start()
+# backlog 256: กัน connection ถูก reset ถ้ามีหลาย request เข้ามาพร้อมกัน (ค่าดีฟอลต์ของ OS เล็ก)
+$listener.Start(256)
 try {
   while ($true) {
     $client = $listener.AcceptTcpClient()
