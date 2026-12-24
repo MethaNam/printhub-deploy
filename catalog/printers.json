@@ -1,0 +1,264 @@
+{
+  "schema": 1,
+  "updated": "2026-12-24",
+  "notes": "match = ชื่อรุ่นที่ตรวจพบจาก IPP (printer-make-and-model) หรือ mDNS TXT ty= ที่จะถูก map เข้ากับรุ่นนี้ (เทียบแบบไม่สนตัวพิมพ์เล็ก/ใหญ่ และช่องว่าง). package = แพ็กเกจไดรเวอร์ของผู้ผลิต (ไม่บังคับ) ต้องมี url + sha256 จริงเท่านั้น ห้ามใส่ URL ที่ยังไม่ได้ตรวจสอบ",
+  "printers": [
+    {
+      "id": "generic-ipp",
+      "brand": "Generic",
+      "model": "IPP Everywhere / AirPrint (ไดรเวอร์กลางของ OS)",
+      "type": "Laser",
+      "connections": [
+        "Network/IP"
+      ],
+      "match": [
+        "*"
+      ],
+      "driverStrategy": "driverless",
+      "driver": {
+        "windows": "Microsoft IPP Class Driver",
+        "cups": "everywhere"
+      },
+      "driverNote": "ใช้ไดรเวอร์ IPP Class Driver ที่มากับ Windows 10/11 หรือ CUPS everywhere บน macOS ไม่ต้องดาวน์โหลดอะไรเพิ่ม",
+      "package": null,
+      "osSupport": [
+        "win10-64",
+        "win11-64",
+        "mac-arm",
+        "mac-intel"
+      ]
+    },
+    {
+      "id": "hp-m404dn",
+      "brand": "HP",
+      "model": "LaserJet Pro M404dn",
+      "type": "Laser",
+      "connections": [
+        "USB",
+        "Network/IP"
+      ],
+      "match": [
+        "HP LaserJet Pro M404",
+        "HP LaserJet Pro M404dn",
+        "HP LaserJet Pro M404dw"
+      ],
+      "driverStrategy": "driverless",
+      "driver": {
+        "windows": "Microsoft IPP Class Driver",
+        "cups": "everywhere"
+      },
+      "driverNote": "รองรับ IPP Everywhere / Mopria ใช้ไดรเวอร์กลางของ OS ได้ทันที ถ้าต้องใช้ฟีเจอร์ครบ (Secure Boot, PIN) ให้เพิ่มแพ็กเกจ HP UPD ในช่อง package",
+      "package": null,
+      "osSupport": [
+        "win10-64",
+        "win11-64",
+        "mac-arm",
+        "mac-intel"
+      ]
+    },
+    {
+      "id": "canon-mf445dw",
+      "brand": "Canon",
+      "model": "imageCLASS MF445dw",
+      "type": "Laser",
+      "connections": [
+        "USB",
+        "Network/IP",
+        "Wi-Fi",
+        "AirPrint"
+      ],
+      "match": [
+        "Canon MF440 Series",
+        "Canon i-SENSYS MF440",
+        "Canon imageCLASS MF445dw",
+        "MF445dw"
+      ],
+      "driverStrategy": "driverless",
+      "driver": {
+        "windows": "Microsoft IPP Class Driver",
+        "cups": "everywhere"
+      },
+      "driverNote": "AirPrint/IPP Everywhere ใช้ไดรเวอร์กลางได้ (สั่งปริ้น/สแกนผ่านเว็บได้ ยกเว้นฟังก์ชันสแกนเนทีฟที่ต้องใช้ Canon MF Driver)",
+      "package": null,
+      "osSupport": [
+        "win10-64",
+        "win11-64",
+        "mac-arm",
+        "mac-intel"
+      ]
+    },
+    {
+      "id": "epson-l3250",
+      "brand": "Epson",
+      "model": "EcoTank L3250",
+      "type": "Inkjet",
+      "connections": [
+        "USB",
+        "Wi-Fi",
+        "AirPrint"
+      ],
+      "match": [
+        "EPSON L3250 Series",
+        "Epson EcoTank L3250",
+        "EPSON L3250"
+      ],
+      "driverStrategy": "driverless",
+      "driver": {
+        "windows": "Microsoft IPP Class Driver",
+        "cups": "everywhere"
+      },
+      "driverNote": "Wi-Fi/LAN ใช้ IPP Everywhere ได้ ถ้าเสียบ USB หรือต้องการ ink status ต้องใช้แพ็กเกจ Epson",
+      "package": null,
+      "osSupport": [
+        "win10-64",
+        "win11-64",
+        "mac-arm",
+        "mac-intel"
+      ]
+    },
+    {
+      "id": "brother-l2375dw",
+      "brand": "Brother",
+      "model": "HL-L2375DW",
+      "type": "Laser",
+      "connections": [
+        "USB",
+        "Network/IP",
+        "Wi-Fi",
+        "AirPrint"
+      ],
+      "match": [
+        "Brother HL-L2375DW series",
+        "Brother HL-L2375DW",
+        "HL-L2375DW"
+      ],
+      "driverStrategy": "driverless",
+      "driver": {
+        "windows": "Microsoft IPP Class Driver",
+        "cups": "everywhere"
+      },
+      "driverNote": "IPP Everywhere + AirPrint ใช้ไดรเวอร์กลางได้",
+      "package": null,
+      "osSupport": [
+        "win10-64",
+        "win11-64",
+        "mac-arm",
+        "mac-intel"
+      ]
+    },
+    {
+      "id": "zebra-zd220",
+      "brand": "Zebra",
+      "model": "ZD220 Thermal Label",
+      "type": "Label",
+      "connections": [
+        "USB",
+        "Network/IP"
+      ],
+      "match": [
+        "ZDesigner ZD220",
+        "Zebra ZD220",
+        "ZD220"
+      ],
+      "driverStrategy": "package",
+      "driver": {
+        "windows": "ZDesigner ZD220-203dpi ZPL",
+        "cups": "raw"
+      },
+      "driverNote": "ป้ายฉลากต้องใช้ไดรเวอร์ ZDesigner (สั่ง ZPL ตรง) — วางไฟล์ .inf ของ ZDesigner ใน driver store หรือใส่ url + sha256 ใน catalog",
+      "package": null,
+      "osSupport": [
+        "win7-32",
+        "win7-64",
+        "win10-64",
+        "win11-64"
+      ]
+    },
+    {
+      "id": "epson-tmt82iii",
+      "brand": "Epson",
+      "model": "TM-T82III Receipt POS",
+      "type": "Receipt POS",
+      "connections": [
+        "USB",
+        "Network/IP"
+      ],
+      "match": [
+        "EPSON TM-T82III",
+        "EPSON TM-T82III Receipt",
+        "TM-T82III"
+      ],
+      "driverStrategy": "package",
+      "driver": {
+        "windows": "EPSON TM-T82III Receipt",
+        "cups": "raw"
+      },
+      "driverNote": "ใบเสร็จ POS ต้องใช้ไดรเวอร์ Epson TM (หรือส่ง ESC/POS ดิบผ่าน raw 9100) — วางไฟล์ .inf ใน driver store หรือใส่ url + sha256 ใน catalog",
+      "package": null,
+      "osSupport": [
+        "win7-32",
+        "win7-64",
+        "win10-64",
+        "win11-64"
+      ]
+    },
+    {
+      "id": "ricoh-imc2000",
+      "brand": "Ricoh",
+      "model": "IM C2000",
+      "type": "Laser",
+      "connections": [
+        "Network/IP",
+        "Wi-Fi",
+        "AirPrint"
+      ],
+      "match": [
+        "RICOH IM C2000",
+        "Ricoh IM C2000",
+        "IM C2000"
+      ],
+      "driverStrategy": "driverless",
+      "driver": {
+        "windows": "Microsoft IPP Class Driver",
+        "cups": "everywhere"
+      },
+      "driverNote": "IPP Everywhere / AirPrint ใช้ไดรเวอร์กลางได้ (ฟีเจอร์ staple/finisher ต้องใช้ PCL6 driver)",
+      "package": null,
+      "osSupport": [
+        "win10-64",
+        "win11-64",
+        "mac-arm",
+        "mac-intel"
+      ]
+    },
+    {
+      "id": "kyocera-p2040dn",
+      "brand": "Kyocera",
+      "model": "ECOSYS P2040dn",
+      "type": "Laser",
+      "connections": [
+        "USB",
+        "Network/IP",
+        "AirPrint"
+      ],
+      "match": [
+        "Kyocera ECOSYS P2040dn",
+        "ECOSYS P2040dn",
+        "P2040dn"
+      ],
+      "driverStrategy": "driverless",
+      "driver": {
+        "windows": "Microsoft IPP Class Driver",
+        "cups": "everywhere"
+      },
+      "driverNote": "IPP Everywhere / AirPrint ใช้ไดรเวอร์กลางได้",
+      "package": null,
+      "osSupport": [
+        "win10-64",
+        "win11-64",
+        "mac-arm",
+        "mac-intel"
+      ]
+    }
+  ]
+}

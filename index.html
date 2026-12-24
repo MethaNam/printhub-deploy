@@ -1,0 +1,1494 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>PrintHub Deploy - ตรวจหาและติดตั้งไดรเวอร์เครื่องพิมพ์อัตโนมัติ</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Thai:wght@300;400;500;600;700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['"IBM Plex Sans Thai"', '"Inter"', 'system-ui', 'sans-serif'],
+            mono: ['"JetBrains Mono"', 'monospace'],
+          },
+          colors: { navy: '#1E293B', brand: '#2563EB', 'brand-dark': '#1D4ED8' }
+        }
+      }
+    }
+  </script>
+  <style>
+    ::-webkit-scrollbar { width: 6px; height: 6px; }
+    ::-webkit-scrollbar-track { background: #f1f5f9; }
+    ::-webkit-scrollbar-thumb { background: #cbd5e1; border-radius: 9999px; }
+    ::-webkit-scrollbar-thumb:hover { background: #94a3b8; }
+    @keyframes fadeIn { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: translateY(0); } }
+    .animate-fade-in { animation: fadeIn 0.25s ease-out forwards; }
+    .spin { animation: spin 0.9s linear infinite; }
+    @keyframes spin { to { transform: rotate(360deg); } }
+    pre.code { white-space: pre; }
+  </style>
+</head>
+<body class="bg-slate-50 text-slate-800 antialiased min-h-screen flex flex-col">
+
+  <!-- Agent status banner -->
+  <div id="agent-banner" class="bg-amber-50 border-b border-amber-200 px-4 py-2 text-xs text-amber-900">
+    <div class="max-w-7xl mx-auto flex flex-wrap items-center justify-center gap-2 text-center">
+      <span class="w-2 h-2 rounded-full bg-amber-500"></span>
+      <span id="agent-banner-text">กำลังตรวจสอบ PrintHub Local Agent บนเครื่องนี้…</span>
+      <button onclick="switchTab('agent')" class="underline font-semibold hover:text-amber-700">วิธีเปิดใช้งาน Agent</button>
+    </div>
+  </div>
+
+  <div class="flex flex-1 min-h-0">
+    <!-- Sidebar -->
+    <aside class="hidden lg:flex lg:flex-col lg:w-64 bg-navy text-slate-300 shrink-0 border-r border-slate-800">
+      <div class="h-16 flex items-center gap-3 px-6 border-b border-slate-700/60">
+        <div class="w-9 h-9 rounded-xl bg-brand flex items-center justify-center text-white shadow-lg shadow-blue-500/30">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 17h2a2 2 0 002-2v-4a2 2 0 00-2-2H5a2 2 0 00-2 2v4a2 2 0 002 2h2m2 4h6a2 2 0 002-2v-4a2 2 0 00-2-2H9a2 2 0 00-2 2v4a2 2 0 002 2zm8-12V5a2 2 0 00-2-2H9a2 2 0 00-2 2v4h10z"></path>
+          </svg>
+        </div>
+        <div>
+          <h1 class="font-bold text-white text-base leading-tight tracking-tight">PrintHub Deploy</h1>
+          <p id="side-os-label" class="text-[11px] text-slate-400">ตรวจระบบปฏิบัติการ…</p>
+        </div>
+      </div>
+
+      <nav class="flex-1 px-3 py-5 space-y-1">
+        <button data-tab="scan" class="nav-btn w-full flex items-center gap-3 px-3 py-2.5 rounded-lg text-sm font-medium transition-colors">
+          <svg class="w-5 h-5 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"></path></svg>
+          ตรวจหาเครื่องพิมพ์ (Auto)
+        </button>
+        <button data-tab="catalog" class="nav-btn w-full flex items-center gap-3 px-3 py-2.5 rounded-lg text-sm font-medium transition-colors">
+          <svg class="w-5 h-5 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2H6a2 2 0 01-2-2V6zM14 6a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2h-2a2 2 0 01-2-2V6zM4 16a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2H6a2 2 0 01-2-2v-2zM14 16a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2h-2a2 2 0 01-2-2v-2z"></path></svg>
+          คลังไดรเวอร์ (Catalog)
+        </button>
+        <button data-tab="custom" class="nav-btn w-full flex items-center gap-3 px-3 py-2.5 rounded-lg text-sm font-medium transition-colors">
+          <svg class="w-5 h-5 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4v16m8-8H4"></path></svg>
+          ติดตั้งเอง / IP / ไฟล์ไดรเวอร์
+        </button>
+        <button data-tab="logs" class="nav-btn w-full flex items-center gap-3 px-3 py-2.5 rounded-lg text-sm font-medium transition-colors">
+          <svg class="w-5 h-5 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2m-3 7h3m-3 4h3m-6-4h.01M9 16h.01"></path></svg>
+          ประวัติการติดตั้ง (Logs)
+          <span id="log-count-badge" class="ml-auto bg-slate-700 text-slate-200 text-xs px-2 py-0.5 rounded-full">0</span>
+        </button>
+        <button data-tab="agent" class="nav-btn w-full flex items-center gap-3 px-3 py-2.5 rounded-lg text-sm font-medium transition-colors">
+          <svg class="w-5 h-5 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 12h14M5 12a2 2 0 01-2-2V6a2 2 0 012-2h14a2 2 0 012 2v4a2 2 0 01-2 2M5 12a2 2 0 00-2 2v4a2 2 0 002 2h14a2 2 0 002-2v-4a2 2 0 00-2-2m-2-4h.01M17 16h.01"></path></svg>
+          คู่มือ Local Agent
+        </button>
+      </nav>
+
+      <div class="p-4 border-t border-slate-700/60">
+        <div class="bg-slate-800/80 rounded-xl p-3.5 border border-slate-700">
+          <div class="flex items-center justify-between mb-1.5">
+            <span class="text-xs font-medium text-slate-300">สถานะ Local Agent</span>
+            <span class="flex h-2.5 w-2.5 relative">
+              <span id="side-agent-ping" class="animate-ping absolute inline-flex h-full w-full rounded-full bg-amber-400 opacity-75"></span>
+              <span id="side-agent-dot" class="relative inline-flex rounded-full h-2.5 w-2.5 bg-amber-500"></span>
+            </span>
+          </div>
+          <p id="side-agent-text" class="text-[11px] text-amber-300 font-medium">กำลังตรวจสอบ…</p>
+          <p id="side-agent-sub" class="text-[10px] text-slate-400 mt-1">ต้องรัน Agent บนเครื่องนี้เพื่อติดตั้งจริง</p>
+        </div>
+      </div>
+    </aside>
+
+    <!-- Main -->
+    <div class="flex-1 flex flex-col min-w-0">
+      <header class="lg:hidden bg-navy text-white h-14 px-4 flex items-center justify-between sticky top-0 z-30 shadow-sm">
+        <div class="flex items-center gap-2.5">
+          <div class="w-8 h-8 rounded-lg bg-brand flex items-center justify-center">
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 17h2a2 2 0 002-2v-4a2 2 0 00-2-2H5a2 2 0 00-2 2v4a2 2 0 002 2h2m2 4h6a2 2 0 002-2v-4a2 2 0 00-2-2H9a2 2 0 00-2 2v4a2 2 0 002 2zm8-12V5a2 2 0 00-2-2H9a2 2 0 00-2 2v4h10z"></path></svg>
+          </div>
+          <span class="font-bold text-sm">PrintHub Deploy</span>
+        </div>
+        <select id="mobile-nav-select" class="bg-slate-800 text-xs text-white rounded-lg px-2.5 py-1.5 border border-slate-700 outline-none">
+          <option value="scan">ตรวจหาเครื่องพิมพ์</option>
+          <option value="catalog">คลังไดรเวอร์</option>
+          <option value="custom">ติดตั้งเอง / IP</option>
+          <option value="logs">ประวัติการติดตั้ง</option>
+          <option value="agent">คู่มือ Local Agent</option>
+        </select>
+      </header>
+
+      <header class="hidden lg:flex h-16 bg-white border-b border-slate-200 px-8 items-center justify-between sticky top-0 z-20">
+        <h2 id="page-title" class="text-lg font-bold text-slate-900">ตรวจหาเครื่องพิมพ์อัตโนมัติ</h2>
+        <div class="flex items-center gap-4">
+          <div id="os-detect-pill" class="flex items-center gap-2 text-xs bg-slate-100 text-slate-700 border border-slate-200 px-3 py-1.5 rounded-full font-medium">
+            <span class="w-2 h-2 rounded-full bg-slate-400"></span>
+            <span id="os-detect-text">กำลังตรวจ OS…</span>
+          </div>
+          <div class="h-8 w-8 rounded-full bg-slate-200 flex items-center justify-center text-xs font-bold text-slate-700 border border-slate-300">IT</div>
+        </div>
+      </header>
+
+      <main class="flex-1 p-4 sm:p-6 lg:p-8 max-w-7xl w-full mx-auto">
+
+        <!-- ============ VIEW: SCAN / AUTO-DETECT ============ -->
+        <section id="view-scan" class="space-y-6 animate-fade-in">
+          <div class="bg-white rounded-2xl border border-slate-200 p-5 shadow-sm">
+            <div class="flex flex-col md:flex-row md:items-start justify-between gap-4">
+              <div class="flex items-start gap-3">
+                <div class="w-10 h-10 rounded-xl bg-blue-50 text-brand flex items-center justify-center shrink-0">
+                  <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15"></path></svg>
+                </div>
+                <div>
+                  <div class="flex items-center gap-2">
+                    <h3 class="font-bold text-slate-900 text-sm">ตรวจหาเครื่องพิมพ์ในวง LAN อัตโนมัติ</h3>
+                    <span class="inline-flex items-center px-2 py-0.5 rounded text-[11px] font-semibold bg-emerald-100 text-emerald-800">IPP + mDNS + Port Scan</span>
+                  </div>
+                  <p class="text-xs text-slate-500 mt-1">
+                    Agent จะยิง <code class="font-mono">IPP Get-Printer-Attributes</code> เพื่ออ่านชื่อรุ่นจริง (printer-make-and-model) แล้วจับคู่กับคลังไดรเวอร์ให้เอง
+                    — ต้องเปิด Local Agent ก่อน
+                  </p>
+                </div>
+              </div>
+              <div class="flex flex-wrap items-end gap-2.5">
+                <div>
+                  <label class="block text-[11px] font-semibold text-slate-600 mb-1">ช่วง IP ที่จะสแกน</label>
+                  <input id="subnet-input" type="text" placeholder="172.20.1.0/24" class="w-48 px-3 py-2 border border-slate-200 rounded-lg text-sm font-mono focus:ring-2 focus:ring-brand/20 focus:border-brand outline-none">
+                </div>
+                <button id="btn-scan" class="px-5 py-2 rounded-lg bg-brand hover:bg-brand-dark text-white text-sm font-semibold shadow-sm transition-colors flex items-center gap-2">
+                  <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"></path></svg>
+                  สแกนหาเครื่องพิมพ์
+                </button>
+              </div>
+            </div>
+            <div id="scan-status" class="hidden mt-4 text-xs rounded-xl border px-4 py-2.5"></div>
+          </div>
+
+          <!-- Discovered -->
+          <div class="bg-white rounded-2xl border border-slate-200 shadow-sm overflow-hidden">
+            <div class="px-5 py-4 border-b border-slate-100 flex items-center justify-between">
+              <div>
+                <h3 class="font-bold text-slate-900 text-sm">เครื่องพิมพ์ที่พบในวง LAN</h3>
+                <p class="text-xs text-slate-500 mt-0.5">กด "ติดตั้งอัตโนมัติ" เพื่อให้ Agent สร้างคิวพิมพ์ + เลือกไดรเวอร์ให้เอง</p>
+              </div>
+              <span id="discovered-count" class="text-xs font-semibold text-slate-500">ยังไม่ได้สแกน</span>
+            </div>
+            <div id="discovered-list" class="divide-y divide-slate-100">
+              <div class="p-8 text-center text-xs text-slate-400">ยังไม่ได้สแกน — เปิด Agent แล้วกด "สแกนหาเครื่องพิมพ์"</div>
+            </div>
+          </div>
+
+          <!-- Installed -->
+          <div class="bg-white rounded-2xl border border-slate-200 shadow-sm overflow-hidden">
+            <div class="px-5 py-4 border-b border-slate-100 flex items-center justify-between">
+              <div>
+                <h3 class="font-bold text-slate-900 text-sm">เครื่องพิมพ์ที่ติดตั้งอยู่บนเครื่องนี้</h3>
+                <p class="text-xs text-slate-500 mt-0.5">อ่านจาก Print Spooler (Windows) / CUPS (macOS) โดยตรง</p>
+              </div>
+              <button id="btn-refresh-installed" class="text-xs font-medium text-brand hover:underline">รีเฟรช</button>
+            </div>
+            <div id="installed-list" class="divide-y divide-slate-100">
+              <div class="p-6 text-center text-xs text-slate-400">ยังไม่ได้เชื่อมต่อ Agent</div>
+            </div>
+          </div>
+        </section>
+
+        <!-- ============ VIEW: CATALOG ============ -->
+        <section id="view-catalog" class="hidden space-y-6 animate-fade-in">
+          <div class="bg-white rounded-2xl border border-slate-200 p-4 sm:p-5 shadow-sm">
+            <div class="flex flex-col md:flex-row md:items-center justify-between gap-4 mb-4">
+              <div>
+                <div class="flex items-center gap-2">
+                  <span class="text-xs font-medium text-slate-500">ระบบปฏิบัติการของเครื่องนี้:</span>
+                  <span id="catalog-os-badge" class="inline-flex items-center px-2 py-0.5 rounded text-[11px] font-semibold bg-emerald-100 text-emerald-800">auto</span>
+                </div>
+                <p id="catalog-os-text" class="text-sm font-bold text-slate-900 mt-0.5">กำลังตรวจสอบ…</p>
+              </div>
+              <div class="text-xs text-slate-500">ตรงเงื่อนไข <span id="printer-count" class="font-bold text-slate-900">0</span> รุ่น</div>
+            </div>
+            <div class="flex flex-wrap gap-2" id="os-pills">
+              <button data-os="all" class="os-pill px-3.5 py-1.5 rounded-lg text-xs font-medium border transition-all">ทั้งหมด</button>
+              <button data-os="win7-32" class="os-pill px-3.5 py-1.5 rounded-lg text-xs font-medium border transition-all">Windows 7 (32-bit)</button>
+              <button data-os="win7-64" class="os-pill px-3.5 py-1.5 rounded-lg text-xs font-medium border transition-all">Windows 7 (64-bit)</button>
+              <button data-os="win10-64" class="os-pill px-3.5 py-1.5 rounded-lg text-xs font-medium border transition-all">Windows 10 (64-bit)</button>
+              <button data-os="win11-64" class="os-pill px-3.5 py-1.5 rounded-lg text-xs font-medium border transition-all">Windows 11 (64-bit)</button>
+              <button data-os="mac-arm" class="os-pill px-3.5 py-1.5 rounded-lg text-xs font-medium border transition-all">macOS (Apple Silicon)</button>
+              <button data-os="mac-intel" class="os-pill px-3.5 py-1.5 rounded-lg text-xs font-medium border transition-all">macOS (Intel)</button>
+            </div>
+          </div>
+
+          <div class="flex flex-col lg:flex-row gap-3">
+            <div class="relative flex-1">
+              <svg class="w-5 h-5 text-slate-400 absolute left-3.5 top-1/2 -translate-y-1/2" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"></path></svg>
+              <input id="search-input" type="text" placeholder="ค้นหายี่ห้อ/รุ่น เช่น HP M404, L3250, Zebra…" class="w-full pl-11 pr-4 py-2.5 bg-white border border-slate-200 rounded-xl text-sm focus:outline-none focus:ring-2 focus:ring-brand/20 focus:border-brand shadow-sm">
+            </div>
+            <select id="brand-filter" class="bg-white border border-slate-200 rounded-xl px-4 py-2.5 text-sm font-medium text-slate-700 shadow-sm outline-none">
+              <option value="all">ทุกยี่ห้อ</option>
+            </select>
+            <select id="type-filter" class="bg-white border border-slate-200 rounded-xl px-4 py-2.5 text-sm font-medium text-slate-700 shadow-sm outline-none">
+              <option value="all">ทุกประเภท</option>
+              <option value="Laser">Laser</option>
+              <option value="Inkjet">Inkjet / Tank</option>
+              <option value="Label">Label / Barcode</option>
+              <option value="Receipt POS">Receipt POS</option>
+            </select>
+          </div>
+
+          <div id="printer-grid" class="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-5"></div>
+        </section>
+
+        <!-- ============ VIEW: CUSTOM ============ -->
+        <section id="view-custom" class="hidden animate-fade-in max-w-4xl mx-auto space-y-6">
+          <div class="bg-white rounded-2xl border border-slate-200 shadow-sm overflow-hidden">
+            <div class="p-6 border-b border-slate-100 bg-slate-50/60">
+              <h3 class="text-lg font-bold text-slate-900">ติดตั้งเครื่องพิมพ์แบบกำหนดเอง (Add by IP / Custom Driver)</h3>
+              <p class="text-sm text-slate-500 mt-1">สำหรับรุ่นที่ไม่มีในคลัง หรือต้องใช้ไฟล์ไดรเวอร์ของผู้ผลิต (.ppd / .inf)</p>
+            </div>
+            <form id="custom-install-form" class="p-6 space-y-5">
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                <div>
+                  <label class="block text-xs font-semibold text-slate-700 mb-1.5">ยี่ห้อ (Brand)</label>
+                  <input id="custom-brand" required placeholder="เช่น Fuji Xerox, Pantum" class="w-full px-3.5 py-2.5 border border-slate-200 rounded-xl text-sm outline-none focus:ring-2 focus:ring-brand/20 focus:border-brand">
+                </div>
+                <div>
+                  <label class="block text-xs font-semibold text-slate-700 mb-1.5">ชื่อรุ่น (Model)</label>
+                  <input id="custom-model" required placeholder="เช่น DocuPrint P225db" class="w-full px-3.5 py-2.5 border border-slate-200 rounded-xl text-sm outline-none focus:ring-2 focus:ring-brand/20 focus:border-brand">
+                </div>
+              </div>
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                <div>
+                  <label class="block text-xs font-semibold text-slate-700 mb-1.5">IP Address เครื่องพิมพ์</label>
+                  <input id="custom-ip" required value="192.168.1.120" class="w-full px-3.5 py-2.5 border border-slate-200 rounded-xl text-sm font-mono outline-none focus:ring-2 focus:ring-brand/20 focus:border-brand">
+                </div>
+                <div>
+                  <label class="block text-xs font-semibold text-slate-700 mb-1.5">ช่องทางเชื่อมต่อ</label>
+                  <select id="custom-protocol" class="w-full px-3.5 py-2.5 border border-slate-200 rounded-xl text-sm bg-white outline-none focus:ring-2 focus:ring-brand/20 focus:border-brand">
+                    <option value="ipp">IPP (แนะนำ — driverless)</option>
+                    <option value="raw">RAW / Socket 9100</option>
+                  </select>
+                </div>
+              </div>
+              <div>
+                <label class="block text-xs font-semibold text-slate-700 mb-1.5">ไฟล์ไดรเวอร์ใน driver store (ถ้ามี)</label>
+                <select id="custom-driver-file" class="w-full px-3.5 py-2.5 border border-slate-200 rounded-xl text-sm bg-white outline-none focus:ring-2 focus:ring-brand/20 focus:border-brand">
+                  <option value="">ใช้ไดรเวอร์กลางของ OS (driverless)</option>
+                </select>
+                <p class="text-[11px] text-slate-400 mt-1.5">ถ้าเลือกไฟล์ .ppd จะใช้ <code class="font-mono">lpadmin -P</code>, ถ้าเป็น .inf บน Windows จะใช้ <code class="font-mono">pnputil /add-driver</code></p>
+              </div>
+              <div class="pt-2 flex justify-end gap-3">
+                <button type="submit" class="px-6 py-2.5 rounded-xl bg-brand hover:bg-brand-dark text-white text-sm font-semibold shadow-sm transition-colors">ติดตั้งเครื่องพิมพ์นี้</button>
+              </div>
+            </form>
+          </div>
+
+          <div class="bg-white rounded-2xl border border-slate-200 shadow-sm overflow-hidden">
+            <div class="p-5 border-b border-slate-100 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+              <div>
+                <h3 class="font-bold text-slate-900 text-sm">Driver Store บนเครื่องนี้</h3>
+                <p class="text-xs text-slate-500 mt-0.5">ไฟล์จะถูกเก็บที่ <code class="font-mono">~/.printhub/drivers</code> และใช้ติดตั้งได้ทันที (ไม่มีการอัปโหลดขึ้นอินเทอร์เน็ต)</p>
+              </div>
+              <div>
+                <input type="file" id="driver-upload-input" class="hidden" accept=".inf,.ppd,.zip,.exe,.msi,.pkg,.dmg,.tar.gz,.tgz">
+                <button id="btn-upload-driver" class="px-4 py-2 rounded-xl bg-white hover:bg-slate-50 border border-slate-300 text-xs font-semibold text-slate-800">อัปโหลดไฟล์ไดรเวอร์ (.inf/.ppd)</button>
+              </div>
+            </div>
+            <div id="driver-store-list" class="divide-y divide-slate-100">
+              <div class="p-6 text-center text-xs text-slate-400">ยังไม่ได้เชื่อมต่อ Agent</div>
+            </div>
+          </div>
+        </section>
+
+        <!-- ============ VIEW: LOGS ============ -->
+        <section id="view-logs" class="hidden animate-fade-in">
+          <div class="bg-white rounded-2xl border border-slate-200 shadow-sm overflow-hidden">
+            <div class="p-5 sm:p-6 border-b border-slate-100 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+              <div>
+                <h3 class="text-lg font-bold text-slate-900">ประวัติการติดตั้ง (Installation Logs)</h3>
+                <p id="logs-source" class="text-xs text-slate-500 mt-0.5">บันทึกจาก Agent บนเครื่องนี้</p>
+              </div>
+              <button id="btn-clear-logs" class="text-xs font-medium text-red-600 hover:text-red-700 bg-red-50 hover:bg-red-100 px-3 py-1.5 rounded-lg self-start sm:self-auto">ล้างประวัติทั้งหมด</button>
+            </div>
+            <div class="overflow-x-auto">
+              <table class="w-full text-left text-sm">
+                <thead class="bg-slate-50 text-slate-600 text-xs uppercase border-b border-slate-200">
+                  <tr>
+                    <th class="py-3.5 px-5 font-semibold">วัน-เวลา</th>
+                    <th class="py-3.5 px-5 font-semibold">เครื่องพิมพ์</th>
+                    <th class="py-3.5 px-5 font-semibold">ระบบปฏิบัติการ</th>
+                    <th class="py-3.5 px-5 font-semibold">IP / การเชื่อมต่อ</th>
+                    <th class="py-3.5 px-5 font-semibold">โหมด</th>
+                    <th class="py-3.5 px-5 font-semibold text-right">สถานะ</th>
+                  </tr>
+                </thead>
+                <tbody id="logs-table-body" class="divide-y divide-slate-100"></tbody>
+              </table>
+            </div>
+          </div>
+        </section>
+
+        <!-- ============ VIEW: AGENT GUIDE ============ -->
+        <section id="view-agent" class="hidden animate-fade-in space-y-6">
+          <div class="bg-white rounded-2xl border border-slate-200 p-6 shadow-sm">
+            <div class="flex flex-col md:flex-row md:items-center justify-between gap-4 pb-6 border-b border-slate-100">
+              <div>
+                <h3 class="text-lg font-bold text-slate-900">PrintHub Local Agent — หัวใจของการติดตั้งจริง</h3>
+                <p class="text-sm text-slate-500 mt-1">เบราว์เซอร์แตะ Print Spooler / CUPS ไม่ได้ Agent คือกระบวนการเล็ก ๆ บนเครื่องนี้ที่รับคำสั่งจากหน้านี้ผ่าน <code class="font-mono">127.0.0.1:45800</code></p>
+              </div>
+              <div id="agent-guide-status" class="inline-flex items-center gap-2 px-4 py-2 rounded-xl bg-amber-50 border border-amber-200 text-amber-800 text-xs font-semibold shrink-0">
+                <span class="w-2.5 h-2.5 rounded-full bg-amber-500"></span> ยังไม่ได้เชื่อมต่อ
+              </div>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-6 py-8">
+              <div class="bg-slate-50 border border-slate-200 rounded-xl p-5 text-center relative">
+                <div class="w-12 h-12 rounded-2xl bg-blue-100 text-brand mx-auto flex items-center justify-center mb-3">
+                  <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 12a9 9 0 01-9 9m9-9a9 9 0 00-9-9m9 9H3m9 9a9 9 0 01-9-9m9 9c1.657 0 3-4.03 3-9s-1.343-9-3-9m0 18c-1.657 0-3-4.03-3-9s1.343-9 3-9m-9 9a9 9 0 019-9"></path></svg>
+                </div>
+                <h4 class="font-bold text-slate-900 text-sm">1. หน้าเว็บนี้ (GitHub Pages)</h4>
+                <p class="text-xs text-slate-500 mt-1.5">คุณเลือก/สแกนเครื่องพิมพ์ เห็นรุ่นจริงจาก IPP</p>
+              </div>
+              <div class="bg-blue-50/60 border border-blue-200 rounded-xl p-5 text-center relative">
+                <div class="w-12 h-12 rounded-2xl bg-brand text-white mx-auto flex items-center justify-center mb-3 shadow-md shadow-blue-500/20">
+                  <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 9l3 3-3 3m5 0h3M5 20h14a2 2 0 002-2V6a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z"></path></svg>
+                </div>
+                <h4 class="font-bold text-slate-900 text-sm">2. Local Agent (127.0.0.1:45800)</h4>
+                <p class="text-xs text-slate-600 mt-1.5">สแกน LAN, เลือกไดรเวอร์, สร้างคิวพิมพ์, เก็บ log</p>
+              </div>
+              <div class="bg-emerald-50/60 border border-emerald-200 rounded-xl p-5 text-center">
+                <div class="w-12 h-12 rounded-2xl bg-emerald-600 text-white mx-auto flex items-center justify-center mb-3 shadow-md shadow-emerald-500/20">
+                  <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path></svg>
+                </div>
+                <h4 class="font-bold text-slate-900 text-sm">3. Print Spooler / CUPS</h4>
+                <p class="text-xs text-slate-600 mt-1.5">Windows: <code class="font-mono">pnputil</code> + <code class="font-mono">Add-Printer</code> · macOS: <code class="font-mono">lpadmin</code></p>
+              </div>
+            </div>
+
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-5">
+              <div class="rounded-xl border border-slate-200 overflow-hidden">
+                <div class="px-5 py-3 bg-slate-50 border-b border-slate-200 flex items-center justify-between">
+                  <h5 class="font-bold text-sm text-slate-900">Windows 10/11 — PowerShell (ไม่ต้องติดตั้งอะไรเพิ่ม)</h5>
+                  <a id="dl-ps1" href="agent/PrintHubAgent.ps1" download class="text-xs font-semibold text-brand hover:underline">ดาวน์โหลด .ps1</a>
+                </div>
+                <pre id="cmd-windows" class="bg-slate-900 text-slate-100 p-4 text-xs font-mono overflow-x-auto leading-relaxed"></pre>
+                <div class="px-5 py-2.5 bg-amber-50 text-[11px] text-amber-800 border-t border-amber-100">เปิด PowerShell แบบ <strong>Run as Administrator</strong> เพื่อให้ติดตั้งไดรเวอร์/คิวพิมพ์ได้</div>
+              </div>
+              <div class="rounded-xl border border-slate-200 overflow-hidden">
+                <div class="px-5 py-3 bg-slate-50 border-b border-slate-200 flex items-center justify-between">
+                  <h5 class="font-bold text-sm text-slate-900">macOS / Linux — Python 3 (stdlib ล้วน)</h5>
+                  <a id="dl-py" href="agent/printhub_agent.py" download class="text-xs font-semibold text-brand hover:underline">ดาวน์โหลด .py</a>
+                </div>
+                <pre id="cmd-macos" class="bg-slate-900 text-slate-100 p-4 text-xs font-mono overflow-x-auto leading-relaxed"></pre>
+                <div class="px-5 py-2.5 bg-slate-50 text-[11px] text-slate-600 border-t border-slate-100"><s>sudo</s> ไม่ต้องรัน sudo — ถ้า lpadmin ต้องใช้สิทธิ์ ระบบจะเด้งหน้าต่างขอรหัสผ่านของผู้ใช้เอง</div>
+              </div>
+            </div>
+
+            <div class="mt-5 flex flex-wrap items-center gap-3">
+              <button id="btn-retry-agent" class="px-4 py-2 rounded-xl bg-brand hover:bg-brand-dark text-white text-xs font-semibold">ตรวจสอบการเชื่อมต่ออีกครั้ง</button>
+              <span class="text-[11px] text-slate-500">โหมดทดสอบ: รัน agent ด้วย <code class="font-mono">--dry-run</code> เพื่อดูคำสั่งที่จะรันโดยไม่แก้ระบบ</span>
+            </div>
+          </div>
+        </section>
+      </main>
+    </div>
+  </div>
+
+  <!-- ============ INSTALL MODAL ============ -->
+  <div id="install-modal" class="fixed inset-0 z-50 hidden">
+    <div data-close-modal class="absolute inset-0 bg-slate-900/60 backdrop-blur-sm"></div>
+    <div class="relative min-h-screen flex items-center justify-center p-4">
+      <div class="bg-white rounded-2xl shadow-2xl border border-slate-200 w-full max-w-2xl overflow-hidden animate-fade-in flex flex-col max-h-[90vh]">
+        <div class="px-6 py-4 bg-slate-50 border-b border-slate-200 flex items-center justify-between shrink-0">
+          <div class="flex items-center gap-3 min-w-0">
+            <div class="w-10 h-10 rounded-xl bg-brand/10 text-brand flex items-center justify-center shrink-0">
+              <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 17h2a2 2 0 002-2v-4a2 2 0 00-2-2H5a2 2 0 00-2 2v4a2 2 0 002 2h2m2 4h6a2 2 0 002-2v-4a2 2 0 00-2-2H9a2 2 0 00-2 2v4a2 2 0 002 2zm8-12V5a2 2 0 00-2-2H9a2 2 0 00-2 2v4h10z"></path></svg>
+            </div>
+            <div class="min-w-0">
+              <h3 id="modal-printer-title" class="font-bold text-slate-900 text-base leading-tight truncate">-</h3>
+              <p id="modal-printer-subtitle" class="text-xs text-slate-500 mt-0.5 truncate">-</p>
+            </div>
+          </div>
+          <button data-close-modal class="p-2 rounded-lg text-slate-400 hover:text-slate-600 hover:bg-slate-200/60 transition-colors">
+            <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"></path></svg>
+          </button>
+        </div>
+
+        <div class="flex border-b border-slate-200 px-6 bg-white shrink-0">
+          <button data-mtab="install" id="mtab-install" class="modal-tab-btn py-3 px-4 text-xs sm:text-sm font-semibold border-b-2 border-brand text-brand transition-colors">ติดตั้งทันที</button>
+          <button data-mtab="script" id="mtab-script" class="modal-tab-btn py-3 px-4 text-xs sm:text-sm font-medium border-b-2 border-transparent text-slate-500 hover:text-slate-800 transition-colors">สคริปต์อัตโนมัติ</button>
+        </div>
+
+        <div class="p-6 overflow-y-auto flex-1">
+          <!-- install panel -->
+          <div id="mpanel-install" class="space-y-5">
+            <div id="install-config-area" class="space-y-4">
+              <div id="agent-required-notice" class="hidden bg-amber-50 border border-amber-200 text-amber-900 text-xs rounded-xl p-4 leading-relaxed">
+                <strong>ยังไม่ได้เชื่อมต่อ Local Agent</strong> — เบราว์เซอร์ไม่สามารถสร้างคิวพิมพ์เองได้
+                ให้เปิด Agent (ดูแท็บ “คู่มือ Local Agent”) หรือใช้สคริปต์ในแท็บ “สคริปต์อัตโนมัติ”
+              </div>
+
+              <div id="driver-plan-box" class="bg-slate-50 border border-slate-200 rounded-xl p-4 text-xs space-y-1">
+                <div class="flex items-center justify-between gap-2">
+                  <span class="text-slate-500">แผนไดรเวอร์ (ตรวจอัตโนมัติ)</span>
+                  <span id="driver-plan-badge" class="px-2 py-0.5 rounded-full bg-slate-200 text-slate-700 font-semibold">-</span>
+                </div>
+                <p id="driver-plan-text" class="text-slate-700"></p>
+              </div>
+
+              <div>
+                <label class="block text-xs font-semibold text-slate-700 mb-2">ประเภทการเชื่อมต่อ</label>
+                <div class="grid grid-cols-2 gap-3">
+                  <label class="flex items-center gap-3 p-3 rounded-xl border border-slate-200 cursor-pointer hover:bg-slate-50 has-[:checked]:border-brand has-[:checked]:bg-blue-50/50 transition-all">
+                    <input type="radio" name="conn-type" value="ipp" id="conn-ipp" class="text-brand">
+                    <div>
+                      <p class="text-sm font-semibold text-slate-800">Network (IPP)</p>
+                      <p class="text-[11px] text-slate-500">ipp://ip:631/ipp/print</p>
+                    </div>
+                  </label>
+                  <label class="flex items-center gap-3 p-3 rounded-xl border border-slate-200 cursor-pointer hover:bg-slate-50 has-[:checked]:border-brand has-[:checked]:bg-blue-50/50 transition-all">
+                    <input type="radio" name="conn-type" value="raw" id="conn-raw" class="text-brand">
+                    <div>
+                      <p class="text-sm font-semibold text-slate-800">Network (RAW 9100)</p>
+                      <p class="text-[11px] text-slate-500">socket://ip:9100</p>
+                    </div>
+                  </label>
+                </div>
+              </div>
+
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                <div>
+                  <label class="block text-xs font-semibold text-slate-700 mb-1.5">IP Address เครื่องพิมพ์</label>
+                  <input id="modal-ip-input" class="w-full px-3.5 py-2 border border-slate-200 rounded-xl text-sm font-mono outline-none focus:ring-2 focus:ring-brand/20 focus:border-brand">
+                </div>
+                <div>
+                  <label class="block text-xs font-semibold text-slate-700 mb-1.5">ไฟล์ไดรเวอร์ (จาก driver store)</label>
+                  <select id="modal-driver-file" class="w-full px-3.5 py-2 border border-slate-200 rounded-xl text-sm bg-white outline-none focus:ring-2 focus:ring-brand/20 focus:border-brand">
+                    <option value="">ไดรเวอร์กลางของ OS (driverless)</option>
+                  </select>
+                </div>
+              </div>
+
+              <div>
+                <label class="block text-xs font-semibold text-slate-700 mb-1.5">ชื่อคิวที่แสดงในระบบ</label>
+                <input id="modal-display-name" class="w-full px-3.5 py-2 border border-slate-200 rounded-xl text-sm outline-none focus:ring-2 focus:ring-brand/20 focus:border-brand">
+              </div>
+
+              <button id="btn-start-install" class="w-full py-3 rounded-xl bg-brand hover:bg-brand-dark disabled:bg-slate-300 disabled:cursor-not-allowed text-white font-semibold text-sm shadow-md shadow-blue-500/20 transition-all flex items-center justify-center gap-2">
+                <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14.752 11.168l-3.197-2.132A1 1 0 0010 9.87v4.263a1 1 0 001.555.832l3.197-2.132a1 1 0 000-1.664z"></path><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 12a9 9 0 11-18 0 9 9 0 0118 0z"></path></svg>
+                เริ่มติดตั้งด้วย Agent
+              </button>
+              <p class="text-[11px] text-slate-400 text-center">การติดตั้งจะแก้ Print Spooler/CUPS ของเครื่องนี้จริง (Windows ต้องรัน Agent แบบ Administrator)</p>
+            </div>
+
+            <div id="install-progress-area" class="hidden space-y-4">
+              <div class="flex items-center justify-between text-sm">
+                <span id="install-status-label" class="font-semibold text-slate-800">กำลังติดตั้ง…</span>
+                <span id="install-elapsed" class="text-xs text-slate-400"></span>
+              </div>
+              <div class="space-y-2" id="install-steps-list"></div>
+              <div id="install-result-box" class="hidden rounded-xl p-4 text-sm"></div>
+              <div class="flex justify-end gap-2.5">
+                <button data-close-modal class="px-4 py-2 rounded-lg border border-slate-200 text-xs font-semibold text-slate-600 hover:bg-slate-50">ปิด</button>
+                <button id="btn-test-print" class="hidden px-4 py-2 rounded-lg bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-semibold">ทดสอบพิมพ์</button>
+              </div>
+            </div>
+          </div>
+
+          <!-- script panel -->
+          <div id="mpanel-script" class="hidden space-y-4">
+            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+              <div>
+                <p class="text-sm font-semibold text-slate-800">สคริปต์ติดตั้งอัตโนมัติ</p>
+                <p class="text-xs text-slate-500">สร้างจาก IP/ชื่อคิว/ไดรเวอร์ในแท็บแรก — รันเองได้โดยไม่ต้องมี Agent</p>
+              </div>
+              <select id="script-os-override" class="text-xs font-medium bg-slate-50 border border-slate-200 rounded-lg px-3 py-1.5 outline-none">
+                <option value="win11-64">Windows 10/11 (PowerShell .ps1)</option>
+                <option value="win7-64">Windows 7 (Batch .bat)</option>
+                <option value="mac">macOS (Bash .sh / lpadmin)</option>
+              </select>
+            </div>
+            <pre id="script-code-output" class="bg-slate-900 text-slate-100 p-4 rounded-xl text-xs font-mono overflow-x-auto leading-relaxed max-h-72 code"></pre>
+            <div class="flex flex-wrap justify-end gap-2.5">
+              <button id="btn-copy-script" class="px-4 py-2 rounded-xl border border-slate-200 bg-white hover:bg-slate-50 text-slate-700 text-xs font-semibold">คัดลอกโค้ด</button>
+              <button id="btn-download-script" class="px-4 py-2 rounded-xl bg-brand hover:bg-brand-dark text-white text-xs font-semibold">ดาวน์โหลดไฟล์สคริปต์</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div id="toast" class="fixed bottom-5 right-5 z-[60] hidden bg-navy text-white text-xs font-medium px-4 py-3 rounded-xl shadow-xl border border-slate-700 flex items-center gap-2.5">
+    <svg class="w-4 h-4 text-emerald-400 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path></svg>
+    <span id="toast-message"></span>
+  </div>
+
+  <script>
+    'use strict';
+    /* =====================================================================
+       PrintHub Deploy — front-end จริง
+       คุยกับ Local Agent ที่ http://127.0.0.1:45800 (agent/printhub_agent.py
+       หรือ agent/PrintHubAgent.ps1) ถ้าไม่ได้เปิด Agent จะใช้โหมดสคริปต์แทน
+       ===================================================================== */
+
+    const AGENT_URL = 'http://127.0.0.1:45800';
+    const BASE_URL = location.origin + location.pathname.replace(/index\.html?$/, '').replace(/\/$/, '') + '/';
+
+    const OS_LABELS = {
+      'all': 'ทั้งหมด',
+      'win7-32': 'Windows 7 (32-bit)',
+      'win7-64': 'Windows 7 (64-bit)',
+      'win10-64': 'Windows 10 (64-bit)',
+      'win11-64': 'Windows 11 (64-bit)',
+      'mac-arm': 'macOS (Apple Silicon)',
+      'mac-intel': 'macOS (Intel)',
+      'mac-any': 'macOS (Apple Silicon / Intel)',
+      'linux': 'Linux'
+    };
+
+    const state = {
+      agent: { connected: false, info: null, system: null, dryRun: false },
+      catalog: [],
+      osKey: 'win11-64',
+      osLabel: 'กำลังตรวจสอบ…',
+      osSource: 'detecting',
+      osPinned: false,          // ผู้ใช้กดเลือก OS เองในหน้า Catalog หรือไม่
+      discovered: [],
+      installed: [],
+      logs: [],
+      drivers: [],
+      modal: null,              // { printerId, ip, name, protocol, driverless, driverName, dryRun }
+      logsFromAgent: false,
+    };
+
+    const $ = (id) => document.getElementById(id);
+    const esc = (s) => String(s == null ? '' : s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+
+    function showToast(msg) {
+      const t = $('toast');
+      $('toast-message').textContent = msg;
+      t.classList.remove('hidden');
+      clearTimeout(showToast._t);
+      showToast._t = setTimeout(() => t.classList.add('hidden'), 3200);
+    }
+
+    /* ---------------- Agent client ---------------- */
+    async function agentFetch(path, options = {}, timeoutMs = 8000) {
+      const ctrl = new AbortController();
+      const timer = setTimeout(() => ctrl.abort(), timeoutMs);
+      const init = { signal: ctrl.signal, headers: { 'Content-Type': 'application/json' }, ...options };
+      if (init.body && typeof init.body !== 'string') init.body = JSON.stringify(init.body);
+      try {
+        const res = await fetch(AGENT_URL + path, init);
+        const text = await res.text();
+        let json = {};
+        try { json = text ? JSON.parse(text) : {}; } catch (e) { json = { ok: false, error: text }; }
+        if (!res.ok) throw new Error(json.error || ('HTTP ' + res.status));
+        return json;
+      } finally {
+        clearTimeout(timer);
+      }
+    }
+
+    async function pingAgent() {
+      try {
+        const health = await agentFetch('/health', { method: 'GET' }, 2500);
+        const sys = await agentFetch('/api/system', { method: 'GET' }, 3000);
+        const wasConnected = state.agent.connected;
+        state.agent = { connected: true, info: health, system: sys.system, dryRun: !!health.dryRun };
+        // agent คือแหล่งความจริงของ OS/สถาปัตยกรรม
+        if (state.agent.system && !state.osPinned) {
+          state.osKey = state.agent.system.osKey;
+          state.osLabel = state.agent.system.osLabel + ' · ตรวจโดย Agent';
+          state.osSource = 'agent';
+        }
+        renderAgentStatus();
+        if (!wasConnected) {
+          await refreshAgentData();
+          renderOS();
+          renderPrinters();
+          if (state.agent.system) $('subnet-input').value = state.agent.system.localIp.replace(/\.\d+$/, '.0/24');
+          showToast('เชื่อมต่อ Local Agent สำเร็จ');
+        }
+      } catch (err) {
+        if (state.agent.connected) { renderAgentStatus(); showToast('Local Agent หลุดการเชื่อมต่อ'); }
+        state.agent = { connected: false, info: null, system: null, dryRun: false };
+        if (state.osSource === 'agent') await detectOSWithoutAgent();
+        renderAgentStatus();
+      }
+    }
+
+    async function refreshAgentData() {
+      try {
+        const [printers, logs, drivers] = await Promise.all([
+          agentFetch('/api/printers', { method: 'GET' }),
+          agentFetch('/api/logs', { method: 'GET' }),
+          agentFetch('/api/drivers', { method: 'GET' }),
+        ]);
+        state.installed = printers.printers || [];
+        state.logs = logs.logs || [];
+        state.logsFromAgent = true;
+        state.drivers = drivers.drivers || [];
+      } catch (e) { /* คงข้อมูลเดิม */ }
+      renderInstalled();
+      renderLogs();
+      renderDriverStore();
+      fillDriverSelects();
+    }
+
+    function renderAgentStatus() {
+      const connected = state.agent.connected;
+      const banner = $('agent-banner');
+      const dot = $('side-agent-dot');
+      const ping = $('side-agent-ping');
+      if (connected) {
+        const s = state.agent.system || {};
+        banner.className = 'bg-emerald-50 border-b border-emerald-200 px-4 py-2 text-xs text-emerald-900';
+        $('agent-banner-text').innerHTML = '<strong>เชื่อมต่อ Local Agent แล้ว</strong> — ' + esc(s.osLabel || '') +
+          (state.agent.dryRun ? ' · <span class="font-semibold">โหมด dry-run</span> (แสดงคำสั่ง ไม่แก้ระบบ)' : ' · พร้อมติดตั้งจริง');
+        dot.className = 'relative inline-flex rounded-full h-2.5 w-2.5 bg-emerald-500';
+        ping.className = 'animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-400 opacity-75';
+        $('side-agent-text').textContent = 'เชื่อมต่อแล้ว (v' + ((state.agent.info && state.agent.info.version) || '?') + ')';
+        $('side-agent-text').className = 'text-[11px] text-emerald-300 font-medium';
+        $('side-agent-sub').textContent = (s.hostname || '') + ' · ' + (s.localIp || '');
+        $('agent-guide-status').className = 'inline-flex items-center gap-2 px-4 py-2 rounded-xl bg-emerald-50 border border-emerald-200 text-emerald-800 text-xs font-semibold shrink-0';
+        $('agent-guide-status').innerHTML = '<span class="w-2.5 h-2.5 rounded-full bg-emerald-500"></span> เชื่อมต่อแล้ว · ' + esc(s.osLabel || '');
+      } else {
+        banner.className = 'bg-amber-50 border-b border-amber-200 px-4 py-2 text-xs text-amber-900';
+        $('agent-banner-text').innerHTML = '<strong>ยังไม่ได้เชื่อมต่อ Local Agent</strong> — ดูเครื่องพิมพ์/ติดตั้งจริงต้องเปิด Agent บนเครื่องนี้ (ดูวิธีในแท็บ “คู่มือ Local Agent”)';
+        dot.className = 'relative inline-flex rounded-full h-2.5 w-2.5 bg-amber-500';
+        ping.className = 'animate-ping absolute inline-flex h-full w-full rounded-full bg-amber-400 opacity-75';
+        $('side-agent-text').textContent = 'ยังไม่ได้เชื่อมต่อ';
+        $('side-agent-text').className = 'text-[11px] text-amber-300 font-medium';
+        $('side-agent-sub').textContent = 'รัน agent แล้วหน้านี้จะทำงานอัตโนมัติ';
+        $('agent-guide-status').className = 'inline-flex items-center gap-2 px-4 py-2 rounded-xl bg-amber-50 border border-amber-200 text-amber-800 text-xs font-semibold shrink-0';
+        $('agent-guide-status').innerHTML = '<span class="w-2.5 h-2.5 rounded-full bg-amber-500"></span> ยังไม่ได้เชื่อมต่อ';
+      }
+      $('btn-start-install').disabled = !connected;
+    }
+
+    /* ---------------- OS detection (แม่นขึ้น) ---------------- */
+    async function detectOS() {
+      // 1) ลอง agent ก่อน (แม่นที่สุด) — ถ้าไม่ต่อ จะ fallback ไป client hints / UA
+      if (state.agent.connected && state.agent.system && !state.osPinned) {
+        state.osKey = state.agent.system.osKey;
+        state.osLabel = state.agent.system.osLabel + ' · ตรวจโดย Agent';
+        state.osSource = 'agent';
+        return;
+      }
+      await detectOSWithoutAgent();
+    }
+
+    async function detectOSWithoutAgent() {
+      const sourceLabel = { 'client-hints': 'Client Hints', 'user-agent': 'User-Agent (ประมาณ)' };
+      try {
+        const uad = navigator.userAgentData;
+        if (uad && uad.getHighEntropyValues) {
+          const hints = await uad.getHighEntropyValues(['platform', 'platformVersion', 'architecture', 'bitness']);
+          if (hints.platform === 'Windows') {
+            const major = parseInt(String(hints.platformVersion || '0').split('.')[0], 10);
+            // Windows 11 = platformVersion 13+ (build 22000+), Windows 10 = 1..10
+            state.osKey = major >= 13 ? 'win11-64' : 'win10-64';
+            state.osLabel = (major >= 13 ? 'Windows 11' : 'Windows 10') + ' (' + (hints.bitness || '64') + '-bit)';
+            state.osSource = 'client-hints';
+            return;
+          }
+          if (hints.platform === 'macOS') {
+            state.osKey = hints.architecture === 'arm' ? 'mac-arm' : 'mac-intel';
+            state.osLabel = 'macOS (' + (hints.architecture === 'arm' ? 'Apple Silicon' : 'Intel') + ')';
+            state.osSource = 'client-hints';
+            return;
+          }
+        }
+      } catch (e) { /* Safari/Firefox ไม่มี API นี้ */ }
+
+      const ua = navigator.userAgent;
+      if (/Windows NT 10\.0/.test(ua)) {
+        state.osKey = 'win10-64';
+        state.osLabel = 'Windows 10/11 (เดาจาก User-Agent — เปิด Agent เพื่อยืนยัน)';
+      } else if (/Windows NT 6\.1/.test(ua)) {
+        state.osKey = /WOW64|Win64/.test(ua) ? 'win7-64' : 'win7-32';
+        state.osLabel = 'Windows 7';
+      } else if (/Mac OS X/.test(ua)) {
+        // เบราว์เซอร์บน macOS รายงาน User-Agent คล้ายกันทั้ง Intel และ Apple Silicon
+        state.osKey = 'mac-any';
+        state.osLabel = 'macOS (ยังไม่ทราบชิป — เปิด Agent เพื่อตรวจ)';
+      } else {
+        state.osKey = 'win11-64';
+        state.osLabel = 'ไม่ทราบระบบ (ค่าเริ่มต้น Windows 11)';
+      }
+      state.osSource = 'user-agent';
+      void sourceLabel;
+    }
+
+    function renderOS() {
+      const label = state.osLabel.split(' · ')[0];
+      $('os-detect-text').textContent = label;
+      $('side-os-label').textContent = label;
+      $('catalog-os-text').textContent = state.osLabel;
+      $('catalog-os-badge').textContent = { agent: 'Agent', 'client-hints': 'Client Hints', 'user-agent': 'User-Agent' }[state.osSource] || 'auto';
+      $('catalog-os-badge').className = 'inline-flex items-center px-2 py-0.5 rounded text-[11px] font-semibold ' +
+        (state.osSource === 'agent' ? 'bg-emerald-100 text-emerald-800' : 'bg-amber-100 text-amber-800');
+      document.querySelectorAll('.os-pill').forEach(btn => {
+        const active = btn.dataset.os === state.osKey || (state.osKey === 'mac-any' && btn.dataset.os === 'mac-arm');
+        btn.className = 'os-pill px-3.5 py-1.5 rounded-lg text-xs border transition-all ' + (active
+          ? 'font-semibold border-brand bg-brand text-white shadow-sm'
+          : 'font-medium border-slate-200 bg-slate-50 text-slate-600 hover:bg-slate-100 hover:text-slate-900');
+      });
+    }
+
+    function osMatches(printer) {
+      const key = state.osKey;
+      if (key === 'all') return true;
+      if (key === 'mac-any') return printer.osSupport.includes('mac-arm') || printer.osSupport.includes('mac-intel');
+      return printer.osSupport.includes(key);
+    }
+
+    /* ---------------- Catalog ---------------- */
+    async function loadCatalog() {
+      try {
+        const res = await fetch(BASE_URL + 'catalog/printers.json', { cache: 'no-store' });
+        const data = await res.json();
+        state.catalog = data.printers || [];
+      } catch (err) {
+        state.catalog = [];
+        showToast('โหลดคลังไดรเวอร์ไม่สำเร็จ: ' + err.message);
+      }
+      const brands = [...new Set(state.catalog.map(p => p.brand))].sort();
+      $('brand-filter').innerHTML = '<option value="all">ทุกยี่ห้อ</option>' +
+        brands.map(b => '<option value="' + esc(b) + '">' + esc(b) + '</option>').join('');
+      renderPrinters();
+    }
+
+    function findCatalogMatch(makeModel) {
+      const hay = String(makeModel || '').toLowerCase().replace(/\s+/g, ' ').trim();
+      if (!hay) return null;
+      const specific = state.catalog.filter(p => p.id !== 'generic-ipp');
+      for (const p of specific) {
+        for (const m of (p.match || [])) {
+          if (m === '*') continue;
+          if (hay === m.toLowerCase() || hay.includes(m.toLowerCase()) || m.toLowerCase().includes(hay)) return p;
+        }
+      }
+      return state.catalog.find(p => p.id === 'generic-ipp') || null;
+    }
+
+    function renderPrinters() {
+      const search = ($('search-input').value || '').toLowerCase().trim();
+      const brand = $('brand-filter').value;
+      const type = $('type-filter').value;
+      const filtered = state.catalog.filter(p => {
+        const okOS = osMatches(p);
+        const okBrand = brand === 'all' || p.brand === brand;
+        const okType = type === 'all' || p.type === type;
+        const okSearch = !search || (p.brand + ' ' + p.model + ' ' + p.type).toLowerCase().includes(search);
+        return okOS && okBrand && okType && okSearch;
+      });
+      $('printer-count').textContent = filtered.length;
+      const grid = $('printer-grid');
+      if (!filtered.length) {
+        grid.innerHTML = '<div class="col-span-full bg-white border border-dashed border-slate-300 rounded-2xl p-10 text-center text-sm text-slate-500">ไม่พบรุ่นที่ตรงเงื่อนไข (ลองกด “ทั้งหมด”)</div>';
+        return;
+      }
+      grid.innerHTML = filtered.map(p => {
+        const driverless = p.driverStrategy === 'driverless';
+        const badges = (p.connections || []).map(c => '<span class="px-2 py-0.5 rounded-md bg-blue-50 text-blue-700 text-[11px] font-medium">' + esc(c) + '</span>').join('');
+        return `
+          <div class="bg-white rounded-2xl border border-slate-200 p-5 shadow-sm hover:shadow-md transition-all flex flex-col">
+            <div class="flex items-start justify-between gap-3 mb-3">
+              <div class="min-w-0">
+                <span class="text-[11px] font-bold uppercase tracking-wider text-brand">${esc(p.brand)}</span>
+                <h3 class="font-bold text-slate-900 text-sm leading-snug">${esc(p.model)}</h3>
+              </div>
+              <span class="px-2 py-0.5 rounded-md bg-slate-100 text-slate-600 text-[10px] font-semibold shrink-0">${esc(p.type)}</span>
+            </div>
+            <div class="flex flex-wrap gap-1.5 mb-3">${badges}</div>
+            <div class="bg-slate-50 rounded-xl p-3 border border-slate-100 mb-4 space-y-1.5 text-xs">
+              <div class="flex items-start justify-between gap-2">
+                <span class="text-slate-500 shrink-0">ไดรเวอร์:</span>
+                <span class="font-semibold ${driverless ? 'text-emerald-700' : 'text-amber-700'} text-right">${driverless ? 'Driverless (IPP Everywhere)' : 'ต้องใช้แพ็กเกจผู้ผลิต'}</span>
+              </div>
+              <div class="flex items-start justify-between gap-2">
+                <span class="text-slate-500 shrink-0">Windows:</span>
+                <span class="font-mono text-slate-700 text-[11px] text-right">${esc(p.driver.windows)}</span>
+              </div>
+              <div class="flex items-start justify-between gap-2">
+                <span class="text-slate-500 shrink-0">macOS:</span>
+                <span class="font-mono text-slate-700 text-[11px] text-right">${esc(p.driver.cups)}</span>
+              </div>
+            </div>
+            <p class="text-[11px] text-slate-500 leading-relaxed mb-4">${esc(p.driverNote || '')}</p>
+            <div class="mt-auto grid grid-cols-2 gap-2.5">
+              <button data-open-modal="${esc(p.id)}" data-tab="install" class="px-3 py-2.5 rounded-xl bg-brand hover:bg-brand-dark text-white text-xs font-semibold transition-colors">ติดตั้ง</button>
+              <button data-open-modal="${esc(p.id)}" data-tab="script" class="px-3 py-2.5 rounded-xl bg-white hover:bg-slate-50 text-slate-700 border border-slate-200 text-xs font-semibold transition-colors">สคริปต์</button>
+            </div>
+          </div>`;
+      }).join('');
+    }
+
+    /* ---------------- Scan / discovery ---------------- */
+    function setScanStatus(kind, html) {
+      const el = $('scan-status');
+      el.className = 'mt-4 text-xs rounded-xl border px-4 py-2.5 ' + (
+        kind === 'error' ? 'bg-red-50 border-red-200 text-red-800' :
+        kind === 'ok' ? 'bg-emerald-50 border-emerald-200 text-emerald-800' :
+        'bg-blue-50 border-blue-200 text-blue-800');
+      el.innerHTML = html;
+      el.classList.remove('hidden');
+    }
+
+    async function scanNetwork() {
+      const btn = $('btn-scan');
+      if (!state.agent.connected) {
+        setScanStatus('error', 'ต้องเชื่อมต่อ Local Agent ก่อนจึงจะสแกนวง LAN ได้ — <button data-goto-tab="agent" class="underline font-semibold">ดูวิธีเปิด Agent</button>');
+        return;
+      }
+      const subnet = ($('subnet-input').value || '').trim();
+      btn.disabled = true;
+      btn.innerHTML = '<span class="inline-block w-4 h-4 border-2 border-white border-t-transparent rounded-full spin"></span> กำลังสแกน…';
+      setScanStatus('info', 'กำลังสแกน ' + esc(subnet || 'วง LAN ของคุณ') + ' — ยิง IPP Get-Printer-Attributes + mDNS + ตรวจพอร์ต 631/9100');
+      try {
+        const res = await agentFetch('/api/discover', { method: 'POST', body: { subnet: subnet || undefined } }, 120000);
+        state.discovered = res.printers || [];
+        renderDiscovered(res);
+        setScanStatus('ok', 'สแกน <span class="font-mono">' + esc(res.subnet) + '</span> (' + res.scanned + ' ที่อยู่) ใช้เวลา ' + res.elapsed +
+          ' วิ · พบ <strong>' + state.discovered.length + '</strong> เครื่องพิมพ์');
+      } catch (err) {
+        setScanStatus('error', 'สแกนไม่สำเร็จ: ' + esc(err.message) + ' — ถ้าใช้ช่วง IP ใหญ่ ลองระบุเป็น /24 เช่น 192.168.1.0/24');
+      } finally {
+        btn.disabled = false;
+        btn.innerHTML = '<svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"></path></svg> สแกนหาเครื่องพิมพ์';
+      }
+    }
+
+    function renderDiscovered(res) {
+      const list = $('discovered-list');
+      $('discovered-count').textContent = state.discovered.length ? ('พบ ' + state.discovered.length + ' เครื่อง') : 'ไม่พบเครื่องพิมพ์';
+      if (!state.discovered.length) {
+        list.innerHTML = '<div class="p-8 text-center text-xs text-slate-400">ไม่พบเครื่องพิมพ์ที่เปิดพอร์ต 631 (IPP) หรือ 9100 ในช่วง ' +
+          esc(res ? res.subnet : '') + ' — ตรวจว่าเครื่องพิมพ์อยู่วงเดียวกับเครื่องนี้ และไม่ได้ปิด IPP/mDNS</div>';
+        return;
+      }
+      list.innerHTML = state.discovered.map((d, idx) => {
+        const match = findCatalogMatch(d.makeModel || d.mdns || d.name);
+        const driverless = !match || match.driverStrategy === 'driverless';
+        const title = d.makeModel || d.mdns || d.name || 'ไม่ทราบรุ่น (ไม่ตอบ IPP)';
+        const planText = driverless
+          ? 'ติดตั้งอัตโนมัติด้วยไดรเวอร์กลาง (' + esc(state.osKey.startsWith('win') ? 'Microsoft IPP Class Driver' : 'CUPS everywhere') + ')'
+          : 'รุ่นนี้ต้องใช้ไฟล์ไดรเวอร์: ' + esc(match.driver.windows) + ' — อัปโหลด .inf/.ppd ในแท็บ “ติดตั้งเอง”';
+        const srcBadges = (d.sources || []).map(s => '<span class="px-1.5 py-0.5 rounded bg-slate-100 text-slate-600 text-[10px] font-semibold">' + esc(s) + '</span>').join(' ');
+        return `
+          <div class="p-4 sm:p-5 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+            <div class="min-w-0">
+              <div class="flex items-center gap-2 flex-wrap">
+                <span class="font-bold text-slate-900 text-sm">${esc(title)}</span>
+                <span class="font-mono text-xs text-brand">${esc(d.ip)}</span>
+                ${d.ipp ? '<span class="px-1.5 py-0.5 rounded bg-emerald-100 text-emerald-800 text-[10px] font-semibold">IPP</span>' : ''}
+                ${d.raw9100 ? '<span class="px-1.5 py-0.5 rounded bg-blue-100 text-blue-800 text-[10px] font-semibold">RAW 9100</span>' : ''}
+                ${srcBadges}
+              </div>
+              <p class="text-xs text-slate-500 mt-1">${esc(planText)}</p>
+              ${d.name && d.name !== title ? '<p class="text-[11px] text-slate-400 mt-0.5">printer-name: ' + esc(d.name) + (d.state ? ' · state: ' + esc(d.state) : '') + '</p>' : ''}
+            </div>
+            <div class="flex gap-2 shrink-0">
+              <button data-install-discovered="${idx}" class="px-4 py-2 rounded-xl bg-brand hover:bg-brand-dark text-white text-xs font-semibold">ติดตั้งอัตโนมัติ</button>
+              <button data-script-discovered="${idx}" class="px-4 py-2 rounded-xl bg-white hover:bg-slate-50 border border-slate-200 text-slate-700 text-xs font-semibold">สคริปต์</button>
+            </div>
+          </div>`;
+      }).join('');
+    }
+
+    function renderInstalled() {
+      const list = $('installed-list');
+      if (!state.agent.connected) {
+        list.innerHTML = '<div class="p-6 text-center text-xs text-slate-400">ยังไม่ได้เชื่อมต่อ Agent</div>';
+        return;
+      }
+      if (!state.installed.length) {
+        list.innerHTML = '<div class="p-6 text-center text-xs text-slate-400">ยังไม่มีเครื่องพิมพ์ติดตั้งอยู่บนเครื่องนี้</div>';
+        return;
+      }
+      list.innerHTML = state.installed.map(p => `
+        <div class="p-4 flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+          <div class="min-w-0">
+            <div class="flex items-center gap-2 flex-wrap">
+              <span class="font-semibold text-slate-900 text-sm">${esc(p.name)}</span>
+              ${p.default ? '<span class="px-1.5 py-0.5 rounded bg-emerald-100 text-emerald-800 text-[10px] font-semibold">ค่าเริ่มต้น</span>' : ''}
+            </div>
+            <p class="text-xs font-mono text-slate-500 mt-0.5 truncate">${esc(p.uri || '')}</p>
+            <p class="text-[11px] text-slate-400 mt-0.5">${esc(p.driver || '')} ${p.status ? '· ' + esc(p.status) : ''}</p>
+          </div>
+          <button data-test-print="${esc(p.name)}" class="px-3 py-1.5 rounded-lg border border-slate-200 bg-white hover:bg-slate-50 text-xs font-semibold text-slate-700 shrink-0">ทดสอบพิมพ์</button>
+        </div>`).join('');
+    }
+
+    /* ---------------- Driver plan ---------------- */
+    function buildPlan(printer, opts = {}) {
+      const isWin = state.osKey.startsWith('win');
+      const ppdFile = opts.ppdFile || '';
+      const infFile = opts.infFile || '';
+      const driverless = printer ? printer.driverStrategy === 'driverless' : true;
+      let strategy = driverless ? 'driverless' : 'package';
+      let note = '';
+      let driverName = '';
+
+      if (isWin) {
+        driverName = (printer && printer.driver && printer.driver.windows) || 'Microsoft IPP Class Driver';
+      }
+      if (!driverless) {
+        if (isWin && infFile) { strategy = 'inf'; note = 'ใช้ไฟล์ .inf: ' + infFile + ' (pnputil /add-driver) + ไดรเวอร์ ' + driverName; }
+        else if (!isWin && ppdFile) { strategy = 'ppd'; note = 'ใช้ไฟล์ PPD: ' + ppdFile + ' (lpadmin -P)'; }
+        else {
+          note = 'ยังไม่มีไฟล์ไดรเวอร์ของผู้ผลิตในเครื่อง — จะใช้ไดรเวอร์กลางไปก่อน (ฟีเจอร์พิเศษเช่น ZPL/ESC-POS อาจไม่ครบ)';
+          strategy = 'driverless-fallback';
+        }
+      } else {
+        note = isWin
+          ? 'ใช้ไดรเวอร์ที่มากับ Windows: ' + driverName + ' (ไม่ต้องดาวน์โหลด)'
+          : 'ใช้ CUPS driverless: -m everywhere (ไม่ต้องดาวน์โหลด)';
+      }
+      return {
+        strategy,
+        note,
+        windowsDriver: driverName,
+        driverless: strategy === 'driverless' || strategy === 'driverless-fallback',
+        infFile: strategy === 'inf' ? infFile : '',
+        ppdFile: strategy === 'ppd' ? ppdFile : '',
+      };
+    }
+
+    /* ---------------- Modal ---------------- */
+    function openModal(opts) {
+      // opts: { printerId?, name, ip, protocol?, tab?, fromDiscovered? }
+      const printer = state.catalog.find(p => p.id === opts.printerId) || null;
+      state.modal = {
+        printerId: printer ? printer.id : '',
+        name: opts.name || (printer ? (printer.brand + ' ' + printer.model) : ''),
+        ip: opts.ip || '',
+        protocol: opts.protocol || 'ipp',
+        tab: opts.tab || 'install',
+      };
+      $('modal-printer-title').textContent = state.modal.name || 'ติดตั้งเครื่องพิมพ์';
+      $('modal-printer-subtitle').textContent = state.modal.ip ? ('เครื่องพิมพ์ที่ ' + state.modal.ip) : 'ระบุ IP ของเครื่องพิมพ์';
+      $('modal-ip-input').value = state.modal.ip;
+      $('modal-display-name').value = state.modal.name;
+      (state.modal.protocol === 'raw' ? $('conn-raw') : $('conn-ipp')).checked = true;
+      $('install-config-area').classList.remove('hidden');
+      $('install-progress-area').classList.add('hidden');
+      $('install-result-box').classList.add('hidden');
+      $('btn-test-print').classList.add('hidden');
+      $('agent-required-notice').classList.toggle('hidden', state.agent.connected);
+      $('btn-start-install').disabled = !state.agent.connected;
+      renderModalPlan();
+      updateGeneratedScript();
+      switchModalTab(state.modal.tab);
+      $('install-modal').classList.remove('hidden');
+    }
+
+    function closeModal() { $('install-modal').classList.add('hidden'); }
+
+    function switchModalTab(tab) {
+      ['install', 'script'].forEach(t => {
+        $('mpanel-' + t).classList.toggle('hidden', t !== tab);
+        $('mtab-' + t).className = 'modal-tab-btn py-3 px-4 text-xs sm:text-sm border-b-2 transition-colors ' + (t === tab
+          ? 'font-semibold border-brand text-brand'
+          : 'font-medium border-transparent text-slate-500 hover:text-slate-800');
+      });
+      if (state.modal) state.modal.tab = tab;
+    }
+
+    function currentModalPrinter() {
+      return state.catalog.find(p => p.id === (state.modal && state.modal.printerId)) || null;
+    }
+
+    function selectedDriverFile() {
+      const val = $('modal-driver-file').value || '';
+      return val; // เก็บเป็นชื่อไฟล์ใน driver store
+    }
+
+    function renderModalPlan() {
+      const printer = currentModalPrinter();
+      const file = selectedDriverFile();
+      const isWin = state.osKey.startsWith('win');
+      const opts = {};
+      if (file && /\.ppd$/i.test(file)) opts.ppdFile = file;
+      if (file && /\.inf$/i.test(file)) opts.infFile = file;
+      if (file && !/\.(ppd|inf)$/i.test(file)) {
+        // zip/exe/pkg → ต้องแตกไฟล์เอง; แจ้งให้ชัด
+        opts.ppdFile = isWin ? '' : file;
+        opts.infFile = isWin ? file : '';
+      }
+      const plan = buildPlan(printer, opts);
+      const labels = {
+        'driverless': 'Driverless — ไม่ต้องดาวน์โหลด',
+        'driverless-fallback': 'ไดรเวอร์กลาง (fallback)',
+        'package': 'ต้องใช้แพ็กเกจผู้ผลิต',
+        'inf': 'ใช้ไฟล์ .inf',
+        'ppd': 'ใช้ไฟล์ .ppd',
+      };
+      $('driver-plan-badge').textContent = labels[plan.strategy] || plan.strategy;
+      $('driver-plan-badge').className = 'px-2 py-0.5 rounded-full font-semibold ' +
+        (plan.driverless ? 'bg-emerald-100 text-emerald-800' : 'bg-amber-100 text-amber-800');
+      $('driver-plan-text').textContent = plan.note;
+      state.modal.plan = plan;
+    }
+
+    function modalSpec() {
+      const plan = state.modal.plan || buildPlan(currentModalPrinter(), {});
+      const protocol = document.querySelector('input[name="conn-type"]:checked').value;
+      return {
+        name: $('modal-display-name').value.trim() || 'PrintHub Printer',
+        ip: $('modal-ip-input').value.trim(),
+        protocol: protocol,
+        driverless: plan.driverless,
+        driverName: protocol === 'ipp' ? (plan.windowsDriver || 'Microsoft IPP Class Driver') : (plan.windowsDriver || 'Microsoft IPP Class Driver'),
+        ppdFile: plan.ppdFile || '',
+        infFile: plan.infFile || '',
+      };
+    }
+
+    async function startInstall() {
+      const spec = modalSpec();
+      if (!/^\d{1,3}(\.\d{1,3}){3}$/.test(spec.ip)) { showToast('กรุณากรอก IP ให้ถูกต้อง'); return; }
+      if (!state.agent.connected) { showToast('ยังไม่ได้เชื่อมต่อ Agent'); return; }
+
+      $('install-config-area').classList.add('hidden');
+      $('install-progress-area').classList.remove('hidden');
+      $('install-result-box').classList.add('hidden');
+      $('install-status-label').textContent = 'กำลังส่งคำสั่งไปที่ Local Agent…';
+      $('install-steps-list').innerHTML = '<div class="flex items-center gap-3 p-3 rounded-lg border border-blue-200 bg-blue-50 text-xs text-blue-800"><span class="inline-block w-4 h-4 border-2 border-brand border-t-transparent rounded-full spin"></span> กำลังติดตั้งคิว ' + esc(spec.name) + ' ที่ ' + esc(spec.ip) + ' … (macOS อาจใช้เวลา ~30 วิ)</div>';
+      const startedAt = Date.now();
+      $('install-elapsed').textContent = '';
+      const tick = setInterval(() => { $('install-elapsed').textContent = Math.round((Date.now() - startedAt) / 1000) + ' วิ'; }, 500);
+
+      try {
+        const resp = await agentFetch('/api/install', { method: 'POST', body: { spec: spec, dryRun: false } }, 180000);
+        const result = resp.result || {};
+        renderInstallSteps(result);
+      } catch (err) {
+        $('install-result-box').className = 'rounded-xl p-4 text-sm bg-red-50 border border-red-200 text-red-800';
+        $('install-result-box').textContent = 'เรียก Agent ไม่สำเร็จ: ' + err.message;
+        $('install-result-box').classList.remove('hidden');
+        $('install-steps-list').innerHTML = '';
+      } finally {
+        clearInterval(tick);
+        $('install-elapsed').textContent = Math.round((Date.now() - startedAt) / 1000) + ' วิ';
+      }
+      refreshAgentData();
+    }
+
+    function renderInstallSteps(result) {
+      const steps = result.steps || [];
+      const icon = (s) => {
+        if (s === 'done') return '<span class="w-5 h-5 rounded-full bg-emerald-500 text-white flex items-center justify-center shrink-0 text-[11px]">✓</span>';
+        if (s === 'warn') return '<span class="w-5 h-5 rounded-full bg-amber-500 text-white flex items-center justify-center shrink-0 text-[11px]">!</span>';
+        if (s === 'error') return '<span class="w-5 h-5 rounded-full bg-red-500 text-white flex items-center justify-center shrink-0 text-[11px]">✕</span>';
+        return '<span class="w-5 h-5 rounded-full bg-slate-400 text-white flex items-center justify-center shrink-0 text-[11px]">i</span>';
+      };
+      const cls = (s) => s === 'error' ? 'border-red-200 bg-red-50 text-red-900' : s === 'warn' ? 'border-amber-200 bg-amber-50 text-amber-900' : 'border-slate-200 bg-slate-50 text-slate-700';
+      $('install-steps-list').innerHTML = steps.map(s => `
+        <div class="flex items-start gap-3 p-2.5 rounded-lg border text-xs ${cls(s.status)}">
+          ${icon(s.status)}
+          <div class="min-w-0">
+            <p class="font-semibold">${esc(s.label)}</p>
+            ${s.detail ? '<p class="text-[11px] font-mono break-all opacity-80 mt-0.5">' + esc(s.detail) + '</p>' : ''}
+          </div>
+        </div>`).join('');
+      const box = $('install-result-box');
+      if (result.ok) {
+        $('install-status-label').textContent = result.dryRun ? 'Dry-run เสร็จสิ้น' : 'ติดตั้งสำเร็จ';
+        box.className = 'rounded-xl p-4 text-sm bg-emerald-50 border border-emerald-200 text-emerald-900';
+        box.innerHTML = '<strong>ติดตั้งเครื่องพิมพ์สำเร็จแล้ว</strong>' + (result.queue ? ' — คิว: <span class="font-mono">' + esc(result.queue) + '</span>' : '') +
+          (result.dryRun ? '<div class="text-xs mt-1">โหมด dry-run: ไม่มีการแก้ระบบ</div>' : '<div class="text-xs mt-1">ลองพิมพ์หน้าทดสอบได้เลย</div>');
+        box.classList.remove('hidden');
+        if (result.queue && !result.dryRun) $('btn-test-print').classList.remove('hidden');
+        $('btn-test-print').dataset.queue = result.queue || '';
+      } else {
+        $('install-status-label').textContent = 'ติดตั้งไม่สำเร็จ';
+        box.className = 'rounded-xl p-4 text-sm bg-red-50 border border-red-200 text-red-900';
+        box.innerHTML = '<strong>ไม่สำเร็จ</strong><div class="text-xs mt-1 font-mono break-all">' + esc(result.error || 'ไม่ทราบสาเหตุ') + '</div>' +
+          '<div class="text-xs mt-2">ตรวจ: เครื่องพิมพ์ออนไลน์/IP ถูกต้อง, รัน Agent ด้วยสิทธิ์ Administrator, ดูไดรเวอร์ใน driver store</div>';
+        box.classList.remove('hidden');
+      }
+    }
+
+    /* ---------------- Script generator ---------------- */
+    function updateGeneratedScript() {
+      if (!state.modal) return;
+      const tpl = state.modal;
+      const printer = currentModalPrinter();
+      const plan = tpl.plan || buildPlan(printer, {});
+      const name = ($('modal-display-name').value || tpl.name || 'PrintHub Printer').trim();
+      const ip = ($('modal-ip-input').value || tpl.ip || '192.168.1.50').trim();
+      const protocol = document.querySelector('input[name="conn-type"]:checked').value;
+      const osTarget = $('script-os-override').value;
+      const slug = name.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '') || 'printhub-printer';
+      const agentScriptUrl = BASE_URL + 'agent/printhub_agent.py';
+      const psAgentUrl = BASE_URL + 'agent/PrintHubAgent.ps1';
+      let code = '';
+
+      if (osTarget === 'win11-64') {
+        const driver = plan.windowsDriver || 'Microsoft IPP Class Driver';
+        const infLine = plan.infFile
+          ? 'pnputil.exe /add-driver ".\\' + plan.infFile + '" /install'
+          : '# (ไม่มีไฟล์ .inf — ใช้ไดรเวอร์ที่มากับ Windows)';
+        code = `# PrintHub Deploy — Windows 10/11 (PowerShell, รันแบบ Administrator)
+$PrinterName = "${name}"
+$PrinterIp   = "${ip}"
+$DriverName  = "${driver}"
+$PortName    = "IP_${ip.replace(/\./g, '_')}"
+$IppPortName = "http://${ip}:631/ipp/print"
+
+${infLine}
+
+if ("${protocol}" -eq "ipp" -and $DriverName -like "Microsoft IPP Class Driver*") {
+  if (-not (Get-PrinterPort -Name $IppPortName -ErrorAction SilentlyContinue)) {
+    Add-PrinterPort -Name $IppPortName -PrinterHostAddress $PrinterIp
+  }
+  $PortName = $IppPortName
+} elseif (-not (Get-PrinterPort -Name $PortName -ErrorAction SilentlyContinue)) {
+  Add-PrinterPort -Name $PortName -PrinterHostAddress $PrinterIp -PortNumber 9100
+}
+
+if (-not (Get-PrinterDriver -Name $DriverName -ErrorAction SilentlyContinue)) {
+  Add-PrinterDriver -Name $DriverName
+}
+
+Add-Printer -Name $PrinterName -DriverName $DriverName -PortName $PortName
+Get-Printer -Name $PrinterName | Format-List Name,DriverName,PortName,PrinterStatus
+
+# ทางเลือก: ใช้ Local Agent (ทำงานเดียวกับสคริปต์นี้ + ตรวจหาเครื่องพิมพ์อัตโนมัติ)
+# Invoke-WebRequest "${psAgentUrl}" -OutFile "$env:USERPROFILE\\printhub-agent\\PrintHubAgent.ps1"
+# powershell -ExecutionPolicy Bypass -File "$env:USERPROFILE\\printhub-agent\\PrintHubAgent.ps1"`;
+      } else if (osTarget === 'win7-64') {
+        const driver = plan.windowsDriver || 'Microsoft IPP Class Driver';
+        code = `@echo off
+REM PrintHub Deploy — Windows 7 (Batch, รันแบบ Administrator)
+REM ต้องมีไฟล์ไดรเวอร์ (.inf) ของผู้ผลิตวางข้างสคริปต์นี้
+set PRINTER_NAME=${name}
+set PRINTER_IP=${ip}
+set DRIVER_NAME=${driver}
+set PORT_NAME=IP_${ip.replace(/\./g, '_')}
+
+cscript //nologo %WINDIR%\\System32\\Printing_Admin_Scripts\\en-US\\prnport.vbs -a -r %PORT_NAME% -h %PRINTER_IP% -o raw -n 9100
+rundll32 printui.dll,PrintUIEntry /if /b "%PRINTER_NAME%" /f ".\\driver.inf" /r "%PORT_NAME%" /m "%DRIVER_NAME%"
+echo Done. ตรวจสอบใน Devices and Printers
+pause`;
+      } else {
+        const usePpd = plan.ppdFile || '';
+        const target = protocol === 'ipp' ? `ipp://${ip}:631/ipp/print` : `socket://${ip}:9100`;
+        const driverArg = usePpd
+          ? `-P "$HOME/.printhub/drivers/${usePpd}"`
+          : '-m everywhere';
+        code = `#!/bin/bash
+# PrintHub Deploy — macOS (CUPS lpadmin) รันด้วย user ปกติ (ถ้าต้องใช้สิทธิ์ ระบบจะถามรหัสผ่าน)
+set -euo pipefail
+QUEUE="${slug}"
+DISPLAY_NAME="${name}"
+URI="${target}"
+
+# ถ้ามีไฟล์ PPD ให้วางไว้ที่ ~/.printhub/drivers/ แล้วแก้ตัวแปรนี้
+PPD_ARG="${usePpd ? '-P "' + '$HOME' + '/.printhub/drivers/' + usePpd + '"' : '-m everywhere'}"
+
+sudo lpadmin -p "$QUEUE" -E -v "$URI" -D "$DISPLAY_NAME" $PPD_ARG -o printer-is-shared=false
+lpstat -v "$QUEUE"
+
+# ทางเลือก: ใช้ Local Agent (มี discovery + เลือกไดรเวอร์อัตโนมัติ)
+# curl -fsSL "${agentScriptUrl}" -o printhub_agent.py && python3 printhub_agent.py`;
+      }
+      $('script-code-output').textContent = code;
+    }
+
+    function downloadScript() {
+      const osTarget = $('script-os-override').value;
+      const ext = osTarget === 'win11-64' ? 'ps1' : osTarget === 'win7-64' ? 'bat' : 'sh';
+      const content = $('script-code-output').textContent;
+      const blob = new Blob([content], { type: 'text/plain;charset=utf-8' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = 'printhub-install-' + (state.modal && state.modal.ip ? state.modal.ip.replace(/\./g, '-') : 'printer') + '.' + ext;
+      document.body.appendChild(a);
+      a.click();
+      a.remove();
+      URL.revokeObjectURL(url);
+      showToast('ดาวน์โหลดไฟล์สคริปต์แล้ว');
+    }
+
+    async function copyText(text, okMsg) {
+      try {
+        await navigator.clipboard.writeText(text);
+        showToast(okMsg);
+      } catch (e) {
+        const ta = document.createElement('textarea');
+        ta.value = text; document.body.appendChild(ta); ta.select();
+        document.execCommand('copy'); ta.remove();
+        showToast(okMsg);
+      }
+    }
+
+    /* ---------------- Driver store ---------------- */
+    function renderDriverStore() {
+      const list = $('driver-store-list');
+      if (!state.agent.connected) {
+        list.innerHTML = '<div class="p-6 text-center text-xs text-slate-400">ยังไม่ได้เชื่อมต่อ Agent</div>';
+        return;
+      }
+      if (!state.drivers.length) {
+        list.innerHTML = '<div class="p-6 text-center text-xs text-slate-400">ยังไม่มีไฟล์ไดรเวอร์ในเครื่อง — อัปโหลด .inf (Windows) หรือ .ppd (macOS) ได้เลย</div>';
+        return;
+      }
+      list.innerHTML = state.drivers.map(d => `
+        <div class="p-4 flex items-center justify-between gap-3">
+          <div class="min-w-0">
+            <p class="font-mono text-sm text-slate-900 truncate">${esc(d.file)}</p>
+            <p class="text-[11px] text-slate-500">${esc(d.kind)} · ${(d.size / 1024).toFixed(1)} KB</p>
+          </div>
+          <span class="px-2 py-0.5 rounded-md bg-slate-100 text-slate-600 text-[10px] font-semibold uppercase">${esc(d.kind)}</span>
+        </div>`).join('');
+    }
+
+    function fillDriverSelects() {
+      const selectors = [$('modal-driver-file'), $('custom-driver-file')];
+      selectors.forEach(sel => {
+        if (!sel) return;
+        const current = sel.value;
+        const first = sel.id === 'custom-driver-file'
+          ? 'ใช้ไดรเวอร์กลางของ OS (driverless)'
+          : 'ไดรเวอร์กลางของ OS (driverless)';
+        sel.innerHTML = '<option value="">' + first + '</option>' + state.drivers
+          .filter(d => d.kind === 'ppd' || d.kind === 'inf')
+          .map(d => '<option value="' + esc(d.file) + '">' + esc(d.file) + '</option>').join('');
+        if ([...sel.options].some(o => o.value === current)) sel.value = current;
+      });
+    }
+
+    async function uploadDriverFile(file) {
+      if (!state.agent.connected) { showToast('ต้องเชื่อมต่อ Agent ก่อนอัปโหลด'); return; }
+      if (file.size > 64 * 1024 * 1024) { showToast('ไฟล์ใหญ่เกิน 64 MB'); return; }
+      showToast('กำลังอัปโหลด ' + file.name + ' ไปยัง driver store…');
+      const b64 = await new Promise((resolve, reject) => {
+        const fr = new FileReader();
+        fr.onload = () => resolve(String(fr.result).split(',')[1] || '');
+        fr.onerror = () => reject(new Error('อ่านไฟล์ไม่สำเร็จ'));
+        fr.readAsDataURL(file);
+      });
+      try {
+        const res = await agentFetch('/api/drivers/upload', { method: 'POST', body: { filename: file.name, contentBase64: b64 } }, 120000);
+        showToast('อัปโหลดแล้ว: ' + res.file + ' (SHA-256 ' + (res.sha256 || '').slice(0, 12) + '…)');
+        await refreshAgentData();
+      } catch (err) {
+        showToast('อัปโหลดไม่สำเร็จ: ' + err.message);
+      }
+    }
+
+    /* ---------------- Logs ---------------- */
+    function renderLogs() {
+      const logs = state.logs;
+      $('log-count-badge').textContent = logs.length;
+      $('logs-source').textContent = state.logsFromAgent && state.agent.connected
+        ? 'บันทึกจาก Agent บนเครื่องนี้ (เก็บที่ ~/.printhub/logs.json)'
+        : 'ยังไม่ได้เชื่อมต่อ Agent — แสดงประวัติในเบราว์เซอร์เท่านั้น';
+      const tbody = $('logs-table-body');
+      if (!logs.length) {
+        tbody.innerHTML = '<tr><td colspan="6" class="py-10 text-center text-slate-400 text-xs">ยังไม่มีประวัติการติดตั้ง</td></tr>';
+        return;
+      }
+      tbody.innerHTML = logs.map(log => {
+        const ok = String(log.status || '').includes('สำเร็จ') && !String(log.status || '').includes('ไม่สำเร็จ');
+        const steps = (log.steps || []).map(s => (s.status === 'error' ? '✕ ' : '• ') + s.label + (s.detail ? ': ' + s.detail : '')).join('\n');
+        return `<tr class="hover:bg-slate-50 transition-colors align-top">
+          <td class="py-3.5 px-5 text-xs font-mono text-slate-500 whitespace-nowrap">${esc(log.time || '')}</td>
+          <td class="py-3.5 px-5 font-semibold text-slate-900">${esc(log.printer || '')}${steps ? '<details class="mt-1"><summary class="text-[11px] font-normal text-brand cursor-pointer">ดูขั้นตอน</summary><pre class="mt-1 text-[11px] font-mono text-slate-500 whitespace-pre-wrap">' + esc(steps) + '</pre></details>' : ''}</td>
+          <td class="py-3.5 px-5 text-xs text-slate-600 whitespace-nowrap">${esc(log.os || '')}</td>
+          <td class="py-3.5 px-5 text-xs font-mono text-slate-600 whitespace-nowrap">${esc(log.conn || '')}</td>
+          <td class="py-3.5 px-5 text-xs text-slate-600 whitespace-nowrap">${esc(log.mode || '')}</td>
+          <td class="py-3.5 px-5 text-right whitespace-nowrap">
+            <span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-[11px] font-semibold ${ok ? 'bg-emerald-100 text-emerald-800' : 'bg-red-100 text-red-800'}">${esc(log.status || '')}</span>
+          </td>
+        </tr>`;
+      }).join('');
+    }
+
+    async function clearLogs() {
+      state.logs = [];
+      if (state.agent.connected) {
+        try { await agentFetch('/api/logs/clear', { method: 'POST', body: {} }); } catch (e) { showToast('ล้างไม่สำเร็จ: ' + e.message); }
+      }
+      renderLogs();
+      showToast('ล้างประวัติการติดตั้งแล้ว');
+    }
+
+    /* ---------------- Tabs ---------------- */
+    const TAB_TITLES = {
+      scan: 'ตรวจหาเครื่องพิมพ์อัตโนมัติ',
+      catalog: 'คลังไดรเวอร์เครื่องพิมพ์ (Driver Catalog)',
+      custom: 'ติดตั้งเครื่องพิมพ์แบบกำหนดเอง',
+      logs: 'ประวัติการติดตั้ง (Install Logs)',
+      agent: 'คู่มือ Local Agent & Deployment',
+    };
+
+    function switchTab(tab) {
+      ['scan', 'catalog', 'custom', 'logs', 'agent'].forEach(t => {
+        $('view-' + t).classList.toggle('hidden', t !== tab);
+        const btn = document.querySelector('.nav-btn[data-tab="' + t + '"]');
+        if (btn) {
+          btn.className = 'nav-btn w-full flex items-center gap-3 px-3 py-2.5 rounded-lg text-sm font-medium transition-colors ' +
+            (t === tab ? 'bg-brand text-white' : 'text-slate-300 hover:bg-slate-800 hover:text-white');
+        }
+      });
+      $('page-title').textContent = TAB_TITLES[tab] || '';
+      $('mobile-nav-select').value = tab;
+      if (tab === 'logs' || tab === 'custom' || tab === 'scan') refreshAgentData();
+    }
+
+    /* ---------------- Agent guide commands ---------------- */
+    function renderAgentGuide() {
+      const py = BASE_URL + 'agent/printhub_agent.py';
+      const ps1 = BASE_URL + 'agent/PrintHubAgent.ps1';
+      $('dl-py').href = py;
+      $('dl-ps1').href = ps1;
+      $('cmd-windows').textContent =
+`# เปิด PowerShell แบบ Run as Administrator
+mkdir "$env:USERPROFILE\\printhub-agent" -Force | Out-Null
+Invoke-WebRequest "${ps1}" -OutFile "$env:USERPROFILE\\printhub-agent\\PrintHubAgent.ps1"
+powershell -ExecutionPolicy Bypass -File "$env:USERPROFILE\\printhub-agent\\PrintHubAgent.ps1"
+
+# อยากลองก่อนไม่แก้อะไร: เพิ่ม -DryRun ต่อท้าย
+# จำกัด origin: เพิ่ม -AllowedOrigin "https://your.site"`;
+      $('cmd-macos').textContent =
+`mkdir -p ~/printhub-agent && cd ~/printhub-agent
+curl -fsSLO "${py}"
+python3 printhub_agent.py
+
+# อยากลองก่อนไม่แก้อะไร: python3 printhub_agent.py --dry-run
+# เปิดจากไฟล์ในเครื่อง (file://): เพิ่ม --allow-origin null`;
+    }
+
+    /* ---------------- Events ---------------- */
+    document.addEventListener('DOMContentLoaded', async () => {
+      // nav
+      document.querySelectorAll('.nav-btn').forEach(btn => btn.addEventListener('click', () => switchTab(btn.dataset.tab)));
+      $('mobile-nav-select').addEventListener('change', (e) => switchTab(e.target.value));
+
+      // os pills
+      $('os-pills').addEventListener('click', (e) => {
+        const btn = e.target.closest('.os-pill');
+        if (!btn) return;
+        state.osKey = btn.dataset.os;
+        state.osLabel = OS_LABELS[btn.dataset.os] || btn.dataset.os;
+        state.osSource = 'manual';
+        state.osPinned = true;   // ผู้ใช้เลือกเอง — Agent ไม่ต้องเขียนทับ
+        renderOS();
+        renderPrinters();
+      });
+
+      // filters
+      $('search-input').addEventListener('input', renderPrinters);
+      $('brand-filter').addEventListener('change', renderPrinters);
+      $('type-filter').addEventListener('change', renderPrinters);
+
+      // scan
+      $('btn-scan').addEventListener('click', scanNetwork);
+      $('btn-refresh-installed').addEventListener('click', async () => { await refreshAgentData(); showToast('รีเฟรชรายการเครื่องพิมพ์แล้ว'); });
+
+      // delegated clicks
+      document.addEventListener('click', (e) => {
+        const t = e.target.closest('[data-open-modal]');
+        if (t) { openModal({ printerId: t.dataset.openModal, tab: t.dataset.tab }); return; }
+        const closeBtn = e.target.closest('[data-close-modal]');
+        if (closeBtn) { closeModal(); return; }
+        const tabBtn = e.target.closest('[data-mtab]');
+        if (tabBtn) { switchModalTab(tabBtn.dataset.mtab); return; }
+        const goto = e.target.closest('[data-goto-tab]');
+        if (goto) { switchTab(goto.dataset.gotoTab); return; }
+        const piped = e.target.closest('[data-install-discovered]');
+        if (piped) {
+          const d = state.discovered[Number(piped.dataset.installDiscovered)];
+          if (!d) return;
+          const match = findCatalogMatch(d.makeModel || d.mdns || d.name);
+          openModal({
+            printerId: match ? match.id : '',
+            name: d.makeModel || d.mdns || d.name || ('Printer ' + d.ip),
+            ip: d.ip,
+            protocol: d.ipp ? 'ipp' : 'raw',
+          });
+          return;
+        }
+        const scr = e.target.closest('[data-script-discovered]');
+        if (scr) {
+          const d = state.discovered[Number(scr.dataset.scriptDiscovered)];
+          if (!d) return;
+          const match = findCatalogMatch(d.makeModel || d.mdns || d.name);
+          openModal({
+            printerId: match ? match.id : '',
+            name: d.makeModel || d.mdns || d.name || ('Printer ' + d.ip),
+            ip: d.ip,
+            protocol: d.ipp ? 'ipp' : 'raw',
+            tab: 'script',
+          });
+          return;
+        }
+        const tp = e.target.closest('[data-test-print]');
+        if (tp) { testPrint(tp.dataset.testPrint); return; }
+      });
+
+      // modal inputs
+      $('modal-ip-input').addEventListener('input', updateGeneratedScript);
+      $('modal-display-name').addEventListener('input', updateGeneratedScript);
+      $('modal-driver-file').addEventListener('change', () => { renderModalPlan(); updateGeneratedScript(); });
+      document.querySelectorAll('input[name="conn-type"]').forEach(r => r.addEventListener('change', () => { renderModalPlan(); updateGeneratedScript(); }));
+      $('script-os-override').addEventListener('change', updateGeneratedScript);
+      $('btn-start-install').addEventListener('click', startInstall);
+      $('btn-copy-script').addEventListener('click', () => copyText($('script-code-output').textContent, 'คัดลอกสคริปต์แล้ว'));
+      $('btn-download-script').addEventListener('click', downloadScript);
+      $('btn-test-print').addEventListener('click', () => testPrint($('btn-test-print').dataset.queue));
+      $('btn-retry-agent').addEventListener('click', async () => { await pingAgent(); showToast(state.agent.connected ? 'เชื่อมต่อ Agent แล้ว' : 'ยังไม่พบ Agent ที่ 127.0.0.1:45800'); });
+
+      // logs
+      $('btn-clear-logs').addEventListener('click', clearLogs);
+
+      // custom form
+      $('custom-install-form').addEventListener('submit', async (e) => {
+        e.preventDefault();
+        const name = ($('custom-brand').value + ' ' + $('custom-model').value).trim();
+        const ip = $('custom-ip').value.trim();
+        const protocol = $('custom-protocol').value;
+        const file = $('custom-driver-file').value;
+        if (!state.agent.connected) { switchTab('agent'); showToast('ต้องเชื่อมต่อ Agent ก่อน'); return; }
+        openModal({ name: name, ip: ip, protocol: protocol, tab: 'install' });
+        // เลือกไฟล์ไดรเวอร์ที่ผู้ใช้เลือกไว้
+        $('modal-driver-file').value = file;
+        renderModalPlan();
+        updateGeneratedScript();
+      });
+
+      // driver upload
+      $('btn-upload-driver').addEventListener('click', () => $('driver-upload-input').click());
+      $('driver-upload-input').addEventListener('change', async (e) => {
+        const f = e.target.files && e.target.files[0];
+        if (f) await uploadDriverFile(f);
+        e.target.value = '';
+      });
+
+      // init
+      renderAgentGuide();
+      await detectOSWithoutAgent();
+      renderOS();
+      await loadCatalog();
+      await pingAgent();
+      renderOS();
+      renderPrinters();
+      renderLogs();
+      renderAgentStatus();
+      setInterval(pingAgent, 4000);
+    });
+
+    async function testPrint(queue) {
+      if (!state.agent.connected) { showToast('ต้องเชื่อมต่อ Agent'); return; }
+      try {
+        const res = await agentFetch('/api/test-print', { method: 'POST', body: { queue: queue } }, 40000);
+        const r = res.result || {};
+        showToast(r.ok ? 'ส่งหน้าทดสอบไปที่คิว ' + queue : ('ทดสอบพิมพ์ไม่สำเร็จ: ' + (r.detail || '')));
+      } catch (e) { showToast('ทดสอบพิมพ์ไม่สำเร็จ: ' + e.message); }
+    }
+  </script>
+</body>
+</html>
