@@ -20,9 +20,10 @@
 param(
   [int]$Port = 45800,
   [switch]$DryRun,
-  [string[]]$AllowedOrigin = @("https://methanam.github.io"),
+  [string[]]$AllowedOrigin = @("https://methanam.github.io", "https://methadevil-ux.github.io"),
   [string]$Token = $env:PRINTHUB_TOKEN,
   [switch]$NoMdns,
+  [string]$WebUpstream = $env:PRINTHUB_WEB_UPSTREAM,
   [switch]$SelfTest
 )
 
@@ -33,7 +34,8 @@ $script:LogFile     = Join-Path $script:AppDir "logs.json"
 $script:IsDryRun   = ($DryRun.IsPresent -eq $true)
 $script:MaxUpload   = 64MB
 $script:MaxLogs     = 200
-$script:WebUpstream = "https://methanam.github.io/printhub-deploy/"
+if (-not $WebUpstream) { $WebUpstream = "https://methanam.github.io/printhub-deploy/" }
+$script:WebUpstream = $WebUpstream
 $script:WebCache    = @{}   # path -> @{ bytes = [byte[]]; type = string; time = [datetime] }
 $script:LogLock     = New-Object System.Object
 

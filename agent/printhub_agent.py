@@ -52,7 +52,7 @@ LOG_FILE = os.path.join(APP_DIR, "logs.json")
 MAX_UPLOAD = 64 * 1024 * 1024
 MAX_LOGS = 200
 GITHUB_PAGES_ORIGIN = "https://methanam.github.io"
-WEB_UPSTREAM = "https://methanam.github.io/printhub-deploy/"
+WEB_UPSTREAM = os.environ.get("PRINTHUB_WEB_UPSTREAM") or "https://methanam.github.io/printhub-deploy/"
 WEB_CACHE_DIR = os.path.join(APP_DIR, "webcache")
 WEB_ROUTES = {
     "/": ("index.html", "text/html; charset=utf-8", 300),
@@ -64,6 +64,7 @@ WEB_ROUTES = {
 }
 DEFAULT_ORIGINS = [
     GITHUB_PAGES_ORIGIN,
+    "https://methadevil-ux.github.io",   # repo สำรอง: methadevil-ux/auto-driver
     "http://localhost:8000",
     "http://127.0.0.1:8000",
 ]

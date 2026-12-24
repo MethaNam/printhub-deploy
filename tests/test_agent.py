@@ -272,6 +272,16 @@ class TestHttpApi(unittest.TestCase):
         self.assertEqual(headers.get("Access-Control-Allow-Private-Network"), "true")
         self.assertIn("POST", headers.get("Access-Control-Allow-Methods", ""))
 
+    def test_cors_preflight_second_pages_origin(self):
+        # repo สำรอง methadevil-ux/auto-driver → https://methadevil-ux.github.io ต้องผ่าน allowlist ด้วย
+        origin = "https://methadevil-ux.github.io"
+        status, headers, _ = self._req(
+            "OPTIONS", "/api/discover", raw=True,
+            headers={"Origin": origin, "Access-Control-Request-Method": "POST"},
+        )
+        self.assertEqual(status, 204)
+        self.assertEqual(headers.get("Access-Control-Allow-Origin"), origin)
+
     def test_cors_blocks_unknown_origin(self):
         status, body = self._req("GET", "/health", headers={"Origin": "https://evil.example"})
         self.assertEqual(status, 403)
