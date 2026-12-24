@@ -166,7 +166,7 @@ python3 printhub_agent.py --dry-run          # หรือ PowerShell: -DryRun
 - **ฟอนต์ไม่บล็อก render**: `media="print" onload="this.media='all'"` + fallback เป็นฟอนต์ระบบถ้าเครือข่ายองค์กรบล็อก Google Fonts
 - **agent เสิร์ฟ UI เอง** (ดูข้อ 1) → ในการใช้งานจริง Pages ถูกเรียกแค่ครั้งแรก/5 นาที (มี cache TTL 300 วิที่ `~/.printhub/webcache`)
   เพราะฉะนั้นโหลดที่ Pages จริง ≈ 100 req / 5 นาที = เบามาก
-- `index.html` ตอนนี้ ~91 KB + `app.css` 23 KB + `catalog/printers.json` 8 KB ต่อผู้ใช้ 1 คน (browser cache ต่อได้ตามปกติ)
+- ขนาดต่อผู้ใช้ 1 คน: `index.html` 102 KB → **23 KB gzip** · `app.css` 23.5 KB → **5 KB gzip** · `catalog/printers.json` 8 KB → **1.7 KB gzip** (Pages บีบ gzip ให้เอง) ≈ **30 KB ต่อคน** ⇒ 100 คนพร้อมกัน ≈ 3 MB
 
 ข้อจำกัดที่ควรรู้: GitHub Pages เป็น static hosting ไม่มี SLA — ถ้าต้องรองรับมากกว่า 100 คนพร้อมกันหรือต้องการ latency ต่ำในไทย
 ให้ mirror ขึ้น CDN อื่น (Cloudflare Pages / S3+CloudFront) โดยใช้ไฟล์ชุดเดียวกัน — repo นี้ไม่ผูกกับ GitHub Pages
