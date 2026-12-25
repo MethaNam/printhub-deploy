@@ -297,6 +297,22 @@ class TestHttpApi(unittest.TestCase):
         status, body = self._req("POST", "/api/discover", {"subnet": "10.0.0.0/8", "mdns": False})
         self.assertEqual(status, 400)
 
+    def test_install_ignores_windows_driver_name_on_cups(self):
+        # หน้าเว็บเคยส่ง "Microsoft IPP Class Driver" มาบน macOS ทำให้ lpadmin -m <ชื่อผิด> พัง
+        status, body = self._req("POST", "/api/install", {
+            "name": "Wrong Driver Name Test",
+            "ip": "192.168.1.60",
+            "protocol": "raw",
+            "driverless": True,
+            "driverName": "Microsoft IPP Class Driver",
+            "dryRun": True,
+        })
+        self.assertEqual(status, 200)
+        cmds = " ".join(body["result"].get("commands", []))
+        if not sys.platform.startswith("win"):
+            self.assertIn("-m everywhere", cmds)
+            self.assertNotIn("Microsoft IPP Class Driver", cmds)
+
     def test_install_dry_run_macos(self):
         status, body = self._req("POST", "/api/install", {
             "name": "HP LaserJet Pro M404dn",

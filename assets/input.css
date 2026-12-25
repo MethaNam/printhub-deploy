@@ -1,0 +1,48 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* ---- custom styles (เดิมอยู่ใน <style> ของ index.html) ---- */
+::-webkit-scrollbar { width: 6px; height: 6px; }
+::-webkit-scrollbar-track { background: #f1f5f9; }
+::-webkit-scrollbar-thumb { background: #cbd5e1; border-radius: 9999px; }
+::-webkit-scrollbar-thumb:hover { background: #94a3b8; }
+@keyframes fadeIn { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: translateY(0); } }
+.animate-fade-in { animation: fadeIn 0.25s ease-out forwards; }
+.spin { animation: spin 0.9s linear infinite; }
+@keyframes spin { to { transform: rotate(360deg); } }
+pre.code { white-space: pre; }
+
+/* =====================================================================
+   Friendly UI (สำหรับผู้ใช้ระดับ low-technology): ตัวหนังสือโตขึ้น + สีสื่อความหมาย
+   ===================================================================== */
+html { font-size: 16px; }
+body { font-size: 1rem; line-height: 1.6; }
+
+/* ปุ่ม/การ์ด: เงาชัดขึ้น กดง่ายขึ้น */
+.btn-big { min-height: 2.9rem; font-size: 0.95rem; font-weight: 600; border-radius: 0.9rem; display: inline-flex; align-items: center; justify-content: center; gap: 0.5rem; }
+.card-round { border-radius: 1.25rem; }
+
+/* ขั้นตอน 1-2-3 */
+.step-badge { width: 2.6rem; height: 2.6rem; border-radius: 9999px; display: inline-flex; align-items: center; justify-content: center; font-weight: 700; font-size: 1.1rem; color: #fff; flex: none; box-shadow: 0 6px 14px -6px rgba(0,0,0,.4); }
+.step-1 { background: #2563EB; }
+.step-2 { background: #0EA5E9; }
+.step-3 { background: #10B981; }
+
+/* วงกลมไอคอนใหญ่ */
+.icon-bubble { width: 3.25rem; height: 3.25rem; border-radius: 1rem; display: flex; align-items: center; justify-content: center; flex: none; }
+.icon-bubble svg { width: 1.75rem; height: 1.75rem; }
+
+/* แถบสีสถานะ / คำอธิบายสี */
+.legend-dot { width: .8rem; height: .8rem; border-radius: 9999px; display: inline-block; }
+
+/* ปรับตัวอักษรเล็กให้อ่านง่ายขึ้น (override หลัง utilities) */
+.text-xs { font-size: 0.8125rem; line-height: 1.5; }
+.text-sm { font-size: 0.9375rem; line-height: 1.55; }
+[class*="text-[11px]"] { font-size: 0.78rem !important; line-height: 1.4; }
+[class*="text-[10px]"] { font-size: 0.72rem !important; }
+
+/* โฟกัสมองเห็นชัด (เข้าถึงง่าย) */
+button:focus-visible, a:focus-visible, input:focus-visible, select:focus-visible {
+  outline: 3px solid #93c5fd; outline-offset: 2px;
+}

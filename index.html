@@ -18,94 +18,120 @@
 <body class="bg-slate-50 text-slate-800 antialiased min-h-screen flex flex-col">
 
   <!-- Agent status banner -->
-  <div id="agent-banner" class="bg-amber-50 border-b border-amber-200 px-4 py-2 text-xs text-amber-900">
-    <div class="max-w-7xl mx-auto flex flex-wrap items-center justify-center gap-2 text-center">
-      <span class="w-2 h-2 rounded-full bg-amber-500"></span>
-      <span id="agent-banner-text">กำลังตรวจสอบ PrintHub Local Agent บนเครื่องนี้…</span>
-      <button onclick="switchTab('agent')" class="underline font-semibold hover:text-amber-700">วิธีเปิดใช้งาน Agent</button>
+  <div id="agent-banner" class="bg-amber-100 border-b-2 border-amber-300 px-4 py-3 text-sm text-amber-900">
+    <div class="max-w-7xl mx-auto flex flex-wrap items-center justify-center gap-x-2 gap-y-1.5 text-center">
+      <span id="agent-banner-text">กำลังตรวจสอบโปรแกรมช่วยติดตั้งบนเครื่องนี้…</span>
+      <button onclick="switchTab('agent')" class="px-3 py-1 rounded-full bg-white/80 hover:bg-white text-xs font-bold border border-amber-300">วิธีเปิดใช้งาน</button>
     </div>
   </div>
 
   <div class="flex flex-1 min-h-0">
     <!-- Sidebar -->
-    <aside class="hidden lg:flex lg:flex-col lg:w-64 bg-navy text-slate-300 shrink-0 border-r border-slate-800">
-      <div class="h-16 flex items-center gap-3 px-6 border-b border-slate-700/60">
-        <div class="w-9 h-9 rounded-xl bg-brand flex items-center justify-center text-white shadow-lg shadow-blue-500/30">
-          <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 17h2a2 2 0 002-2v-4a2 2 0 00-2-2H5a2 2 0 00-2 2v4a2 2 0 002 2h2m2 4h6a2 2 0 002-2v-4a2 2 0 00-2-2H9a2 2 0 00-2 2v4a2 2 0 002 2zm8-12V5a2 2 0 00-2-2H9a2 2 0 00-2 2v4h10z"></path>
-          </svg>
+    <aside class="hidden lg:flex lg:flex-col lg:w-72 bg-navy text-slate-300 shrink-0 border-r border-slate-800">
+      <div class="h-20 flex items-center gap-3 px-5 border-b border-slate-700/60">
+        <div class="relative w-11 h-11 rounded-2xl bg-gradient-to-br from-blue-500 to-indigo-600 flex items-center justify-center text-white shadow-lg shadow-blue-500/40 shrink-0">
+          <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 17h2a2 2 0 002-2v-4a2 2 0 00-2-2H5a2 2 0 00-2 2v4a2 2 0 002 2h2m2 4h6a2 2 0 002-2v-4a2 2 0 00-2-2H9a2 2 0 00-2 2v4a2 2 0 002 2zm8-12V5a2 2 0 00-2-2H9a2 2 0 00-2 2v4h10z"></path></svg>
+          <span class="absolute -bottom-1 -right-1 w-5 h-5 rounded-full bg-emerald-500 ring-2 ring-navy flex items-center justify-center">
+            <svg class="w-3 h-3 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="3" d="M5 13l4 4L19 7"></path></svg>
+          </span>
         </div>
-        <div>
-          <h1 class="font-bold text-white text-base leading-tight tracking-tight">PrintHub Deploy</h1>
-          <p id="side-os-label" class="text-[11px] text-slate-400">ตรวจระบบปฏิบัติการ…</p>
+        <div class="min-w-0">
+          <h1 class="font-bold text-white text-lg leading-tight tracking-tight">PrintHub Deploy</h1>
+          <p class="text-[11px] text-slate-400">ติดตั้งเครื่องพิมพ์ง่าย ๆ</p>
+          <p id="side-os-label" class="text-[11px] text-emerald-300/90 truncate">ตรวจระบบปฏิบัติการ…</p>
         </div>
       </div>
 
-      <nav class="flex-1 px-3 py-5 space-y-1">
-        <button data-tab="scan" class="nav-btn w-full flex items-center gap-3 px-3 py-2.5 rounded-lg text-sm font-medium transition-colors">
-          <svg class="w-5 h-5 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"></path></svg>
-          ตรวจหาเครื่องพิมพ์ (Auto)
+      <nav class="flex-1 px-3 py-5 space-y-1.5">
+        <button data-tab="scan" class="nav-btn w-full flex items-center gap-3 px-3 py-3 rounded-xl text-sm font-medium transition-colors">
+          <span class="w-9 h-9 rounded-xl bg-blue-500/20 text-blue-300 flex items-center justify-center shrink-0">
+            <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"></path></svg>
+          </span>
+          <span class="text-left leading-tight">หาเครื่องพิมพ์<br><span class="text-[11px] opacity-70">สแกนหาอัตโนมัติในออฟฟิศ</span></span>
         </button>
-        <button data-tab="catalog" class="nav-btn w-full flex items-center gap-3 px-3 py-2.5 rounded-lg text-sm font-medium transition-colors">
-          <svg class="w-5 h-5 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2H6a2 2 0 01-2-2V6zM14 6a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2h-2a2 2 0 01-2-2V6zM4 16a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2H6a2 2 0 01-2-2v-2zM14 16a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2h-2a2 2 0 01-2-2v-2z"></path></svg>
-          คลังไดรเวอร์ (Catalog)
+        <button data-tab="catalog" class="nav-btn w-full flex items-center gap-3 px-3 py-3 rounded-xl text-sm font-medium transition-colors">
+          <span class="w-9 h-9 rounded-xl bg-violet-500/20 text-violet-300 flex items-center justify-center shrink-0">
+            <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2H6a2 2 0 01-2-2V6zM14 6a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2h-2a2 2 0 01-2-2V6zM4 16a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2H6a2 2 0 01-2-2v-2zM14 16a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2h-2a2 2 0 01-2-2v-2z"></path></svg>
+          </span>
+          <span class="text-left leading-snug">รุ่นที่รองรับ<br><span class="text-[11px] opacity-70">เลือกจากรายการได้เลย</span></span>
         </button>
-        <button data-tab="custom" class="nav-btn w-full flex items-center gap-3 px-3 py-2.5 rounded-lg text-sm font-medium transition-colors">
-          <svg class="w-5 h-5 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4v16m8-8H4"></path></svg>
-          ติดตั้งเอง / IP / ไฟล์ไดรเวอร์
+        <button data-tab="custom" class="nav-btn w-full flex items-center gap-3 px-3 py-3 rounded-xl text-sm font-medium transition-colors">
+          <span class="w-9 h-9 rounded-xl bg-amber-500/20 text-amber-300 flex items-center justify-center shrink-0">
+            <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4v16m8-8H4"></path></svg>
+          </span>
+          <span class="text-left leading-tight">ติดตั้งเอง (ใส่ IP)<br><span class="text-[11px] opacity-70">สำหรับรุ่นที่ไม่อยู่ในรายการ</span></span>
         </button>
-        <button data-tab="logs" class="nav-btn w-full flex items-center gap-3 px-3 py-2.5 rounded-lg text-sm font-medium transition-colors">
-          <svg class="w-5 h-5 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2m-3 7h3m-3 4h3m-6-4h.01M9 16h.01"></path></svg>
-          ประวัติการติดตั้ง (Logs)
-          <span id="log-count-badge" class="ml-auto bg-slate-700 text-slate-200 text-xs px-2 py-0.5 rounded-full">0</span>
+        <button data-tab="logs" class="nav-btn w-full flex items-center gap-3 px-3 py-3 rounded-xl text-sm font-medium transition-colors">
+          <span class="w-9 h-9 rounded-xl bg-teal-500/20 text-teal-300 flex items-center justify-center shrink-0">
+            <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2m-3 7h3m-3 4h3m-6-4h.01M9 16h.01"></path></svg>
+          </span>
+          <span class="text-left leading-tight">ประวัติที่ติดตั้ง<br><span class="text-[11px] opacity-70">ดูย้อนหลังได้</span></span>
+          <span id="log-count-badge" class="ml-auto bg-slate-700 text-slate-100 text-xs px-2 py-0.5 rounded-full">0</span>
         </button>
-        <button data-tab="agent" class="nav-btn w-full flex items-center gap-3 px-3 py-2.5 rounded-lg text-sm font-medium transition-colors">
-          <svg class="w-5 h-5 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 12h14M5 12a2 2 0 01-2-2V6a2 2 0 012-2h14a2 2 0 012 2v4a2 2 0 01-2 2M5 12a2 2 0 00-2 2v4a2 2 0 002 2h14a2 2 0 002-2v-4a2 2 0 00-2-2m-2-4h.01M17 16h.01"></path></svg>
-          คู่มือ Local Agent
+        <button data-tab="agent" class="nav-btn w-full flex items-center gap-3 px-3 py-3 rounded-xl text-sm font-medium transition-colors">
+          <span class="w-9 h-9 rounded-xl bg-slate-600/40 text-slate-200 flex items-center justify-center shrink-0">
+            <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 12h14M5 12a2 2 0 01-2-2V6a2 2 0 012-2h14a2 2 0 012 2v4a2 2 0 01-2 2M5 12a2 2 0 00-2 2v4a2 2 0 002 2h14a2 2 0 002-2v-4a2 2 0 00-2-2m-2-4h.01M17 16h.01"></path></svg>
+          </span>
+          <span class="text-left leading-tight">วิธีเปิดใช้งาน<br><span class="text-[11px] opacity-70">ครั้งแรกต้องทำตามนี้</span></span>
         </button>
+
+        <!-- คำอธิบายสี -->
+        <div class="mt-5 mx-1 px-3 py-3 rounded-xl bg-slate-800/60 border border-slate-700 text-[11px] text-slate-300 space-y-1.5">
+          <p class="font-semibold text-slate-200 mb-1">สีบอกอะไร</p>
+          <p><span class="legend-dot bg-emerald-400 mr-1.5"></span>จุดเขียว = พร้อม / สำเร็จแล้ว</p>
+          <p><span class="legend-dot bg-amber-400 mr-1.5"></span>จุดเหลือง = ต้องทำขั้นต่อไป</p>
+          <p><span class="legend-dot bg-red-400 mr-1.5"></span>จุดแดง = ติดปัญหา</p>
+          <p class="text-slate-400 pt-1">ตัวอักษรสีในกรอบ = ยี่ห้อเครื่องพิมพ์</p>
+        </div>
       </nav>
 
       <div class="p-4 border-t border-slate-700/60">
-        <div class="bg-slate-800/80 rounded-xl p-3.5 border border-slate-700">
+        <div id="side-agent-card" class="bg-slate-800/80 rounded-2xl p-4 border border-slate-700">
           <div class="flex items-center justify-between mb-1.5">
-            <span class="text-xs font-medium text-slate-300">สถานะ Local Agent</span>
-            <span class="flex h-2.5 w-2.5 relative">
+            <span class="text-xs font-semibold text-slate-200">โปรแกรมช่วยติดตั้ง</span>
+            <span class="flex h-3 w-3 relative">
               <span id="side-agent-ping" class="animate-ping absolute inline-flex h-full w-full rounded-full bg-amber-400 opacity-75"></span>
-              <span id="side-agent-dot" class="relative inline-flex rounded-full h-2.5 w-2.5 bg-amber-500"></span>
+              <span id="side-agent-dot" class="relative inline-flex rounded-full h-3 w-3 bg-amber-500"></span>
             </span>
           </div>
-          <p id="side-agent-text" class="text-[11px] text-amber-300 font-medium">กำลังตรวจสอบ…</p>
-          <p id="side-agent-sub" class="text-[10px] text-slate-400 mt-1">ต้องรัน Agent บนเครื่องนี้เพื่อติดตั้งจริง</p>
+          <p id="side-agent-text" class="text-sm text-amber-300 font-semibold">กำลังตรวจสอบ…</p>
+          <p id="side-agent-sub" class="text-[11px] text-slate-400 mt-1">ต้องเปิดโปรแกรมนี้ก่อนจึงจะติดตั้งได้</p>
         </div>
       </div>
     </aside>
 
     <!-- Main -->
     <div class="flex-1 flex flex-col min-w-0">
-      <header class="lg:hidden bg-navy text-white h-14 px-4 flex items-center justify-between sticky top-0 z-30 shadow-sm">
+      <header class="lg:hidden bg-navy text-white h-16 px-4 flex items-center justify-between sticky top-0 z-30 shadow-sm">
         <div class="flex items-center gap-2.5">
-          <div class="w-8 h-8 rounded-lg bg-brand flex items-center justify-center">
-            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 17h2a2 2 0 002-2v-4a2 2 0 00-2-2H5a2 2 0 00-2 2v4a2 2 0 002 2h2m2 4h6a2 2 0 002-2v-4a2 2 0 00-2-2H9a2 2 0 00-2 2v4a2 2 0 002 2zm8-12V5a2 2 0 00-2-2H9a2 2 0 00-2 2v4h10z"></path></svg>
+          <div class="relative w-10 h-10 rounded-xl bg-gradient-to-br from-blue-500 to-indigo-600 flex items-center justify-center">
+            <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 17h2a2 2 0 002-2v-4a2 2 0 00-2-2H5a2 2 0 00-2 2v4a2 2 0 002 2h2m2 4h6a2 2 0 002-2v-4a2 2 0 00-2-2H9a2 2 0 00-2 2v4a2 2 0 002 2zm8-12V5a2 2 0 00-2-2H9a2 2 0 00-2 2v4h10z"></path></svg>
+            <span class="absolute -bottom-1 -right-1 w-4 h-4 rounded-full bg-emerald-500 ring-2 ring-navy flex items-center justify-center">
+              <svg class="w-2.5 h-2.5 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="3" d="M5 13l4 4L19 7"></path></svg>
+            </span>
           </div>
-          <span class="font-bold text-sm">PrintHub Deploy</span>
+          <div class="leading-tight">
+            <span class="font-bold text-base block">PrintHub Deploy</span>
+            <span class="text-[11px] text-slate-400">ติดตั้งเครื่องพิมพ์ง่าย ๆ</span>
+          </div>
         </div>
-        <select id="mobile-nav-select" class="bg-slate-800 text-xs text-white rounded-lg px-2.5 py-1.5 border border-slate-700 outline-none">
-          <option value="scan">ตรวจหาเครื่องพิมพ์</option>
-          <option value="catalog">คลังไดรเวอร์</option>
-          <option value="custom">ติดตั้งเอง / IP</option>
-          <option value="logs">ประวัติการติดตั้ง</option>
-          <option value="agent">คู่มือ Local Agent</option>
+        <select id="mobile-nav-select" class="bg-slate-800 text-sm text-white rounded-xl px-3 py-2 border border-slate-700 outline-none">
+          <option value="scan">หาเครื่องพิมพ์</option>
+          <option value="catalog">รุ่นที่รองรับ</option>
+          <option value="custom">ติดตั้งเอง (ใส่ IP)</option>
+          <option value="logs">ประวัติที่ติดตั้ง</option>
+          <option value="agent">วิธีเปิดใช้งาน</option>
         </select>
       </header>
 
-      <header class="hidden lg:flex h-16 bg-white border-b border-slate-200 px-8 items-center justify-between sticky top-0 z-20">
-        <h2 id="page-title" class="text-lg font-bold text-slate-900">ตรวจหาเครื่องพิมพ์อัตโนมัติ</h2>
+      <header class="hidden lg:flex h-20 bg-white border-b border-slate-200 px-8 items-center justify-between sticky top-0 z-20">
+        <h2 id="page-title" class="text-xl font-bold text-slate-900">หาเครื่องพิมพ์</h2>
         <div class="flex items-center gap-4">
-          <div id="os-detect-pill" class="flex items-center gap-2 text-xs bg-slate-100 text-slate-700 border border-slate-200 px-3 py-1.5 rounded-full font-medium">
+          <div id="os-detect-pill" class="flex items-center gap-2 text-xs bg-slate-100 text-slate-700 border border-slate-200 px-3 py-2 rounded-full font-medium">
             <span class="w-2 h-2 rounded-full bg-slate-400"></span>
             <span id="os-detect-text">กำลังตรวจ OS…</span>
           </div>
-          <div class="h-8 w-8 rounded-full bg-slate-200 flex items-center justify-center text-xs font-bold text-slate-700 border border-slate-300">IT</div>
+          <div class="h-9 w-9 rounded-full bg-slate-200 flex items-center justify-center text-xs font-bold text-slate-700 border border-slate-300">IT</div>
         </div>
       </header>
 
@@ -113,62 +139,124 @@
 
         <!-- ============ VIEW: SCAN / AUTO-DETECT ============ -->
         <section id="view-scan" class="space-y-6 animate-fade-in">
-          <div class="bg-white rounded-2xl border border-slate-200 p-5 shadow-sm">
-            <div class="flex flex-col md:flex-row md:items-start justify-between gap-4">
-              <div class="flex items-start gap-3">
-                <div class="w-10 h-10 rounded-xl bg-blue-50 text-brand flex items-center justify-center shrink-0">
-                  <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15"></path></svg>
+
+          <!-- 3 ขั้นตอน (สำหรับผู้ใช้ทั่วไป) -->
+          <div class="rounded-3xl p-6 sm:p-7 text-white shadow-lg bg-gradient-to-br from-blue-600 via-blue-500 to-sky-500">
+            <div class="flex items-start gap-3 mb-5">
+              <div class="w-12 h-12 rounded-2xl bg-white/20 flex items-center justify-center shrink-0">
+                <svg class="w-7 h-7" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"></path></svg>
+              </div>
+              <div>
+                <h3 class="text-xl sm:text-2xl font-bold leading-snug">ติดตั้งเครื่องพิมพ์ ทำตาม 3 ขั้นตอนนี้</h3>
+                <p class="text-sm text-blue-50/90 mt-0.5">ไม่ต้องพิมพ์คำสั่งเอง ระบบจัดการให้ทั้งหมด</p>
+              </div>
+            </div>
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+              <div class="bg-white text-slate-800 rounded-2xl p-5 border-t-4 border-blue-500 shadow-sm">
+                <div class="flex items-center gap-3 mb-2">
+                  <span class="step-badge step-1">1</span>
+                  <span class="icon-bubble bg-blue-50 text-blue-600">
+                    <svg fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 12h14M5 12a2 2 0 01-2-2V6a2 2 0 012-2h14a2 2 0 012 2v4a2 2 0 01-2 2M5 12a2 2 0 00-2 2v4a2 2 0 002 2h14a2 2 0 002-2v-4a2 2 0 00-2-2m-2-4h.01M17 16h.01"></path></svg>
+                  </span>
+                </div>
+                <h4 class="font-bold text-base">เปิดโปรแกรมช่วยติดตั้ง</h4>
+                <p class="text-sm text-slate-600 mt-1">ทำครั้งเดียวต่อเครื่อง — <button data-goto-tab="agent" class="text-brand font-semibold underline">ดูวิธีเปิด</button></p>
+              </div>
+              <div class="bg-white text-slate-800 rounded-2xl p-5 border-t-4 border-sky-500 shadow-sm">
+                <div class="flex items-center gap-3 mb-2">
+                  <span class="step-badge step-2">2</span>
+                  <span class="icon-bubble bg-sky-50 text-sky-600">
+                    <svg fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"></path></svg>
+                  </span>
+                </div>
+                <h4 class="font-bold text-base">กด “สแกนหาเครื่องพิมพ์”</h4>
+                <p class="text-sm text-slate-600 mt-1">ระบบจะหาเครื่องพิมพ์ที่เปิดอยู่ในออฟฟิศให้เอง</p>
+              </div>
+              <div class="bg-white text-slate-800 rounded-2xl p-5 border-t-4 border-emerald-500 shadow-sm">
+                <div class="flex items-center gap-3 mb-2">
+                  <span class="step-badge step-3">3</span>
+                  <span class="icon-bubble bg-emerald-50 text-emerald-600">
+                    <svg fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-5l-4 4m0 0l-4-4m4 4V4"></path></svg>
+                  </span>
+                </div>
+                <h4 class="font-bold text-base">กด “ติดตั้ง” ข้างชื่อเครื่อง</h4>
+                <p class="text-sm text-slate-600 mt-1">รอสักครู่ แล้วพิมพ์ได้ทันที</p>
+              </div>
+            </div>
+          </div>
+
+          <!-- สแกน -->
+          <div class="bg-white card-round border border-slate-200 p-6 shadow-sm">
+            <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-5">
+              <div class="flex items-start gap-4">
+                <div class="icon-bubble bg-blue-100 text-blue-600">
+                  <svg fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15"></path></svg>
                 </div>
                 <div>
-                  <div class="flex items-center gap-2">
-                    <h3 class="font-bold text-slate-900 text-sm">ตรวจหาเครื่องพิมพ์ในวง LAN อัตโนมัติ</h3>
-                    <span class="inline-flex items-center px-2 py-0.5 rounded text-[11px] font-semibold bg-emerald-100 text-emerald-800">IPP + mDNS + Port Scan</span>
+                  <h3 class="font-bold text-slate-900 text-lg">สแกนหาเครื่องพิมพ์ในออฟฟิศ</h3>
+                  <p class="text-sm text-slate-600 mt-1">แค่กดปุ่มด้านล่าง ระบบจะค้นหาเครื่องพิมพ์ที่เปิดอยู่ และอ่านชื่อรุ่นให้เอง</p>
+                  <div class="flex flex-wrap gap-2 mt-2.5">
+                    <span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-[11px] font-semibold bg-emerald-100 text-emerald-800">
+                      <span class="legend-dot bg-emerald-500"></span> ค้นหาอัตโนมัติ
+                    </span>
+                    <span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-[11px] font-semibold bg-blue-100 text-blue-800">ไม่ต้องตั้งค่าอะไรเพิ่ม</span>
                   </div>
-                  <p class="text-xs text-slate-500 mt-1">
-                    Agent จะยิง <code class="font-mono">IPP Get-Printer-Attributes</code> เพื่ออ่านชื่อรุ่นจริง (printer-make-and-model) แล้วจับคู่กับคลังไดรเวอร์ให้เอง
-                    — ต้องเปิด Local Agent ก่อน
-                  </p>
                 </div>
               </div>
-              <div class="flex flex-wrap items-end gap-2.5">
-                <div>
-                  <label class="block text-[11px] font-semibold text-slate-600 mb-1">ช่วง IP ที่จะสแกน</label>
-                  <input id="subnet-input" type="text" placeholder="172.20.1.0/24" class="w-48 px-3 py-2 border border-slate-200 rounded-lg text-sm font-mono focus:ring-2 focus:ring-brand/20 focus:border-brand outline-none">
-                </div>
-                <button id="btn-scan" class="px-5 py-2 rounded-lg bg-brand hover:bg-brand-dark text-white text-sm font-semibold shadow-sm transition-colors flex items-center gap-2">
-                  <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"></path></svg>
+              <div class="flex flex-col sm:flex-row sm:items-end gap-3">
+                <button id="btn-scan" class="btn-big px-7 py-4 bg-brand hover:bg-brand-dark text-white text-base shadow-md shadow-blue-500/25 transition-colors">
+                  <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"></path></svg>
                   สแกนหาเครื่องพิมพ์
                 </button>
               </div>
             </div>
-            <div id="scan-status" class="hidden mt-4 text-xs rounded-xl border px-4 py-2.5"></div>
+            <details class="mt-4 group">
+              <summary class="cursor-pointer text-xs text-slate-400 hover:text-slate-600 select-none">ตั้งค่าขั้นสูง (สำหรับผู้ดูแลระบบ — ปกติไม่ต้องแตะ)</summary>
+              <div class="mt-3 flex flex-col sm:flex-row sm:items-end gap-3">
+                <div>
+                  <label class="block text-xs font-semibold text-slate-500 mb-1">ช่วงหมายเลขเครื่องในออฟฟิศ</label>
+                  <input id="subnet-input" type="text" placeholder="172.20.1.0/24" class="w-full sm:w-52 px-3.5 py-2.5 border border-slate-200 rounded-xl text-sm font-mono focus:ring-2 focus:ring-brand/20 focus:border-brand outline-none">
+                </div>
+              </div>
+            </details>
+            <div id="scan-status" class="hidden mt-4 text-sm rounded-xl border-2 px-4 py-3"></div>
           </div>
 
-          <!-- Discovered -->
-          <div class="bg-white rounded-2xl border border-slate-200 shadow-sm overflow-hidden">
-            <div class="px-5 py-4 border-b border-slate-100 flex items-center justify-between">
-              <div>
-                <h3 class="font-bold text-slate-900 text-sm">เครื่องพิมพ์ที่พบในวง LAN</h3>
-                <p class="text-xs text-slate-500 mt-0.5">กด "ติดตั้งอัตโนมัติ" เพื่อให้ Agent สร้างคิวพิมพ์ + เลือกไดรเวอร์ให้เอง</p>
+          <!-- เครื่องที่พบ -->
+          <div class="bg-white card-round border border-slate-200 shadow-sm overflow-hidden">
+            <div class="px-6 py-4 border-b border-slate-100 flex items-center justify-between gap-3">
+              <div class="flex items-center gap-3">
+                <span class="icon-bubble bg-sky-100 text-sky-600">
+                  <svg fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 17h2a2 2 0 002-2v-4a2 2 0 00-2-2H5a2 2 0 00-2 2v4a2 2 0 002 2h2m2 4h6a2 2 0 002-2v-4a2 2 0 00-2-2H9a2 2 0 00-2 2v4a2 2 0 002 2zm8-12V5a2 2 0 00-2-2H9a2 2 0 00-2 2v4h10z"></path></svg>
+                </span>
+                <div>
+                  <h3 class="font-bold text-slate-900 text-base">เครื่องพิมพ์ที่พบในออฟฟิศ</h3>
+                  <p class="text-sm text-slate-500">เจอแล้วกดปุ่มสีฟ้า “ติดตั้งเครื่องนี้” ได้เลย</p>
+                </div>
               </div>
-              <span id="discovered-count" class="text-xs font-semibold text-slate-500">ยังไม่ได้สแกน</span>
+              <span id="discovered-count" class="text-xs font-semibold text-slate-500 shrink-0">ยังไม่ได้สแกน</span>
             </div>
             <div id="discovered-list" class="divide-y divide-slate-100">
-              <div class="p-8 text-center text-xs text-slate-400">ยังไม่ได้สแกน — เปิด Agent แล้วกด "สแกนหาเครื่องพิมพ์"</div>
+              <div class="p-10 text-center text-sm text-slate-400">ยังไม่ได้สแกน — กดปุ่ม “สแกนหาเครื่องพิมพ์” ด้านบน</div>
             </div>
           </div>
 
-          <!-- Installed -->
-          <div class="bg-white rounded-2xl border border-slate-200 shadow-sm overflow-hidden">
-            <div class="px-5 py-4 border-b border-slate-100 flex items-center justify-between">
-              <div>
-                <h3 class="font-bold text-slate-900 text-sm">เครื่องพิมพ์ที่ติดตั้งอยู่บนเครื่องนี้</h3>
-                <p class="text-xs text-slate-500 mt-0.5">อ่านจาก Print Spooler (Windows) / CUPS (macOS) โดยตรง</p>
+          <!-- ติดตั้งแล้ว -->
+          <div class="bg-white card-round border border-slate-200 shadow-sm overflow-hidden">
+            <div class="px-6 py-4 border-b border-slate-100 flex items-center justify-between gap-3">
+              <div class="flex items-center gap-3">
+                <span class="icon-bubble bg-emerald-100 text-emerald-600">
+                  <svg fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path></svg>
+                </span>
+                <div>
+                  <h3 class="font-bold text-slate-900 text-base">ติดตั้งไว้ในเครื่องนี้แล้ว</h3>
+                  <p class="text-sm text-slate-500">รายการเครื่องพิมพ์ที่ใช้ได้อยู่ตอนนี้</p>
+                </div>
               </div>
-              <button id="btn-refresh-installed" class="text-xs font-medium text-brand hover:underline">รีเฟรช</button>
+              <button id="btn-refresh-installed" class="text-xs font-semibold text-brand hover:underline shrink-0">รีเฟรช</button>
             </div>
             <div id="installed-list" class="divide-y divide-slate-100">
-              <div class="p-6 text-center text-xs text-slate-400">ยังไม่ได้เชื่อมต่อ Agent</div>
+              <div class="p-8 text-center text-sm text-slate-400">ยังไม่ได้เชื่อมต่อโปรแกรมช่วยติดตั้ง</div>
             </div>
           </div>
         </section>
@@ -221,23 +309,30 @@
         <section id="view-custom" class="hidden animate-fade-in max-w-4xl mx-auto space-y-6">
           <div class="bg-white rounded-2xl border border-slate-200 shadow-sm overflow-hidden">
             <div class="p-6 border-b border-slate-100 bg-slate-50/60">
-              <h3 class="text-lg font-bold text-slate-900">ติดตั้งเครื่องพิมพ์แบบกำหนดเอง (Add by IP / Custom Driver)</h3>
-              <p class="text-sm text-slate-500 mt-1">สำหรับรุ่นที่ไม่มีในคลัง หรือต้องใช้ไฟล์ไดรเวอร์ของผู้ผลิต (.ppd / .inf)</p>
+              <div class="flex items-start gap-3">
+                <span class="icon-bubble bg-amber-100 text-amber-600">
+                  <svg fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4v16m8-8H4"></path></svg>
+                </span>
+                <div>
+                  <h3 class="text-lg font-bold text-slate-900">ติดตั้งเอง (กรอก IP เอง)</h3>
+                  <p class="text-sm text-slate-500 mt-1">ใช้เมื่อไม่พบรุ่นในรายการ “รุ่นที่รองรับ” — ต้องรู้หมายเลข IP ของเครื่องพิมพ์</p>
+                </div>
+              </div>
             </div>
             <form id="custom-install-form" class="p-6 space-y-5">
               <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
                 <div>
-                  <label class="block text-xs font-semibold text-slate-700 mb-1.5">ยี่ห้อ (Brand)</label>
+                  <label class="block text-xs font-semibold text-slate-700 mb-1.5">ยี่ห้อ</label>
                   <input id="custom-brand" required placeholder="เช่น Fuji Xerox, Pantum" class="w-full px-3.5 py-2.5 border border-slate-200 rounded-xl text-sm outline-none focus:ring-2 focus:ring-brand/20 focus:border-brand">
                 </div>
                 <div>
-                  <label class="block text-xs font-semibold text-slate-700 mb-1.5">ชื่อรุ่น (Model)</label>
+                  <label class="block text-xs font-semibold text-slate-700 mb-1.5">ชื่อรุ่น</label>
                   <input id="custom-model" required placeholder="เช่น DocuPrint P225db" class="w-full px-3.5 py-2.5 border border-slate-200 rounded-xl text-sm outline-none focus:ring-2 focus:ring-brand/20 focus:border-brand">
                 </div>
               </div>
               <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
                 <div>
-                  <label class="block text-xs font-semibold text-slate-700 mb-1.5">IP Address เครื่องพิมพ์</label>
+                  <label class="block text-xs font-semibold text-slate-700 mb-1.5">หมายเลข IP ของเครื่องพิมพ์</label>
                   <input id="custom-ip" required value="192.168.1.120" class="w-full px-3.5 py-2.5 border border-slate-200 rounded-xl text-sm font-mono outline-none focus:ring-2 focus:ring-brand/20 focus:border-brand">
                 </div>
                 <div>
@@ -279,25 +374,30 @@
         </section>
 
         <!-- ============ VIEW: LOGS ============ -->
-        <section id="view-logs" class="hidden animate-fade-in">
-          <div class="bg-white rounded-2xl border border-slate-200 shadow-sm overflow-hidden">
+        <section id="view-logs" class="hidden animate-fade-in space-y-5">
+          <div class="bg-white card-round border border-slate-200 shadow-sm overflow-hidden">
             <div class="p-5 sm:p-6 border-b border-slate-100 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
-              <div>
-                <h3 class="text-lg font-bold text-slate-900">ประวัติการติดตั้ง (Installation Logs)</h3>
-                <p id="logs-source" class="text-xs text-slate-500 mt-0.5">บันทึกจาก Agent บนเครื่องนี้</p>
+              <div class="flex items-center gap-3">
+                <span class="icon-bubble bg-teal-100 text-teal-600">
+                  <svg fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2m-3 7h3m-3 4h3m-6-4h.01M9 16h.01"></path></svg>
+                </span>
+                <div>
+                  <h3 class="text-lg font-bold text-slate-900">ประวัติที่เคยติดตั้ง</h3>
+                  <p id="logs-source" class="text-sm text-slate-500">บันทึกจากโปรแกรมช่วยติดตั้งบนเครื่องนี้</p>
+                </div>
               </div>
-              <button id="btn-clear-logs" class="text-xs font-medium text-red-600 hover:text-red-700 bg-red-50 hover:bg-red-100 px-3 py-1.5 rounded-lg self-start sm:self-auto">ล้างประวัติทั้งหมด</button>
+              <button id="btn-clear-logs" class="text-xs font-semibold text-red-600 hover:text-red-700 bg-red-50 hover:bg-red-100 px-3.5 py-2 rounded-xl self-start sm:self-auto">ล้างประวัติทั้งหมด</button>
             </div>
             <div class="overflow-x-auto">
               <table class="w-full text-left text-sm">
-                <thead class="bg-slate-50 text-slate-600 text-xs uppercase border-b border-slate-200">
+                <thead class="bg-slate-50 text-slate-600 text-xs border-b border-slate-200">
                   <tr>
-                    <th class="py-3.5 px-5 font-semibold">วัน-เวลา</th>
+                    <th class="py-3.5 px-5 font-semibold">เมื่อไหร่</th>
                     <th class="py-3.5 px-5 font-semibold">เครื่องพิมพ์</th>
-                    <th class="py-3.5 px-5 font-semibold">ระบบปฏิบัติการ</th>
-                    <th class="py-3.5 px-5 font-semibold">IP / การเชื่อมต่อ</th>
-                    <th class="py-3.5 px-5 font-semibold">โหมด</th>
-                    <th class="py-3.5 px-5 font-semibold text-right">สถานะ</th>
+                    <th class="py-3.5 px-5 font-semibold">คอมพิวเตอร์</th>
+                    <th class="py-3.5 px-5 font-semibold">ช่องทาง</th>
+                    <th class="py-3.5 px-5 font-semibold">วิธีติดตั้ง</th>
+                    <th class="py-3.5 px-5 font-semibold text-right">ผลลัพธ์</th>
                   </tr>
                 </thead>
                 <tbody id="logs-table-body" class="divide-y divide-slate-100"></tbody>
@@ -308,63 +408,92 @@
 
         <!-- ============ VIEW: AGENT GUIDE ============ -->
         <section id="view-agent" class="hidden animate-fade-in space-y-6">
-          <div class="bg-white rounded-2xl border border-slate-200 p-6 shadow-sm">
+          <div class="bg-white card-round border border-slate-200 p-6 shadow-sm">
             <div class="flex flex-col md:flex-row md:items-center justify-between gap-4 pb-6 border-b border-slate-100">
-              <div>
-                <h3 class="text-lg font-bold text-slate-900">PrintHub Local Agent — หัวใจของการติดตั้งจริง</h3>
-                <p class="text-sm text-slate-500 mt-1">เบราว์เซอร์แตะ Print Spooler / CUPS ไม่ได้ Agent คือกระบวนการเล็ก ๆ บนเครื่องนี้ที่รับคำสั่งจากหน้านี้ผ่าน <code class="font-mono">127.0.0.1:45800</code></p>
+              <div class="flex items-start gap-4">
+                <span class="icon-bubble bg-blue-100 text-blue-600">
+                  <svg fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 10V3L4 14h7v7l9-11h-7z"></path></svg>
+                </span>
+                <div>
+                  <h3 class="text-xl font-bold text-slate-900">วิธีเปิดใช้งาน (ทำครั้งแรกครั้งเดียว)</h3>
+                  <p class="text-sm text-slate-600 mt-1">เว็บนี้สั่งติดตั้งเครื่องพิมพ์เองไม่ได้ตามกฎความปลอดภัยของเบราว์เซอร์ จึงต้องเปิด “โปรแกรมช่วยติดตั้ง” เล็ก ๆ บนเครื่อง شما (ไม่ต้องติดตั้งอะไรเพิ่ม)</p>
+                </div>
               </div>
-              <div id="agent-guide-status" class="inline-flex items-center gap-2 px-4 py-2 rounded-xl bg-amber-50 border border-amber-200 text-amber-800 text-xs font-semibold shrink-0">
-                <span class="w-2.5 h-2.5 rounded-full bg-amber-500"></span> ยังไม่ได้เชื่อมต่อ
+              <div id="agent-guide-status" class="inline-flex items-center gap-2 px-4 py-2 rounded-xl bg-amber-50 border border-amber-200 text-amber-800 text-sm font-semibold shrink-0">
+                <span class="w-2.5 h-2.5 rounded-full bg-amber-500"></span> ยังไม่ได้เปิด
               </div>
             </div>
 
-            <div class="grid grid-cols-1 md:grid-cols-3 gap-6 py-8">
-              <div class="bg-slate-50 border border-slate-200 rounded-xl p-5 text-center relative">
-                <div class="w-12 h-12 rounded-2xl bg-blue-100 text-brand mx-auto flex items-center justify-center mb-3">
-                  <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 12a9 9 0 01-9 9m9-9a9 9 0 00-9-9m9 9H3m9 9a9 9 0 01-9-9m9 9c1.657 0 3-4.03 3-9s-1.343-9-3-9m0 18c-1.657 0-3-4.03-3-9s1.343-9 3-9m-9 9a9 9 0 019-9"></path></svg>
+            <!-- 3 ขั้นตอน -->
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-5 py-7">
+              <div class="bg-blue-50/70 border-2 border-blue-200 rounded-2xl p-5 relative">
+                <div class="flex items-center gap-3 mb-3">
+                  <span class="step-badge step-1">1</span>
+                  <span class="icon-bubble bg-white text-blue-600 shadow-sm">
+                    <svg fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-5l-4 4m0 0l-4-4m4 4V4"></path></svg>
+                  </span>
                 </div>
-                <h4 class="font-bold text-slate-900 text-sm">1. หน้าเว็บนี้ (GitHub Pages)</h4>
-                <p class="text-xs text-slate-500 mt-1.5">คุณเลือก/สแกนเครื่องพิมพ์ เห็นรุ่นจริงจาก IPP</p>
+                <h4 class="font-bold text-slate-900 text-base">ดาวน์โหลดโปรแกรมช่วยติดตั้ง</h4>
+                <p class="text-sm text-slate-600 mt-1">เลือกให้ตรงกับเครื่องของคุณ (Windows หรือ Mac) — ใช้คำสั่งด้านล่างนี้ได้เลย</p>
               </div>
-              <div class="bg-blue-50/60 border border-blue-200 rounded-xl p-5 text-center relative">
-                <div class="w-12 h-12 rounded-2xl bg-brand text-white mx-auto flex items-center justify-center mb-3 shadow-md shadow-blue-500/20">
-                  <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 9l3 3-3 3m5 0h3M5 20h14a2 2 0 002-2V6a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z"></path></svg>
+              <div class="bg-sky-50/70 border-2 border-sky-200 rounded-2xl p-5 relative">
+                <div class="flex items-center gap-3 mb-3">
+                  <span class="step-badge step-2">2</span>
+                  <span class="icon-bubble bg-white text-sky-600 shadow-sm">
+                    <svg fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 9l3 3-3 3m5 0h3M5 20h14a2 2 0 002-2V6a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z"></path></svg>
+                  </span>
                 </div>
-                <h4 class="font-bold text-slate-900 text-sm">2. Local Agent (127.0.0.1:45800)</h4>
-                <p class="text-xs text-slate-600 mt-1.5">สแกน LAN, เลือกไดรเวอร์, สร้างคิวพิมพ์, เก็บ log</p>
+                <h4 class="font-bold text-slate-900 text-base">เปิดโปรแกรม (ก๊อปคำสั่งไปวาง)</h4>
+                <p class="text-sm text-slate-600 mt-1">กด “คัดลอกคำสั่ง” แล้ววางในหน้าต่าง PowerShell (Windows) หรือ Terminal (Mac) → กด Enter</p>
               </div>
-              <div class="bg-emerald-50/60 border border-emerald-200 rounded-xl p-5 text-center">
-                <div class="w-12 h-12 rounded-2xl bg-emerald-600 text-white mx-auto flex items-center justify-center mb-3 shadow-md shadow-emerald-500/20">
-                  <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path></svg>
+              <div class="bg-emerald-50/70 border-2 border-emerald-200 rounded-2xl p-5">
+                <div class="flex items-center gap-3 mb-3">
+                  <span class="step-badge step-3">3</span>
+                  <span class="icon-bubble bg-white text-emerald-600 shadow-sm">
+                    <svg fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path></svg>
+                  </span>
                 </div>
-                <h4 class="font-bold text-slate-900 text-sm">3. Print Spooler / CUPS</h4>
-                <p class="text-xs text-slate-600 mt-1.5">Windows: <code class="font-mono">pnputil</code> + <code class="font-mono">Add-Printer</code> · macOS: <code class="font-mono">lpadmin</code></p>
+                <h4 class="font-bold text-slate-900 text-base">กลับมาหน้านี้ แล้วกดสแกน</h4>
+                <p class="text-sm text-slate-600 mt-1">แถบด้านบนจะเปลี่ยนเป็นสีเขียว “พร้อมใช้งาน” แล้วติดตั้งได้ทันที</p>
               </div>
             </div>
 
             <div class="grid grid-cols-1 lg:grid-cols-2 gap-5">
-              <div class="rounded-xl border border-slate-200 overflow-hidden">
-                <div class="px-5 py-3 bg-slate-50 border-b border-slate-200 flex items-center justify-between">
-                  <h5 class="font-bold text-sm text-slate-900">Windows 10/11 — PowerShell (ไม่ต้องติดตั้งอะไรเพิ่ม)</h5>
-                  <a id="dl-ps1" href="agent/PrintHubAgent.ps1" download class="text-xs font-semibold text-brand hover:underline">ดาวน์โหลด .ps1</a>
+              <div class="rounded-2xl border-2 border-slate-200 overflow-hidden">
+                <div class="px-5 py-3.5 bg-slate-50 border-b border-slate-200 flex items-center justify-between gap-2">
+                  <h5 class="font-bold text-base text-slate-900 flex items-center gap-2">
+                    <svg class="w-5 h-5 text-blue-600" fill="currentColor" viewBox="0 0 24 24"><path d="M3 5.5A2.5 2.5 0 015.5 3h13A2.5 2.5 0 0121 5.5v13a2.5 2.5 0 01-2.5 2.5h-13A2.5 2.5 0 013 18.5v-13zm3.2 2.2v2h11.6v-2H6.2zm0 3.8v2h5v-2h-5zm7 0v2h4.6v-2h-4.6zM6.2 15.2v2h5v-2h-5zm7 0v2h4.6v-2h-4.6z"/></svg>
+                    Windows 10 / 11
+                  </h5>
+                  <div class="flex gap-2">
+                    <button data-copy-cmd="cmd-windows" class="text-xs font-semibold text-brand hover:underline">คัดลอกคำสั่ง</button>
+                    <a id="dl-ps1" href="agent/PrintHubAgent.ps1" download class="text-xs font-semibold text-slate-600 hover:underline">ดาวน์โหลดไฟล์</a>
+                  </div>
                 </div>
                 <pre id="cmd-windows" class="bg-slate-900 text-slate-100 p-4 text-xs font-mono overflow-x-auto leading-relaxed"></pre>
-                <div class="px-5 py-2.5 bg-amber-50 text-[11px] text-amber-800 border-t border-amber-100">เปิด PowerShell แบบ <strong>Run as Administrator</strong> เพื่อให้ติดตั้งไดรเวอร์/คิวพิมพ์ได้</div>
+                <div class="px-5 py-3 bg-amber-50 text-xs text-amber-900 border-t border-amber-100">
+                  <strong>สำคัญ:</strong> คลิกขวาที่ PowerShell แล้วเลือก <strong>“Run as administrator”</strong> ก่อนวางคำสั่ง
+                </div>
               </div>
-              <div class="rounded-xl border border-slate-200 overflow-hidden">
-                <div class="px-5 py-3 bg-slate-50 border-b border-slate-200 flex items-center justify-between">
-                  <h5 class="font-bold text-sm text-slate-900">macOS / Linux — Python 3 (stdlib ล้วน)</h5>
-                  <a id="dl-py" href="agent/printhub_agent.py" download class="text-xs font-semibold text-brand hover:underline">ดาวน์โหลด .py</a>
+              <div class="rounded-2xl border-2 border-slate-200 overflow-hidden">
+                <div class="px-5 py-3.5 bg-slate-50 border-b border-slate-200 flex items-center justify-between gap-2">
+                  <h5 class="font-bold text-base text-slate-900 flex items-center gap-2">
+                    <svg class="w-5 h-5 text-slate-700" fill="currentColor" viewBox="0 0 24 24"><path d="M16.365 1.43c0 1.14-.493 2.27-1.177 3.08-.744.9-1.99 1.57-2.987 1.49-.12-.956.444-2.11 1.073-2.79.72-.79 1.98-1.46 3.09-1.78zM20.9 17.06c-.53 1.22-.78 1.76-1.46 2.84-.95 1.5-2.29 3.37-3.95 3.38-1.47.02-1.85-.96-3.85-.94-2 .01-2.42.97-3.9.95-1.66-.02-2.93-1.7-3.88-3.2-2.66-4.2-2.94-9.14-1.3-11.76 1.17-1.86 3.01-2.95 4.74-2.95 1.76 0 2.87.97 4.33.97 1.41 0 2.27-.97 4.31-.97 1.54 0 3.17.84 4.34 2.29-3.81 2.09-3.19 7.53.62 9.39z"/></svg>
+                    macOS / Linux
+                  </h5>
+                  <div class="flex gap-2">
+                    <button data-copy-cmd="cmd-macos" class="text-xs font-semibold text-brand hover:underline">คัดลอกคำสั่ง</button>
+                    <a id="dl-py" href="agent/printhub_agent.py" download class="text-xs font-semibold text-slate-600 hover:underline">ดาวน์โหลดไฟล์</a>
+                  </div>
                 </div>
                 <pre id="cmd-macos" class="bg-slate-900 text-slate-100 p-4 text-xs font-mono overflow-x-auto leading-relaxed"></pre>
-                <div class="px-5 py-2.5 bg-slate-50 text-[11px] text-slate-600 border-t border-slate-100"><s>sudo</s> ไม่ต้องรัน sudo — ถ้า lpadmin ต้องใช้สิทธิ์ ระบบจะเด้งหน้าต่างขอรหัสผ่านของผู้ใช้เอง</div>
+                <div class="px-5 py-3 bg-slate-50 text-xs text-slate-600 border-t border-slate-100">ไม่ต้องใช้ sudo — ถ้าต้องใช้สิทธิ์ ระบบจะเด้งหน้าต่างขอรหัสผ่านให้เอง</div>
               </div>
             </div>
 
             <div class="mt-5 flex flex-wrap items-center gap-3">
-              <button id="btn-retry-agent" class="px-4 py-2 rounded-xl bg-brand hover:bg-brand-dark text-white text-xs font-semibold">ตรวจสอบการเชื่อมต่ออีกครั้ง</button>
-              <span class="text-[11px] text-slate-500">โหมดทดสอบ: รัน agent ด้วย <code class="font-mono">--dry-run</code> เพื่อดูคำสั่งที่จะรันโดยไม่แก้ระบบ</span>
+              <button id="btn-retry-agent" class="btn-big px-5 py-2.5 bg-brand hover:bg-brand-dark text-white">ตรวจสอบการเชื่อมต่ออีกครั้ง</button>
+              <span class="text-xs text-slate-500">อยากลองก่อนโดยไม่เปลี่ยนอะไรในเครื่อง: เพิ่ม <code class="font-mono bg-slate-100 px-1.5 py-0.5 rounded">--dry-run</code> ต่อท้ายคำสั่ง</span>
             </div>
           </div>
         </section>
@@ -393,25 +522,26 @@
         </div>
 
         <div class="flex border-b border-slate-200 px-6 bg-white shrink-0">
-          <button data-mtab="install" id="mtab-install" class="modal-tab-btn py-3 px-4 text-xs sm:text-sm font-semibold border-b-2 border-brand text-brand transition-colors">ติดตั้งทันที</button>
-          <button data-mtab="script" id="mtab-script" class="modal-tab-btn py-3 px-4 text-xs sm:text-sm font-medium border-b-2 border-transparent text-slate-500 hover:text-slate-800 transition-colors">สคริปต์อัตโนมัติ</button>
+          <button data-mtab="install" id="mtab-install" class="modal-tab-btn py-3.5 px-4 text-sm font-semibold border-b-2 border-brand text-brand transition-colors">ติดตั้งเลย</button>
+          <button data-mtab="script" id="mtab-script" class="modal-tab-btn py-3.5 px-4 text-sm font-medium border-b-2 border-transparent text-slate-500 hover:text-slate-800 transition-colors">คำสั่งสำหรับผู้ดูแลระบบ</button>
         </div>
 
         <div class="p-6 overflow-y-auto flex-1">
           <!-- install panel -->
           <div id="mpanel-install" class="space-y-5">
             <div id="install-config-area" class="space-y-4">
-              <div id="agent-required-notice" class="hidden bg-amber-50 border border-amber-200 text-amber-900 text-xs rounded-xl p-4 leading-relaxed">
-                <strong>ยังไม่ได้เชื่อมต่อ Local Agent</strong> — เบราว์เซอร์ไม่สามารถสร้างคิวพิมพ์เองได้
-                ให้เปิด Agent (ดูแท็บ “คู่มือ Local Agent”) หรือใช้สคริปต์ในแท็บ “สคริปต์อัตโนมัติ”
-                <div class="mt-1.5">ถ้าเปิด Agent แล้วแต่ยังไม่ต่อ: Chrome 142+ ต้องกด <strong>Allow</strong> ให้หน้าเว็บเข้าถึง
-                “Local network access” (ไอคอนที่แถบ address bar)</div>
+              <div id="agent-required-notice" class="hidden bg-amber-50 border-2 border-amber-300 text-amber-900 text-sm rounded-xl p-4 leading-relaxed flex items-start gap-3">
+                <svg class="w-6 h-6 shrink-0 text-amber-600" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 9v2m0 4h.01M5.07 19h13.86a2 2 0 001.74-2.99l-6.93-12a2 2 0 00-3.48 0l-6.93 12A2 2 0 005.07 19z"></path></svg>
+                <div>
+                  <strong>ยังติดตั้งไม่ได้ — ยังไม่ได้เปิด “โปรแกรมช่วยติดตั้ง”</strong>
+                  <div class="mt-1">ทำตาม 3 ขั้นตอนในแท็บ <button data-goto-tab="agent" class="underline font-bold">วิธีเปิดใช้งาน</button> ก่อนนะครับ (ทำครั้งเดียว)</div>
+                </div>
               </div>
 
-              <div id="driver-plan-box" class="bg-slate-50 border border-slate-200 rounded-xl p-4 text-xs space-y-1">
+              <div id="driver-plan-box" class="bg-slate-50 border border-slate-200 rounded-xl p-4 text-sm space-y-1.5">
                 <div class="flex items-center justify-between gap-2">
-                  <span class="text-slate-500">แผนไดรเวอร์ (ตรวจอัตโนมัติ)</span>
-                  <span id="driver-plan-badge" class="px-2 py-0.5 rounded-full bg-slate-200 text-slate-700 font-semibold">-</span>
+                  <span class="text-slate-500 font-semibold">ไดรเวอร์ที่จะใช้ (ระบบเลือกให้เอง)</span>
+                  <span id="driver-plan-badge" class="px-2.5 py-0.5 rounded-full bg-slate-200 text-slate-700 font-semibold text-xs">-</span>
                 </div>
                 <p id="driver-plan-text" class="text-slate-700"></p>
               </div>
@@ -422,14 +552,14 @@
                   <label class="flex items-center gap-3 p-3 rounded-xl border border-slate-200 cursor-pointer hover:bg-slate-50 has-[:checked]:border-brand has-[:checked]:bg-blue-50/50 transition-all">
                     <input type="radio" name="conn-type" value="ipp" id="conn-ipp" class="text-brand">
                     <div>
-                      <p class="text-sm font-semibold text-slate-800">Network (IPP)</p>
+                      <p class="text-sm font-semibold text-slate-800">เครือข่าย (แนะนำ)</p>
                       <p class="text-[11px] text-slate-500">ipp://ip:631/ipp/print</p>
                     </div>
                   </label>
                   <label class="flex items-center gap-3 p-3 rounded-xl border border-slate-200 cursor-pointer hover:bg-slate-50 has-[:checked]:border-brand has-[:checked]:bg-blue-50/50 transition-all">
                     <input type="radio" name="conn-type" value="raw" id="conn-raw" class="text-brand">
                     <div>
-                      <p class="text-sm font-semibold text-slate-800">Network (RAW 9100)</p>
+                      <p class="text-sm font-semibold text-slate-800">เครือข่าย (แบบเก่า)</p>
                       <p class="text-[11px] text-slate-500">socket://ip:9100</p>
                     </div>
                   </label>
@@ -438,11 +568,11 @@
 
               <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
                 <div>
-                  <label class="block text-xs font-semibold text-slate-700 mb-1.5">IP Address เครื่องพิมพ์</label>
+                  <label class="block text-xs font-semibold text-slate-700 mb-1.5">หมายเลข IP ของเครื่องพิมพ์</label>
                   <input id="modal-ip-input" class="w-full px-3.5 py-2 border border-slate-200 rounded-xl text-sm font-mono outline-none focus:ring-2 focus:ring-brand/20 focus:border-brand">
                 </div>
                 <div>
-                  <label class="block text-xs font-semibold text-slate-700 mb-1.5">ไฟล์ไดรเวอร์ (จาก driver store)</label>
+                  <label class="block text-xs font-semibold text-slate-700 mb-1.5">ไฟล์ไดรเวอร์ (ถ้ามี)</label>
                   <select id="modal-driver-file" class="w-full px-3.5 py-2 border border-slate-200 rounded-xl text-sm bg-white outline-none focus:ring-2 focus:ring-brand/20 focus:border-brand">
                     <option value="">ไดรเวอร์กลางของ OS (driverless)</option>
                   </select>
@@ -450,15 +580,15 @@
               </div>
 
               <div>
-                <label class="block text-xs font-semibold text-slate-700 mb-1.5">ชื่อคิวที่แสดงในระบบ</label>
+                <label class="block text-xs font-semibold text-slate-700 mb-1.5">ชื่อที่จะแสดงในเครื่อง</label>
                 <input id="modal-display-name" class="w-full px-3.5 py-2 border border-slate-200 rounded-xl text-sm outline-none focus:ring-2 focus:ring-brand/20 focus:border-brand">
               </div>
 
-              <button id="btn-start-install" class="w-full py-3 rounded-xl bg-brand hover:bg-brand-dark disabled:bg-slate-300 disabled:cursor-not-allowed text-white font-semibold text-sm shadow-md shadow-blue-500/20 transition-all flex items-center justify-center gap-2">
-                <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14.752 11.168l-3.197-2.132A1 1 0 0010 9.87v4.263a1 1 0 001.555.832l3.197-2.132a1 1 0 000-1.664z"></path><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 12a9 9 0 11-18 0 9 9 0 0118 0z"></path></svg>
-                เริ่มติดตั้งด้วย Agent
+              <button id="btn-start-install" class="w-full py-4 rounded-2xl bg-emerald-600 hover:bg-emerald-700 disabled:bg-slate-300 disabled:cursor-not-allowed text-white font-bold text-base shadow-lg shadow-emerald-500/25 transition-all flex items-center justify-center gap-2.5">
+                <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-5l-4 4m0 0l-4-4m4 4V4"></path></svg>
+                ติดตั้งเลย
               </button>
-              <p class="text-[11px] text-slate-400 text-center">การติดตั้งจะแก้ Print Spooler/CUPS ของเครื่องนี้จริง (Windows ต้องรัน Agent แบบ Administrator)</p>
+              <p class="text-xs text-slate-400 text-center">ใช้เวลาประมาณ 10–30 วินาที · ระบบจะเพิ่มเครื่องพิมพ์นี้ลงในเครื่องของคุณ</p>
             </div>
 
             <div id="install-progress-area" class="hidden space-y-4">
@@ -469,8 +599,8 @@
               <div class="space-y-2" id="install-steps-list"></div>
               <div id="install-result-box" class="hidden rounded-xl p-4 text-sm"></div>
               <div class="flex justify-end gap-2.5">
-                <button data-close-modal class="px-4 py-2 rounded-lg border border-slate-200 text-xs font-semibold text-slate-600 hover:bg-slate-50">ปิด</button>
-                <button id="btn-test-print" class="hidden px-4 py-2 rounded-lg bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-semibold">ทดสอบพิมพ์</button>
+                <button data-close-modal class="btn-big px-4 py-2.5 border-2 border-slate-200 text-slate-600 hover:bg-slate-50">ปิด</button>
+                <button id="btn-test-print" class="hidden btn-big px-5 py-2.5 bg-emerald-600 hover:bg-emerald-700 text-white">ทดสอบพิมพ์</button>
               </div>
             </div>
           </div>
@@ -479,8 +609,8 @@
           <div id="mpanel-script" class="hidden space-y-4">
             <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
               <div>
-                <p class="text-sm font-semibold text-slate-800">สคริปต์ติดตั้งอัตโนมัติ</p>
-                <p class="text-xs text-slate-500">สร้างจาก IP/ชื่อคิว/ไดรเวอร์ในแท็บแรก — รันเองได้โดยไม่ต้องมี Agent</p>
+                <p class="text-base font-semibold text-slate-800">คำสั่งสำหรับผู้ดูแลระบบ (สำรอง)</p>
+                <p class="text-sm text-slate-500">ใช้เมื่อไม่สะดวกเปิดโปรแกรมช่วยติดตั้ง — สร้างจากค่าที่กรอกในแท็บแรก</p>
               </div>
               <select id="script-os-override" class="text-xs font-medium bg-slate-50 border border-slate-200 rounded-lg px-3 py-1.5 outline-none">
                 <option value="win11-64">Windows 10/11 (PowerShell .ps1)</option>
@@ -490,8 +620,8 @@
             </div>
             <pre id="script-code-output" class="bg-slate-900 text-slate-100 p-4 rounded-xl text-xs font-mono overflow-x-auto leading-relaxed max-h-72 code"></pre>
             <div class="flex flex-wrap justify-end gap-2.5">
-              <button id="btn-copy-script" class="px-4 py-2 rounded-xl border border-slate-200 bg-white hover:bg-slate-50 text-slate-700 text-xs font-semibold">คัดลอกโค้ด</button>
-              <button id="btn-download-script" class="px-4 py-2 rounded-xl bg-brand hover:bg-brand-dark text-white text-xs font-semibold">ดาวน์โหลดไฟล์สคริปต์</button>
+              <button id="btn-copy-script" class="btn-big px-4 py-2.5 border-2 border-slate-200 bg-white hover:bg-slate-50 text-slate-700">คัดลอกคำสั่ง</button>
+              <button id="btn-download-script" class="btn-big px-4 py-2.5 bg-brand hover:bg-brand-dark text-white">ดาวน์โหลดไฟล์</button>
             </div>
           </div>
         </div>
@@ -613,7 +743,7 @@
           renderOS();
           renderPrinters();
           if (state.agent.system) $('subnet-input').value = state.agent.system.localIp.replace(/\.\d+$/, '.0/24');
-          showToast('เชื่อมต่อ Local Agent สำเร็จ');
+          showToast('พร้อมใช้งานแล้ว ✓ กดสแกนหาเครื่องพิมพ์ได้เลย');
         }
       } catch (err) {
         if (state.agent.connected) { renderAgentStatus(); showToast('Local Agent หลุดการเชื่อมต่อ'); }
@@ -646,33 +776,62 @@
       const banner = $('agent-banner');
       const dot = $('side-agent-dot');
       const ping = $('side-agent-ping');
+      const bannerWrap = 'max-w-7xl mx-auto flex flex-wrap items-center justify-center gap-x-2 gap-y-1 text-center';
       if (connected) {
         const s = state.agent.system || {};
-        banner.className = 'bg-emerald-50 border-b border-emerald-200 px-4 py-2 text-xs text-emerald-900';
-        $('agent-banner-text').innerHTML = '<strong>เชื่อมต่อ Local Agent แล้ว</strong> — ' + esc(s.osLabel || '') +
-          (state.agent.dryRun ? ' · <span class="font-semibold">โหมด dry-run</span> (แสดงคำสั่ง ไม่แก้ระบบ)' : ' · พร้อมติดตั้งจริง');
-        dot.className = 'relative inline-flex rounded-full h-2.5 w-2.5 bg-emerald-500';
-        ping.className = 'animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-400 opacity-75';
-        $('side-agent-text').textContent = 'เชื่อมต่อแล้ว (v' + ((state.agent.info && state.agent.info.version) || '?') + ')';
-        $('side-agent-text').className = 'text-[11px] text-emerald-300 font-medium';
+        banner.className = (state.agent.dryRun ? 'bg-sky-700' : 'bg-emerald-700') + ' text-white px-4 py-3 text-sm shadow-sm';
+        $('agent-banner-text').innerHTML =
+          '<span class="inline-flex items-center gap-1.5 font-bold">' +
+          '<svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"></path></svg>' +
+          (state.agent.dryRun ? 'พร้อมใช้งาน (โหมดทดลอง)</span>' : 'พร้อมใช้งาน</span>') +
+          '<span class="opacity-95">· ' + esc(s.osLabel || '') + '</span>' +
+          (state.agent.dryRun
+            ? '<span class="ml-1 inline-flex items-center gap-1 bg-white/25 rounded-full px-2.5 py-0.5 text-xs font-semibold">ยังไม่เปลี่ยนเครื่องจริง</span>'
+            : '<span class="ml-1 inline-flex items-center gap-1 bg-white/25 rounded-full px-2.5 py-0.5 text-xs font-semibold">ติดตั้งได้จริง</span>');
+        dot.className = 'relative inline-flex rounded-full h-3 w-3 bg-emerald-400';
+        ping.className = 'animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-300 opacity-75';
+        $('side-agent-text').textContent = 'พร้อมใช้งาน ✓';
+        $('side-agent-text').className = 'text-sm text-emerald-300 font-semibold';
         $('side-agent-sub').textContent = (s.hostname || '') + ' · ' + (s.localIp || '');
-        $('agent-guide-status').className = 'inline-flex items-center gap-2 px-4 py-2 rounded-xl bg-emerald-50 border border-emerald-200 text-emerald-800 text-xs font-semibold shrink-0';
-        $('agent-guide-status').innerHTML = '<span class="w-2.5 h-2.5 rounded-full bg-emerald-500"></span> เชื่อมต่อแล้ว · ' + esc(s.osLabel || '');
+        $('side-os-label').textContent = state.agent.dryRun ? 'พร้อมใช้งาน (โหมดทดลอง)' : 'พร้อมใช้งานแล้ว';
+        $('side-os-label').className = 'text-[11px] text-emerald-300 truncate font-semibold';
+        $('side-agent-card').className = 'bg-emerald-900/40 rounded-2xl p-4 border-2 border-emerald-500/60';
+        $('agent-guide-status').className = 'inline-flex items-center gap-2 px-4 py-2 rounded-xl bg-emerald-50 border-2 border-emerald-300 text-emerald-800 text-sm font-semibold shrink-0';
+        $('agent-guide-status').innerHTML = '<span class="w-2.5 h-2.5 rounded-full bg-emerald-500"></span> พร้อมใช้งานแล้ว · ' + esc(s.osLabel || '');
       } else if (state.lnaState === 'denied') {
-        banner.className = 'bg-red-50 border-b border-red-200 px-4 py-2 text-xs text-red-900';
-        $('agent-banner-text').innerHTML = '<strong>เบราว์เซอร์บล็อกการเข้าถึง Local Agent (Local Network Access = denied)</strong> — ทางออกที่ง่ายที่สุด: เปิดหน้านี้ผ่าน Agent โดยตรงที่ <a class="underline font-semibold" href="http://127.0.0.1:45800/" target="_blank">http://127.0.0.1:45800/</a> หรือคลิกไอคอนที่ address bar → เปิด “Local network access” แล้วกด <button data-retry-agent class="underline font-semibold">ตรวจสอบการเชื่อมต่ออีกครั้ง</button>';
+        banner.className = 'bg-red-100 border-b-2 border-red-300 px-4 py-3 text-sm text-red-900';
+        $('agent-banner-text').innerHTML =
+          '<span class="font-bold">ยังเชื่อมต่อไม่ได้</span> — เบราว์เซอร์ปิดกั้นการคุยกับโปรแกรมบนเครื่อง ' +
+          '· <a class="underline font-bold" href="http://127.0.0.1:45800/" target="_blank">เปิดหน้านี้ผ่านโปรแกรมช่วยติดตั้ง (ง่ายสุด)</a>' +
+          ' หรือคลิกไอคอนที่แถบ address bar → เปิด “Local network access” แล้ว ' +
+          '<button data-retry-agent class="underline font-bold">ลองเชื่อมต่ออีกครั้ง</button>';
+        dot.className = 'relative inline-flex rounded-full h-3 w-3 bg-red-400';
+        ping.className = 'hidden';
+        $('side-agent-text').textContent = 'ยังเชื่อมต่อไม่ได้';
+        $('side-agent-text').className = 'text-sm text-red-300 font-semibold';
+        $('side-agent-sub').textContent = 'เปิดหน้านี้ผ่าน http://127.0.0.1:45800/ แทนได้';
+        $('side-os-label').textContent = 'ยังเชื่อมต่อไม่ได้';
+        $('side-os-label').className = 'text-[11px] text-red-300 truncate font-semibold';
+        $('side-agent-card').className = 'bg-red-900/40 rounded-2xl p-4 border-2 border-red-500/60';
+        $('agent-guide-status').className = 'inline-flex items-center gap-2 px-4 py-2 rounded-xl bg-red-50 border-2 border-red-300 text-red-800 text-sm font-semibold shrink-0';
+        $('agent-guide-status').innerHTML = '<span class="w-2.5 h-2.5 rounded-full bg-red-500"></span> ยังเชื่อมต่อไม่ได้ — ดูขั้นตอนด้านล่าง';
       } else {
-        banner.className = 'bg-amber-50 border-b border-amber-200 px-4 py-2 text-xs text-amber-900';
+        banner.className = 'bg-amber-100 border-b-2 border-amber-300 px-4 py-3 text-sm text-amber-900';
         $('agent-banner-text').innerHTML = (state.lnaState === 'prompt'
-          ? '<strong>ต้องอนุญาต Local Network Access</strong> — กด “Allow” ในกล่องที่เบราว์เซอร์ถาม เพื่อให้หน้านี้คุยกับ Agent ที่ 127.0.0.1:45800 ได้'
-          : '<strong>ยังไม่ได้เชื่อมต่อ Local Agent</strong> — เปิด Agent บนเครื่องนี้ก่อน (วิธีในแท็บ “คู่มือ Local Agent”) หรือเปิดหน้านี้ผ่าน Agent โดยตรงที่ <a class="underline font-semibold" href="http://127.0.0.1:45800/" target="_blank">http://127.0.0.1:45800/</a>');
-        dot.className = 'relative inline-flex rounded-full h-2.5 w-2.5 bg-amber-500';
-        ping.className = 'animate-ping absolute inline-flex h-full w-full rounded-full bg-amber-400 opacity-75';
-        $('side-agent-text').textContent = 'ยังไม่ได้เชื่อมต่อ';
-        $('side-agent-text').className = 'text-[11px] text-amber-300 font-medium';
-        $('side-agent-sub').textContent = 'รัน agent แล้วหน้านี้จะทำงานอัตโนมัติ';
-        $('agent-guide-status').className = 'inline-flex items-center gap-2 px-4 py-2 rounded-xl bg-amber-50 border border-amber-200 text-amber-800 text-xs font-semibold shrink-0';
-        $('agent-guide-status').innerHTML = '<span class="w-2.5 h-2.5 rounded-full bg-amber-500"></span> ยังไม่ได้เชื่อมต่อ';
+          ? '<span class="font-bold">รออนุญาตจากเบราว์เซอร์</span> — กด <strong>Allow</strong> ในกล่องที่เด้งขึ้น เพื่อให้หน้านี้สั่งติดตั้งเครื่องพิมพ์ได้'
+          : '<span class="font-bold">ยังไม่พร้อมใช้งาน</span> — ต้องเปิด “โปรแกรมช่วยติดตั้ง” ก่อน (ทำครั้งเดียว) ' +
+            '<button data-goto-tab="agent" class="underline font-bold">ดูวิธีเปิด 3 ขั้นตอน</button>' +
+            ' · หรือ <a class="underline font-semibold" href="http://127.0.0.1:45800/" target="_blank">เปิดหน้านี้ผ่านโปรแกรมช่วยติดตั้ง</a>');
+        dot.className = 'relative inline-flex rounded-full h-3 w-3 bg-amber-400';
+        ping.className = 'animate-ping absolute inline-flex h-full w-full rounded-full bg-amber-300 opacity-75';
+        $('side-agent-text').textContent = 'ยังไม่พร้อม — ต้องเปิดก่อน';
+        $('side-agent-text').className = 'text-sm text-amber-300 font-semibold';
+        $('side-agent-sub').textContent = 'เปิดครั้งเดียว แล้วระบบทำงานเอง';
+        $('side-os-label').textContent = 'ยังไม่พร้อมใช้งาน';
+        $('side-os-label').className = 'text-[11px] text-amber-300 truncate font-semibold';
+        $('side-agent-card').className = 'bg-amber-900/30 rounded-2xl p-4 border-2 border-amber-500/60';
+        $('agent-guide-status').className = 'inline-flex items-center gap-2 px-4 py-2 rounded-xl bg-amber-50 border-2 border-amber-300 text-amber-800 text-sm font-semibold shrink-0';
+        $('agent-guide-status').innerHTML = '<span class="w-2.5 h-2.5 rounded-full bg-amber-500"></span> ยังไม่ได้เปิด';
       }
       $('btn-start-install').disabled = !connected;
     }
@@ -783,6 +942,15 @@
       return state.catalog.find(p => p.id === 'generic-ipp') || null;
     }
 
+    /* สีประจำแบรนด์ + วงกลมตัวอักษร (ช่วยให้คนจำรุ่นได้เร็ว) */
+    const BRAND_COLORS = { HP: '#0096D6', Canon: '#CC0000', Epson: '#003399', Brother: '#0067B1', Zebra: '#F58220', Ricoh: '#E60012', Kyocera: '#C8102E', Generic: '#64748B' };
+    function brandColor(brand) { return BRAND_COLORS[brand] || '#4F46E5'; }
+    function brandAvatar(brand, cls = 'w-12 h-12 text-lg') {
+      const letter = String(brand || '?').trim().charAt(0).toUpperCase() || '?';
+      return '<span class="rounded-2xl flex items-center justify-center text-white font-bold shrink-0 shadow-sm ' + cls +
+        '" style="background:' + brandColor(brand) + '">' + esc(letter) + '</span>';
+    }
+
     function renderPrinters() {
       const search = ($('search-input').value || '').toLowerCase().trim();
       const brand = $('brand-filter').value;
@@ -797,40 +965,42 @@
       $('printer-count').textContent = filtered.length;
       const grid = $('printer-grid');
       if (!filtered.length) {
-        grid.innerHTML = '<div class="col-span-full bg-white border border-dashed border-slate-300 rounded-2xl p-10 text-center text-sm text-slate-500">ไม่พบรุ่นที่ตรงเงื่อนไข (ลองกด “ทั้งหมด”)</div>';
+        grid.innerHTML = '<div class="col-span-full bg-white border-2 border-dashed border-slate-300 rounded-2xl p-10 text-center text-base text-slate-500">ไม่พบรุ่นที่ตรงเงื่อนไข — ลองกดปุ่ม “ทั้งหมด” ด้านบน</div>';
         return;
       }
       grid.innerHTML = filtered.map(p => {
         const driverless = p.driverStrategy === 'driverless';
-        const badges = (p.connections || []).map(c => '<span class="px-2 py-0.5 rounded-md bg-blue-50 text-blue-700 text-[11px] font-medium">' + esc(c) + '</span>').join('');
+        const badges = (p.connections || []).map(c => '<span class="px-2.5 py-1 rounded-lg bg-blue-50 text-blue-700 text-xs font-semibold">' + esc(c) + '</span>').join('');
+        const accent = driverless ? '#10B981' : '#F59E0B';
         return `
-          <div class="bg-white rounded-2xl border border-slate-200 p-5 shadow-sm hover:shadow-md transition-all flex flex-col">
-            <div class="flex items-start justify-between gap-3 mb-3">
-              <div class="min-w-0">
-                <span class="text-[11px] font-bold uppercase tracking-wider text-brand">${esc(p.brand)}</span>
-                <h3 class="font-bold text-slate-900 text-sm leading-snug">${esc(p.model)}</h3>
+          <div class="bg-white rounded-2xl border border-slate-200 p-5 shadow-sm hover:shadow-lg transition-all flex flex-col" style="border-top:4px solid ${accent}">
+            <div class="flex items-start gap-3 mb-3">
+              ${brandAvatar(p.brand)}
+              <div class="min-w-0 flex-1">
+                <span class="text-xs font-bold uppercase tracking-wider" style="color:${brandColor(p.brand)}">${esc(p.brand)}</span>
+                <h3 class="font-bold text-slate-900 text-base leading-snug">${esc(p.model)}</h3>
+                <span class="inline-block mt-1 px-2 py-0.5 rounded-md bg-slate-100 text-slate-600 text-xs font-semibold">${esc(p.type)}</span>
               </div>
-              <span class="px-2 py-0.5 rounded-md bg-slate-100 text-slate-600 text-[10px] font-semibold shrink-0">${esc(p.type)}</span>
             </div>
             <div class="flex flex-wrap gap-1.5 mb-3">${badges}</div>
-            <div class="bg-slate-50 rounded-xl p-3 border border-slate-100 mb-4 space-y-1.5 text-xs">
-              <div class="flex items-start justify-between gap-2">
-                <span class="text-slate-500 shrink-0">ไดรเวอร์:</span>
-                <span class="font-semibold ${driverless ? 'text-emerald-700' : 'text-amber-700'} text-right">${driverless ? 'Driverless (IPP Everywhere)' : 'ต้องใช้แพ็กเกจผู้ผลิต'}</span>
-              </div>
-              <div class="flex items-start justify-between gap-2">
-                <span class="text-slate-500 shrink-0">Windows:</span>
-                <span class="font-mono text-slate-700 text-[11px] text-right">${esc(p.driver.windows)}</span>
-              </div>
-              <div class="flex items-start justify-between gap-2">
-                <span class="text-slate-500 shrink-0">macOS:</span>
-                <span class="font-mono text-slate-700 text-[11px] text-right">${esc(p.driver.cups)}</span>
-              </div>
+            <div class="rounded-xl p-3 mb-3 text-sm font-semibold flex items-start gap-2 ${driverless ? 'bg-emerald-50 text-emerald-800' : 'bg-amber-50 text-amber-800'}">
+              ${driverless
+                ? '<svg class="w-5 h-5 shrink-0 mt-0.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"></path></svg><span>ติดตั้งได้ทันที<br><span class="font-normal text-xs">ไม่ต้องโหลดไดรเวอร์เพิ่ม</span></span>'
+                : '<svg class="w-5 h-5 shrink-0 mt-0.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 9v2m0 4h.01M5.07 19h13.86a2 2 0 001.74-2.99l-6.93-12a2 2 0 00-3.48 0l-6.93 12A2 2 0 005.07 19z"></path></svg><span>ต้องใช้ไฟล์ไดรเวอร์<br><span class="font-normal text-xs">อัปโหลด .inf/.ppd ก่อนติดตั้ง</span></span>'}
             </div>
-            <p class="text-[11px] text-slate-500 leading-relaxed mb-4">${esc(p.driverNote || '')}</p>
+            <div class="bg-slate-50 rounded-xl p-3 border border-slate-100 mb-3 space-y-1.5">
+              <p><span class="block text-[11px] text-slate-400">ไดรเวอร์สำหรับ Windows</span><span class="block font-mono text-slate-700 text-xs">${esc(p.driver.windows)}</span></p>
+              <p><span class="block text-[11px] text-slate-400">ไดรเวอร์สำหรับ macOS</span><span class="block font-mono text-slate-700 text-xs">${esc(p.driver.cups)}</span></p>
+            </div>
+            <p class="text-xs text-slate-500 leading-relaxed mb-4">${esc(p.driverNote || '')}</p>
             <div class="mt-auto grid grid-cols-2 gap-2.5">
-              <button data-open-modal="${esc(p.id)}" data-tab="install" class="px-3 py-2.5 rounded-xl bg-brand hover:bg-brand-dark text-white text-xs font-semibold transition-colors">ติดตั้ง</button>
-              <button data-open-modal="${esc(p.id)}" data-tab="script" class="px-3 py-2.5 rounded-xl bg-white hover:bg-slate-50 text-slate-700 border border-slate-200 text-xs font-semibold transition-colors">สคริปต์</button>
+              <button data-open-modal="${esc(p.id)}" data-tab="install" class="btn-big px-3 py-2.5 bg-brand hover:bg-brand-dark text-white transition-colors">
+                <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-5l-4 4m0 0l-4-4m4 4V4"></path></svg>
+                ติดตั้งเครื่องนี้
+              </button>
+              <button data-open-modal="${esc(p.id)}" data-tab="script" class="btn-big px-3 py-2.5 bg-white hover:bg-slate-50 text-slate-700 border-2 border-slate-200 transition-colors">
+                ดูคำสั่ง
+              </button>
             </div>
           </div>`;
       }).join('');
@@ -839,10 +1009,10 @@
     /* ---------------- Scan / discovery ---------------- */
     function setScanStatus(kind, html) {
       const el = $('scan-status');
-      el.className = 'mt-4 text-xs rounded-xl border px-4 py-2.5 ' + (
-        kind === 'error' ? 'bg-red-50 border-red-200 text-red-800' :
-        kind === 'ok' ? 'bg-emerald-50 border-emerald-200 text-emerald-800' :
-        'bg-blue-50 border-blue-200 text-blue-800');
+      el.className = 'mt-4 text-sm rounded-xl border-2 px-4 py-3 ' + (
+        kind === 'error' ? 'bg-red-50 border-red-300 text-red-800' :
+        kind === 'ok' ? 'bg-emerald-50 border-emerald-300 text-emerald-800' :
+        'bg-blue-50 border-blue-300 text-blue-800');
       el.innerHTML = html;
       el.classList.remove('hidden');
     }
@@ -850,24 +1020,25 @@
     async function scanNetwork() {
       const btn = $('btn-scan');
       if (!state.agent.connected) {
-        setScanStatus('error', 'ต้องเชื่อมต่อ Local Agent ก่อนจึงจะสแกนวง LAN ได้ — <button data-goto-tab="agent" class="underline font-semibold">ดูวิธีเปิด Agent</button>');
+        setScanStatus('error', 'ยังไม่พร้อมใช้งาน — ต้องเปิด “โปรแกรมช่วยติดตั้ง” ก่อน <button data-goto-tab="agent" class="underline font-bold">ดูวิธีเปิด 3 ขั้นตอน</button>');
         return;
       }
       const subnet = ($('subnet-input').value || '').trim();
       btn.disabled = true;
-      btn.innerHTML = '<span class="inline-block w-4 h-4 border-2 border-white border-t-transparent rounded-full spin"></span> กำลังสแกน…';
-      setScanStatus('info', 'กำลังสแกน ' + esc(subnet || 'วง LAN ของคุณ') + ' — ยิง IPP Get-Printer-Attributes + mDNS + ตรวจพอร์ต 631/9100');
+      btn.innerHTML = '<span class="inline-block w-5 h-5 border-2 border-white border-t-transparent rounded-full spin"></span> กำลังสแกน…';
+      setScanStatus('info', 'กำลังค้นหาเครื่องพิมพ์ในออฟฟิศ (' + esc(subnet || 'วง LAN ของคุณ') + ') รอสักครู่…');
       try {
         const res = await agentFetch('/api/discover', { method: 'POST', body: { subnet: subnet || undefined } }, 120000);
         state.discovered = res.printers || [];
         renderDiscovered(res);
-        setScanStatus('ok', 'สแกน <span class="font-mono">' + esc(res.subnet) + '</span> (' + res.scanned + ' ที่อยู่) ใช้เวลา ' + res.elapsed +
-          ' วิ · พบ <strong>' + state.discovered.length + '</strong> เครื่องพิมพ์');
+        setScanStatus(state.discovered.length ? 'ok' : 'info',
+          'ค้นหาเสร็จแล้ว (' + res.elapsed + ' วินาที) — พบ <strong>' + state.discovered.length + '</strong> เครื่องพิมพ์' +
+          (state.discovered.length ? ' กดปุ่มสีฟ้า “ติดตั้งเครื่องนี้” ได้เลย' : ' ลองตรวจว่าเครื่องพิมพ์เปิดอยู่และต่อวงเดียวกับคอมพิวเตอร์'));
       } catch (err) {
-        setScanStatus('error', 'สแกนไม่สำเร็จ: ' + esc(err.message) + ' — ถ้าใช้ช่วง IP ใหญ่ ลองระบุเป็น /24 เช่น 192.168.1.0/24');
+        setScanStatus('error', 'ค้นหาไม่สำเร็จ: ' + esc(err.message) + ' — ถ้าเครื่องพิมพ์อยู่ในวงอื่น ให้แก้ช่อง “ช่วงเครื่องในออฟฟิศ” เช่น 192.168.1.0/24');
       } finally {
         btn.disabled = false;
-        btn.innerHTML = '<svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"></path></svg> สแกนหาเครื่องพิมพ์';
+        btn.innerHTML = '<svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"></path></svg> สแกนหาเครื่องพิมพ์';
       }
     }
 
@@ -875,34 +1046,38 @@
       const list = $('discovered-list');
       $('discovered-count').textContent = state.discovered.length ? ('พบ ' + state.discovered.length + ' เครื่อง') : 'ไม่พบเครื่องพิมพ์';
       if (!state.discovered.length) {
-        list.innerHTML = '<div class="p-8 text-center text-xs text-slate-400">ไม่พบเครื่องพิมพ์ที่เปิดพอร์ต 631 (IPP) หรือ 9100 ในช่วง ' +
-          esc(res ? res.subnet : '') + ' — ตรวจว่าเครื่องพิมพ์อยู่วงเดียวกับเครื่องนี้ และไม่ได้ปิด IPP/mDNS</div>';
+        list.innerHTML = '<div class="p-10 text-center text-sm text-slate-500">ไม่พบเครื่องพิมพ์ในวงนี้ — ตรวจว่าเครื่องพิมพ์เปิดอยู่ และต่ออยู่ในวงเครือข่ายเดียวกับคอมพิวเตอร์</div>';
         return;
       }
       list.innerHTML = state.discovered.map((d, idx) => {
         const match = findCatalogMatch(d.makeModel || d.mdns || d.name);
         const driverless = !match || match.driverStrategy === 'driverless';
-        const title = d.makeModel || d.mdns || d.name || 'ไม่ทราบรุ่น (ไม่ตอบ IPP)';
+        const title = d.makeModel || d.mdns || d.name || 'เครื่องพิมพ์ (ไม่ทราบรุ่น)';
+        const brand = match ? match.brand : 'Generic';
         const planText = driverless
-          ? 'ติดตั้งอัตโนมัติด้วยไดรเวอร์กลาง (' + esc(state.osKey.startsWith('win') ? 'Microsoft IPP Class Driver' : 'CUPS everywhere') + ')'
-          : 'รุ่นนี้ต้องใช้ไฟล์ไดรเวอร์: ' + esc(match.driver.windows) + ' — อัปโหลด .inf/.ppd ในแท็บ “ติดตั้งเอง”';
-        const srcBadges = (d.sources || []).map(s => '<span class="px-1.5 py-0.5 rounded bg-slate-100 text-slate-600 text-[10px] font-semibold">' + esc(s) + '</span>').join(' ');
+          ? 'ติดตั้งได้ทันทีด้วยไดรเวอร์ที่มากับเครื่อง'
+          : 'ต้องใช้ไฟล์ไดรเวอร์: ' + esc(match.driver.windows) + ' — อัปโหลดไฟล์ในแท็บ “ติดตั้งเอง” ก่อน';
         return `
-          <div class="p-4 sm:p-5 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
-            <div class="min-w-0">
-              <div class="flex items-center gap-2 flex-wrap">
-                <span class="font-bold text-slate-900 text-sm">${esc(title)}</span>
-                <span class="font-mono text-xs text-brand">${esc(d.ip)}</span>
-                ${d.ipp ? '<span class="px-1.5 py-0.5 rounded bg-emerald-100 text-emerald-800 text-[10px] font-semibold">IPP</span>' : ''}
-                ${d.raw9100 ? '<span class="px-1.5 py-0.5 rounded bg-blue-100 text-blue-800 text-[10px] font-semibold">RAW 9100</span>' : ''}
-                ${srcBadges}
+          <div class="p-5 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+            <div class="flex items-start gap-4 min-w-0">
+              ${brandAvatar(brand, 'w-14 h-14 text-xl')}
+              <div class="min-w-0">
+                <h4 class="font-bold text-slate-900 text-base leading-snug">${esc(title)}</h4>
+                <div class="flex items-center gap-2 flex-wrap mt-1.5">
+                  <span class="inline-flex items-center gap-1 font-mono text-sm font-semibold text-brand bg-blue-50 px-2 py-0.5 rounded-lg">${esc(d.ip)}</span>
+                  <span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-xs font-semibold ${driverless ? 'bg-emerald-100 text-emerald-800' : 'bg-amber-100 text-amber-800'}">
+                    <span class="legend-dot ${driverless ? 'bg-emerald-500' : 'bg-amber-500'}"></span>${driverless ? 'พร้อมติดตั้ง' : 'ต้องใช้ไฟล์ไดรเวอร์'}
+                  </span>
+                </div>
+                <p class="text-sm text-slate-600 mt-2">${planText}</p>
               </div>
-              <p class="text-xs text-slate-500 mt-1">${esc(planText)}</p>
-              ${d.name && d.name !== title ? '<p class="text-[11px] text-slate-400 mt-0.5">printer-name: ' + esc(d.name) + (d.state ? ' · state: ' + esc(d.state) : '') + '</p>' : ''}
             </div>
-            <div class="flex gap-2 shrink-0">
-              <button data-install-discovered="${idx}" class="px-4 py-2 rounded-xl bg-brand hover:bg-brand-dark text-white text-xs font-semibold">ติดตั้งอัตโนมัติ</button>
-              <button data-script-discovered="${idx}" class="px-4 py-2 rounded-xl bg-white hover:bg-slate-50 border border-slate-200 text-slate-700 text-xs font-semibold">สคริปต์</button>
+            <div class="flex gap-2.5 shrink-0">
+              <button data-install-discovered="${idx}" class="btn-big px-5 py-3 bg-brand hover:bg-brand-dark text-white transition-colors">
+                <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-5l-4 4m0 0l-4-4m4 4V4"></path></svg>
+                ติดตั้งเครื่องนี้
+              </button>
+              <button data-script-discovered="${idx}" class="btn-big px-4 py-3 bg-white hover:bg-slate-50 border-2 border-slate-200 text-slate-700 transition-colors">ดูคำสั่ง</button>
             </div>
           </div>`;
       }).join('');
@@ -911,24 +1086,30 @@
     function renderInstalled() {
       const list = $('installed-list');
       if (!state.agent.connected) {
-        list.innerHTML = '<div class="p-6 text-center text-xs text-slate-400">ยังไม่ได้เชื่อมต่อ Agent</div>';
+        list.innerHTML = '<div class="p-8 text-center text-sm text-slate-400">ยังไม่ได้เชื่อมต่อโปรแกรมช่วยติดตั้ง</div>';
         return;
       }
       if (!state.installed.length) {
-        list.innerHTML = '<div class="p-6 text-center text-xs text-slate-400">ยังไม่มีเครื่องพิมพ์ติดตั้งอยู่บนเครื่องนี้</div>';
+        list.innerHTML = '<div class="p-8 text-center text-sm text-slate-500">ยังไม่มีเครื่องพิมพ์ในเครื่องนี้ — กด “สแกนหาเครื่องพิมพ์” ด้านบน แล้วติดตั้งได้เลย</div>';
         return;
       }
       list.innerHTML = state.installed.map(p => `
-        <div class="p-4 flex flex-col sm:flex-row sm:items-center justify-between gap-2">
-          <div class="min-w-0">
-            <div class="flex items-center gap-2 flex-wrap">
-              <span class="font-semibold text-slate-900 text-sm">${esc(p.name)}</span>
-              ${p.default ? '<span class="px-1.5 py-0.5 rounded bg-emerald-100 text-emerald-800 text-[10px] font-semibold">ค่าเริ่มต้น</span>' : ''}
+        <div class="p-4 sm:px-6 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+          <div class="flex items-start gap-3 min-w-0">
+            <span class="icon-bubble bg-emerald-100 text-emerald-600">
+              <svg fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path></svg>
+            </span>
+            <div class="min-w-0">
+              <div class="flex items-center gap-2 flex-wrap">
+                <span class="font-bold text-slate-900 text-base">${esc(p.name)}</span>
+                <span class="inline-flex items-center gap-1 px-2 py-0.5 rounded-full bg-emerald-100 text-emerald-800 text-xs font-semibold">ติดตั้งแล้ว</span>
+                ${p.default ? '<span class="px-2 py-0.5 rounded-full bg-blue-100 text-blue-800 text-xs font-semibold">ใช้เป็นค่าเริ่มต้น</span>' : ''}
+              </div>
+              <p class="text-xs font-mono text-slate-500 mt-1 truncate">${esc(p.uri || '')}</p>
+              <p class="text-xs text-slate-400 mt-0.5">${esc(p.driver || '')} ${p.status ? '· ' + esc(p.status) : ''}</p>
             </div>
-            <p class="text-xs font-mono text-slate-500 mt-0.5 truncate">${esc(p.uri || '')}</p>
-            <p class="text-[11px] text-slate-400 mt-0.5">${esc(p.driver || '')} ${p.status ? '· ' + esc(p.status) : ''}</p>
           </div>
-          <button data-test-print="${esc(p.name)}" class="px-3 py-1.5 rounded-lg border border-slate-200 bg-white hover:bg-slate-50 text-xs font-semibold text-slate-700 shrink-0">ทดสอบพิมพ์</button>
+          <button data-test-print="${esc(p.name)}" class="btn-big px-4 py-2.5 border-2 border-slate-200 bg-white hover:bg-slate-50 text-slate-700 shrink-0">ทดสอบพิมพ์</button>
         </div>`).join('');
     }
 
@@ -1046,12 +1227,14 @@
     function modalSpec() {
       const plan = state.modal.plan || buildPlan(currentModalPrinter(), {});
       const protocol = document.querySelector('input[name="conn-type"]:checked').value;
+      const isWin = state.osKey.startsWith('win');
       return {
         name: $('modal-display-name').value.trim() || 'PrintHub Printer',
         ip: $('modal-ip-input').value.trim(),
         protocol: protocol,
         driverless: plan.driverless,
-        driverName: protocol === 'ipp' ? (plan.windowsDriver || 'Microsoft IPP Class Driver') : (plan.windowsDriver || 'Microsoft IPP Class Driver'),
+        // ชื่อไดรเวอร์แบบ Windows ใช้ได้เฉพาะ Windows — macOS/Linux ใช้ CUPS driverless (everywhere)
+        driverName: isWin ? (plan.windowsDriver || 'Microsoft IPP Class Driver') : 'everywhere',
         ppdFile: plan.ppdFile || '',
         infFile: plan.infFile || '',
       };
@@ -1297,8 +1480,8 @@ lpstat -v "$QUEUE"
       const logs = state.logs;
       $('log-count-badge').textContent = logs.length;
       $('logs-source').textContent = state.logsFromAgent && state.agent.connected
-        ? 'บันทึกจาก Agent บนเครื่องนี้ (เก็บที่ ~/.printhub/logs.json)'
-        : 'ยังไม่ได้เชื่อมต่อ Agent — แสดงประวัติในเบราว์เซอร์เท่านั้น';
+        ? 'บันทึกจากโปรแกรมช่วยติดตั้งบนเครื่องนี้'
+        : 'ยังไม่ได้เปิดโปรแกรมช่วยติดตั้ง — แสดงเฉพาะประวัติล่าสุดในหน้านี้';
       const tbody = $('logs-table-body');
       if (!logs.length) {
         tbody.innerHTML = '<tr><td colspan="6" class="py-10 text-center text-slate-400 text-xs">ยังไม่มีประวัติการติดตั้ง</td></tr>';
@@ -1308,13 +1491,18 @@ lpstat -v "$QUEUE"
         const ok = String(log.status || '').includes('สำเร็จ') && !String(log.status || '').includes('ไม่สำเร็จ');
         const steps = (log.steps || []).map(s => (s.status === 'error' ? '✕ ' : '• ') + s.label + (s.detail ? ': ' + s.detail : '')).join('\n');
         return `<tr class="hover:bg-slate-50 transition-colors align-top">
-          <td class="py-3.5 px-5 text-xs font-mono text-slate-500 whitespace-nowrap">${esc(log.time || '')}</td>
-          <td class="py-3.5 px-5 font-semibold text-slate-900">${esc(log.printer || '')}${steps ? '<details class="mt-1"><summary class="text-[11px] font-normal text-brand cursor-pointer">ดูขั้นตอน</summary><pre class="mt-1 text-[11px] font-mono text-slate-500 whitespace-pre-wrap">' + esc(steps) + '</pre></details>' : ''}</td>
-          <td class="py-3.5 px-5 text-xs text-slate-600 whitespace-nowrap">${esc(log.os || '')}</td>
-          <td class="py-3.5 px-5 text-xs font-mono text-slate-600 whitespace-nowrap">${esc(log.conn || '')}</td>
-          <td class="py-3.5 px-5 text-xs text-slate-600 whitespace-nowrap">${esc(log.mode || '')}</td>
-          <td class="py-3.5 px-5 text-right whitespace-nowrap">
-            <span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-[11px] font-semibold ${ok ? 'bg-emerald-100 text-emerald-800' : 'bg-red-100 text-red-800'}">${esc(log.status || '')}</span>
+          <td class="py-4 px-5 text-xs font-mono text-slate-500 whitespace-nowrap">${esc(log.time || '')}</td>
+          <td class="py-4 px-5 font-semibold text-slate-900 text-base">${esc(log.printer || '')}${steps ? '<details class="mt-1"><summary class="text-xs font-normal text-brand cursor-pointer">ดูขั้นตอนโดยละเอียด</summary><pre class="mt-1 text-[11px] font-mono text-slate-500 whitespace-pre-wrap">' + esc(steps) + '</pre></details>' : ''}</td>
+          <td class="py-4 px-5 text-xs text-slate-600 whitespace-nowrap">${esc(log.os || '')}</td>
+          <td class="py-4 px-5 text-xs font-mono text-slate-600 whitespace-nowrap">${esc(log.conn || '')}</td>
+          <td class="py-4 px-5 text-xs text-slate-600 whitespace-nowrap">${esc(log.mode || '')}</td>
+          <td class="py-4 px-5 text-right whitespace-nowrap">
+            <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-bold ${ok ? 'bg-emerald-100 text-emerald-800' : 'bg-red-100 text-red-800'}">
+              ${ok
+                ? '<svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M5 13l4 4L19 7"></path></svg>'
+                : '<svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M6 18L18 6M6 6l12 12"></path></svg>'}
+              ${esc(log.status || '')}
+            </span>
           </td>
         </tr>`;
       }).join('');
@@ -1331,11 +1519,11 @@ lpstat -v "$QUEUE"
 
     /* ---------------- Tabs ---------------- */
     const TAB_TITLES = {
-      scan: 'ตรวจหาเครื่องพิมพ์อัตโนมัติ',
-      catalog: 'คลังไดรเวอร์เครื่องพิมพ์ (Driver Catalog)',
-      custom: 'ติดตั้งเครื่องพิมพ์แบบกำหนดเอง',
-      logs: 'ประวัติการติดตั้ง (Install Logs)',
-      agent: 'คู่มือ Local Agent & Deployment',
+      scan: 'หาเครื่องพิมพ์',
+      catalog: 'รุ่นที่รองรับ',
+      custom: 'ติดตั้งเอง (ใส่ IP)',
+      logs: 'ประวัติที่ติดตั้ง',
+      agent: 'วิธีเปิดใช้งาน',
     };
 
     function switchTab(tab) {
@@ -1343,8 +1531,8 @@ lpstat -v "$QUEUE"
         $('view-' + t).classList.toggle('hidden', t !== tab);
         const btn = document.querySelector('.nav-btn[data-tab="' + t + '"]');
         if (btn) {
-          btn.className = 'nav-btn w-full flex items-center gap-3 px-3 py-2.5 rounded-lg text-sm font-medium transition-colors ' +
-            (t === tab ? 'bg-brand text-white' : 'text-slate-300 hover:bg-slate-800 hover:text-white');
+          btn.className = 'nav-btn w-full flex items-center gap-3 px-3 py-3 rounded-xl text-sm font-medium transition-colors ' +
+            (t === tab ? 'bg-blue-600 text-white shadow-md shadow-blue-900/40' : 'text-slate-300 hover:bg-slate-800 hover:text-white');
         }
       });
       $('page-title').textContent = TAB_TITLES[tab] || '';
@@ -1359,26 +1547,22 @@ lpstat -v "$QUEUE"
       $('dl-py').href = py;
       $('dl-ps1').href = ps1;
       $('cmd-windows').textContent =
-`# เปิด PowerShell แบบ Run as Administrator
+`# 1) เปิด PowerShell แบบ Run as Administrator แล้ววาง 3 บรรทัดนี้
 mkdir "$env:USERPROFILE\\printhub-agent" -Force | Out-Null
 Invoke-WebRequest "${ps1}" -OutFile "$env:USERPROFILE\\printhub-agent\\PrintHubAgent.ps1"
 powershell -ExecutionPolicy Bypass -File "$env:USERPROFILE\\printhub-agent\\PrintHubAgent.ps1"
 
-# อยากลองก่อนไม่แก้อะไร: เพิ่ม -DryRun ต่อท้าย
-# จำกัด origin: เพิ่ม -AllowedOrigin "https://your.site"
-
-# เปิดหน้าเว็บผ่าน Agent เอง (same-origin ไม่ติด LNA): http://127.0.0.1:45800/`;
+# 2) เมื่อขึ้นว่า listening แล้ว เปิดหน้านี้: http://127.0.0.1:45800/
+# (ทดลองก่อนไม่เปลี่ยนเครื่อง: เพิ่ม -DryRun ต่อท้ายบรรทัดสุดท้าย)`;
       $('cmd-macos').textContent =
-`mkdir -p ~/printhub-agent && cd ~/printhub-agent
+`# 1) เปิดแอป Terminal แล้ววาง 3 บรรทัดนี้
+mkdir -p ~/printhub-agent && cd ~/printhub-agent
 curl -fsSLO "${py}"
 python3 printhub_agent.py
 
+# 2) เมื่อขึ้นว่า listening แล้ว เปิดหน้านี้: http://127.0.0.1:45800/
+# (ทดลองก่อนไม่เปลี่ยนเครื่อง: เพิ่ม --dry-run ต่อท้าย)`;
 
-# อยากลองก่อนไม่แก้อะไร: python3 printhub_agent.py --dry-run
-# เปิดจากไฟล์ในเครื่อง (file://): เพิ่ม --allow-origin null
-
-# ทางที่ชัวร์ที่สุด: เปิดหน้าเว็บผ่าน Agent เอง (same-origin ไม่ติด CORS/LNA)
-open http://127.0.0.1:45800/`;
     }
 
     /* ---------------- Events ---------------- */
@@ -1447,6 +1631,8 @@ open http://127.0.0.1:45800/`;
         }
         const tp = e.target.closest('[data-test-print]');
         if (tp) { testPrint(tp.dataset.testPrint); return; }
+        const cc = e.target.closest('[data-copy-cmd]');
+        if (cc) { copyText($(cc.dataset.copyCmd).textContent, 'คัดลอกคำสั่งแล้ว — นำไปวางในหน้าต่างคำสั่งได้เลย'); return; }
       });
 
       // modal inputs

@@ -19,7 +19,7 @@
         "windows": "Microsoft IPP Class Driver",
         "cups": "everywhere"
       },
-      "driverNote": "ใช้ไดรเวอร์ IPP Class Driver ที่มากับ Windows 10/11 หรือ CUPS everywhere บน macOS ไม่ต้องดาวน์โหลดอะไรเพิ่ม",
+      "driverNote": "ใช้ไดรเวอร์มาตรฐานที่มากับ Windows 10/11 และ macOS ได้เลย ไม่ต้องดาวน์โหลดอะไรเพิ่ม",
       "package": null,
       "osSupport": [
         "win10-64",
@@ -47,7 +47,7 @@
         "windows": "Microsoft IPP Class Driver",
         "cups": "everywhere"
       },
-      "driverNote": "รองรับ IPP Everywhere / Mopria ใช้ไดรเวอร์กลางของ OS ได้ทันที ถ้าต้องใช้ฟีเจอร์ครบ (Secure Boot, PIN) ให้เพิ่มแพ็กเกจ HP UPD ในช่อง package",
+      "driverNote": "พิมพ์ผ่านเครือข่ายได้ทันทีด้วยไดรเวอร์มาตรฐานของ Windows/macOS ถ้าต้องการฟีเจอร์พิเศษ เช่น PIN หรือ Secure Boot ให้ผู้ดูแลระบบเพิ่มไฟล์ไดรเวอร์ของผู้ผลิต (HP UPD)",
       "package": null,
       "osSupport": [
         "win10-64",
@@ -78,7 +78,7 @@
         "windows": "Microsoft IPP Class Driver",
         "cups": "everywhere"
       },
-      "driverNote": "AirPrint/IPP Everywhere ใช้ไดรเวอร์กลางได้ (สั่งปริ้น/สแกนผ่านเว็บได้ ยกเว้นฟังก์ชันสแกนเนทีฟที่ต้องใช้ Canon MF Driver)",
+      "driverNote": "ใช้ได้ทันทีผ่าน AirPrint และไดรเวอร์มาตรฐาน (สั่งพิมพ์และสแกนผ่านเว็บได้) ถ้าต้องการสแกนจากโปรแกรมของ Canon ให้ผู้ดูแลระบบเพิ่มไฟล์ไดรเวอร์ Canon MF",
       "package": null,
       "osSupport": [
         "win10-64",
@@ -107,7 +107,7 @@
         "windows": "Microsoft IPP Class Driver",
         "cups": "everywhere"
       },
-      "driverNote": "Wi-Fi/LAN ใช้ IPP Everywhere ได้ ถ้าเสียบ USB หรือต้องการ ink status ต้องใช้แพ็กเกจ Epson",
+      "driverNote": "ต่อผ่าน Wi-Fi/LAN ใช้ได้ทันทีด้วยไดรเวอร์มาตรฐาน ถ้าเสียบสาย USB หรืออยากเห็นระดับหมึกในโปรแกรมของผู้ผลิต ให้เพิ่มไฟล์ไดรเวอร์ Epson",
       "package": null,
       "osSupport": [
         "win10-64",
@@ -137,7 +137,7 @@
         "windows": "Microsoft IPP Class Driver",
         "cups": "everywhere"
       },
-      "driverNote": "IPP Everywhere + AirPrint ใช้ไดรเวอร์กลางได้",
+      "driverNote": "ใช้ได้ทันทีด้วยไดรเวอร์มาตรฐาน (AirPrint / IPP Everywhere)",
       "package": null,
       "osSupport": [
         "win10-64",
@@ -165,7 +165,7 @@
         "windows": "ZDesigner ZD220-203dpi ZPL",
         "cups": "raw"
       },
-      "driverNote": "ป้ายฉลากต้องใช้ไดรเวอร์ ZDesigner (สั่ง ZPL ตรง) — วางไฟล์ .inf ของ ZDesigner ใน driver store หรือใส่ url + sha256 ใน catalog",
+      "driverNote": "เครื่องพิมพ์ฉลากต้องใช้ไดรเวอร์ของผู้ผลิต (ZDesigner) — ให้ผู้ดูแลระบบอัปโหลดไฟล์ .inf (Windows) หรือ .ppd (macOS) ในแท็บ “ติดตั้งเอง”",
       "package": null,
       "osSupport": [
         "win7-32",
@@ -193,7 +193,7 @@
         "windows": "EPSON TM-T82III Receipt",
         "cups": "raw"
       },
-      "driverNote": "ใบเสร็จ POS ต้องใช้ไดรเวอร์ Epson TM (หรือส่ง ESC/POS ดิบผ่าน raw 9100) — วางไฟล์ .inf ใน driver store หรือใส่ url + sha256 ใน catalog",
+      "driverNote": "เครื่องพิมพ์ใบเสร็จต้องใช้ไดรเวอร์ของผู้ผลิต (Epson TM) หรือส่งข้อมูลตรงผ่านช่อง RAW 9100 — ให้ผู้ดูแลระบบอัปโหลดไฟล์ไดรเวอร์ในแท็บ “ติดตั้งเอง”",
       "package": null,
       "osSupport": [
         "win7-32",
@@ -222,7 +222,7 @@
         "windows": "Microsoft IPP Class Driver",
         "cups": "everywhere"
       },
-      "driverNote": "IPP Everywhere / AirPrint ใช้ไดรเวอร์กลางได้ (ฟีเจอร์ staple/finisher ต้องใช้ PCL6 driver)",
+      "driverNote": "ใช้ได้ทันทีด้วยไดรเวอร์มาตรฐาน ถ้าต้องการฟีเจอร์เย็บเล่ม/จัดชุด ต้องใช้ไดรเวอร์ PCL6 ของผู้ผลิต",
       "package": null,
       "osSupport": [
         "win10-64",
@@ -251,7 +251,7 @@
         "windows": "Microsoft IPP Class Driver",
         "cups": "everywhere"
       },
-      "driverNote": "IPP Everywhere / AirPrint ใช้ไดรเวอร์กลางได้",
+      "driverNote": "ใช้ได้ทันทีด้วยไดรเวอร์มาตรฐาน (AirPrint / IPP Everywhere)",
       "package": null,
       "osSupport": [
         "win10-64",

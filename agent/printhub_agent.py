@@ -732,7 +732,11 @@ def _cups_install(spec: dict, dry: bool) -> dict:
         cmd += ["-P", _resolve_driver_file(ppd_file)]
     elif spec.get("driverName"):
         model = spec["driverName"]
-        cmd += ["-m", "everywhere"] if model == "everywhere" else ["-m", model]
+        # กันชื่อไดรเวอร์เฉพาะ Windows (เช่น "Microsoft IPP Class Driver") หลุดเข้ามาใน lpadmin
+        if model == "everywhere" or re.search(r"(?i)cups|ppd|postscript|generic|pcl|ps$", model):
+            cmd += ["-m", model]
+        else:
+            cmd += ["-m", "everywhere"]
     else:
         cmd += ["-m", "everywhere"]
     cmd += ["-o", "printer-is-shared=false"]
