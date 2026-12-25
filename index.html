@@ -129,7 +129,7 @@
         <div class="flex items-center gap-4">
           <div id="os-detect-pill" class="flex items-center gap-2 text-xs bg-slate-100 text-slate-700 border border-slate-200 px-3 py-2 rounded-full font-medium">
             <span class="w-2 h-2 rounded-full bg-slate-400"></span>
-            <span id="os-detect-text">กำลังตรวจ OS…</span>
+            <span id="os-detect-text">กำลังตรวจระบบ…</span>
           </div>
           <div class="h-9 w-9 rounded-full bg-slate-200 flex items-center justify-center text-xs font-bold text-slate-700 border border-slate-300">IT</div>
         </div>
@@ -314,7 +314,7 @@
                   <svg fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4v16m8-8H4"></path></svg>
                 </span>
                 <div>
-                  <h3 class="text-lg font-bold text-slate-900">ติดตั้งเอง (กรอก IP เอง)</h3>
+                  <h3 class="text-lg font-bold text-slate-900">ติดตั้งเอง (ใส่หมายเลข IP)</h3>
                   <p class="text-sm text-slate-500 mt-1">ใช้เมื่อไม่พบรุ่นในรายการ “รุ่นที่รองรับ” — ต้องรู้หมายเลข IP ของเครื่องพิมพ์</p>
                 </div>
               </div>
@@ -338,17 +338,21 @@
                 <div>
                   <label class="block text-xs font-semibold text-slate-700 mb-1.5">ช่องทางเชื่อมต่อ</label>
                   <select id="custom-protocol" class="w-full px-3.5 py-2.5 border border-slate-200 rounded-xl text-sm bg-white outline-none focus:ring-2 focus:ring-brand/20 focus:border-brand">
-                    <option value="ipp">IPP (แนะนำ — driverless)</option>
-                    <option value="raw">RAW / Socket 9100</option>
+                    <option value="ipp">เครือข่าย (แนะนำ)</option>
+                    <option value="raw">เครือข่าย (แบบเก่า) RAW 9100</option>
                   </select>
                 </div>
               </div>
               <div>
-                <label class="block text-xs font-semibold text-slate-700 mb-1.5">ไฟล์ไดรเวอร์ใน driver store (ถ้ามี)</label>
+                <label class="block text-xs font-semibold text-slate-700 mb-1.5">ไดรเวอร์ที่เก็บไว้ในเครื่อง (ถ้ามี)</label>
                 <select id="custom-driver-file" class="w-full px-3.5 py-2.5 border border-slate-200 rounded-xl text-sm bg-white outline-none focus:ring-2 focus:ring-brand/20 focus:border-brand">
-                  <option value="">ใช้ไดรเวอร์กลางของ OS (driverless)</option>
+                  <option value="">ใช้ไดรเวอร์มาตรฐานของเครื่อง (ไม่ต้องดาวน์โหลด)</option>
                 </select>
-                <p class="text-[11px] text-slate-400 mt-1.5">ถ้าเลือกไฟล์ .ppd จะใช้ <code class="font-mono">lpadmin -P</code>, ถ้าเป็น .inf บน Windows จะใช้ <code class="font-mono">pnputil /add-driver</code></p>
+                <p class="text-xs text-slate-500 mt-1.5">ไม่แน่ใจว่าเครื่องอยู่ที่ IP ไหน? <button data-goto-tab="scan" class="text-brand font-semibold underline">กลับไปกดสแกนหาเครื่องพิมพ์</button> ได้เลย</p>
+                <details class="mt-2">
+                  <summary class="cursor-pointer text-xs text-slate-500 hover:text-slate-700 font-medium">รายละเอียดสำหรับผู้ดูแลระบบ</summary>
+                  <p class="text-xs text-slate-500 mt-1">ถ้าเลือกไฟล์ .ppd (macOS) จะใช้ <code class="font-mono">lpadmin -P</code> · ถ้าเป็น .inf (Windows) จะใช้ <code class="font-mono">pnputil /add-driver</code> + <code class="font-mono">Add-Printer</code></p>
+                </details>
               </div>
               <div class="pt-2 flex justify-end gap-3">
                 <button type="submit" class="px-6 py-2.5 rounded-xl bg-brand hover:bg-brand-dark text-white text-sm font-semibold shadow-sm transition-colors">ติดตั้งเครื่องพิมพ์นี้</button>
@@ -359,8 +363,8 @@
           <div class="bg-white rounded-2xl border border-slate-200 shadow-sm overflow-hidden">
             <div class="p-5 border-b border-slate-100 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
               <div>
-                <h3 class="font-bold text-slate-900 text-sm">Driver Store บนเครื่องนี้</h3>
-                <p class="text-xs text-slate-500 mt-0.5">ไฟล์จะถูกเก็บที่ <code class="font-mono">~/.printhub/drivers</code> และใช้ติดตั้งได้ทันที (ไม่มีการอัปโหลดขึ้นอินเทอร์เน็ต)</p>
+                <h3 class="font-bold text-slate-900 text-sm">ไดรเวอร์ที่เก็บไว้ในเครื่องนี้</h3>
+                <p class="text-xs text-slate-500 mt-0.5">ไฟล์ถูกเก็บไว้ในเครื่องคุณเท่านั้น ไม่มีการส่งขึ้นอินเทอร์เน็ต</p>
               </div>
               <div>
                 <input type="file" id="driver-upload-input" class="hidden" accept=".inf,.ppd,.zip,.exe,.msi,.pkg,.dmg,.tar.gz,.tgz">
@@ -368,7 +372,7 @@
               </div>
             </div>
             <div id="driver-store-list" class="divide-y divide-slate-100">
-              <div class="p-6 text-center text-xs text-slate-400">ยังไม่ได้เชื่อมต่อ Agent</div>
+              <div class="p-6 text-center text-sm text-slate-400">ยังไม่ได้เชื่อมต่อโปรแกรมช่วยติดตั้ง</div>
             </div>
           </div>
         </section>
@@ -443,7 +447,7 @@
                     <svg fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 9l3 3-3 3m5 0h3M5 20h14a2 2 0 002-2V6a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z"></path></svg>
                   </span>
                 </div>
-                <h4 class="font-bold text-slate-900 text-base">เปิดโปรแกรม (ก๊อปคำสั่งไปวาง)</h4>
+                <h4 class="font-bold text-slate-900 text-base">เปิดโปรแกรม (คัดลอกคำสั่งไปวาง)</h4>
                 <p class="text-sm text-slate-600 mt-1">กด “คัดลอกคำสั่ง” แล้ววางในหน้าต่าง PowerShell (Windows) หรือ Terminal (Mac) → กด Enter</p>
               </div>
               <div class="bg-emerald-50/70 border-2 border-emerald-200 rounded-2xl p-5">
@@ -574,7 +578,7 @@
                 <div>
                   <label class="block text-xs font-semibold text-slate-700 mb-1.5">ไฟล์ไดรเวอร์ (ถ้ามี)</label>
                   <select id="modal-driver-file" class="w-full px-3.5 py-2 border border-slate-200 rounded-xl text-sm bg-white outline-none focus:ring-2 focus:ring-brand/20 focus:border-brand">
-                    <option value="">ไดรเวอร์กลางของ OS (driverless)</option>
+                    <option value="">ใช้ไดรเวอร์มาตรฐานของเครื่อง (ไม่ต้องดาวน์โหลด)</option>
                   </select>
                 </div>
               </div>
@@ -734,7 +738,7 @@
         // agent คือแหล่งความจริงของ OS/สถาปัตยกรรม
         if (state.agent.system && !state.osPinned) {
           state.osKey = state.agent.system.osKey;
-          state.osLabel = state.agent.system.osLabel + ' · ตรวจโดย Agent';
+          state.osLabel = state.agent.system.osLabel + ' · ตรวจโดยโปรแกรมช่วยติดตั้ง';
           state.osSource = 'agent';
         }
         renderAgentStatus();
@@ -746,7 +750,7 @@
           showToast('พร้อมใช้งานแล้ว ✓ กดสแกนหาเครื่องพิมพ์ได้เลย');
         }
       } catch (err) {
-        if (state.agent.connected) { renderAgentStatus(); showToast('Local Agent หลุดการเชื่อมต่อ'); }
+        if (state.agent.connected) { renderAgentStatus(); showToast('โปรแกรมช่วยติดตั้งหลุดการเชื่อมต่อ'); }
         state.agent = { connected: false, info: null, system: null, dryRun: false };
         if (state.osSource === 'agent') await detectOSWithoutAgent();
         renderAgentStatus();
@@ -841,7 +845,7 @@
       // 1) ลอง agent ก่อน (แม่นที่สุด) — ถ้าไม่ต่อ จะ fallback ไป client hints / UA
       if (state.agent.connected && state.agent.system && !state.osPinned) {
         state.osKey = state.agent.system.osKey;
-        state.osLabel = state.agent.system.osLabel + ' · ตรวจโดย Agent';
+        state.osLabel = state.agent.system.osLabel + ' · ตรวจโดยโปรแกรมช่วยติดตั้ง';
         state.osSource = 'agent';
         return;
       }
@@ -874,14 +878,14 @@
       const ua = navigator.userAgent;
       if (/Windows NT 10\.0/.test(ua)) {
         state.osKey = 'win10-64';
-        state.osLabel = 'Windows 10/11 (เดาจาก User-Agent — เปิด Agent เพื่อยืนยัน)';
+        state.osLabel = 'Windows 10/11 (ยังไม่ยืนยัน — เปิดโปรแกรมช่วยติดตั้งเพื่อตรวจให้แม่น)';
       } else if (/Windows NT 6\.1/.test(ua)) {
         state.osKey = /WOW64|Win64/.test(ua) ? 'win7-64' : 'win7-32';
         state.osLabel = 'Windows 7';
       } else if (/Mac OS X/.test(ua)) {
         // เบราว์เซอร์บน macOS รายงาน User-Agent คล้ายกันทั้ง Intel และ Apple Silicon
         state.osKey = 'mac-any';
-        state.osLabel = 'macOS (ยังไม่ทราบชิป — เปิด Agent เพื่อตรวจ)';
+        state.osLabel = 'macOS (ยังไม่ทราบรุ่นชิป — เปิดโปรแกรมช่วยติดตั้งเพื่อตรวจ)';
       } else {
         state.osKey = 'win11-64';
         state.osLabel = 'ไม่ทราบระบบ (ค่าเริ่มต้น Windows 11)';
@@ -895,7 +899,7 @@
       $('os-detect-text').textContent = label;
       $('side-os-label').textContent = label;
       $('catalog-os-text').textContent = state.osLabel;
-      $('catalog-os-badge').textContent = { agent: 'Agent', 'client-hints': 'Client Hints', 'user-agent': 'User-Agent' }[state.osSource] || 'auto';
+      $('catalog-os-badge').textContent = { agent: 'ยืนยันแล้ว', 'client-hints': 'จากเบราว์เซอร์', 'user-agent': 'ประมาณการ' }[state.osSource] || 'auto';
       $('catalog-os-badge').className = 'inline-flex items-center px-2 py-0.5 rounded text-[11px] font-semibold ' +
         (state.osSource === 'agent' ? 'bg-emerald-100 text-emerald-800' : 'bg-amber-100 text-amber-800');
       document.querySelectorAll('.os-pill').forEach(btn => {
@@ -1148,8 +1152,8 @@
         }
       } else {
         note = isWin
-          ? 'ใช้ไดรเวอร์ที่มากับ Windows: ' + driverName + ' (ไม่ต้องดาวน์โหลด)'
-          : 'ใช้ CUPS driverless: -m everywhere (ไม่ต้องดาวน์โหลด)';
+          ? 'ใช้ไดรเวอร์ที่มากับ Windows — ไม่ต้องดาวน์โหลดอะไรเพิ่ม'
+          : 'ใช้ไดรเวอร์มาตรฐานของ macOS — ไม่ต้องดาวน์โหลดอะไรเพิ่ม';
       }
       return {
         strategy,
@@ -1224,7 +1228,7 @@
       }
       const plan = buildPlan(printer, opts);
       const labels = {
-        'driverless': 'Driverless — ไม่ต้องดาวน์โหลด',
+        'driverless': 'ติดตั้งได้ทันที',
         'driverless-fallback': 'ไดรเวอร์กลาง (fallback)',
         'package': 'ต้องใช้แพ็กเกจผู้ผลิต',
         'inf': 'ใช้ไฟล์ .inf',
@@ -1261,7 +1265,7 @@
       $('install-config-area').classList.add('hidden');
       $('install-progress-area').classList.remove('hidden');
       $('install-result-box').classList.add('hidden');
-      $('install-status-label').textContent = 'กำลังส่งคำสั่งไปที่ Local Agent…';
+      $('install-status-label').textContent = 'กำลังส่งคำสั่งไปที่โปรแกรมช่วยติดตั้ง…';
       $('install-steps-list').innerHTML = '<div class="flex items-center gap-3 p-3 rounded-lg border border-blue-200 bg-blue-50 text-xs text-blue-800"><span class="inline-block w-4 h-4 border-2 border-brand border-t-transparent rounded-full spin"></span> กำลังติดตั้งคิว ' + esc(spec.name) + ' ที่ ' + esc(spec.ip) + ' … (macOS อาจใช้เวลา ~30 วิ)</div>';
       const startedAt = Date.now();
       $('install-elapsed').textContent = '';
@@ -1273,7 +1277,7 @@
         renderInstallSteps(result);
       } catch (err) {
         $('install-result-box').className = 'rounded-xl p-4 text-sm bg-red-50 border border-red-200 text-red-800';
-        $('install-result-box').textContent = 'เรียก Agent ไม่สำเร็จ: ' + err.message;
+        $('install-result-box').textContent = 'เรียกโปรแกรมช่วยติดตั้งไม่สำเร็จ: ' + err.message;
         $('install-result-box').classList.remove('hidden');
         $('install-steps-list').innerHTML = '';
       } finally {
@@ -1305,7 +1309,7 @@
         $('install-status-label').textContent = result.dryRun ? 'Dry-run เสร็จสิ้น' : 'ติดตั้งสำเร็จ';
         box.className = 'rounded-xl p-4 text-sm bg-emerald-50 border border-emerald-200 text-emerald-900';
         box.innerHTML = '<strong>ติดตั้งเครื่องพิมพ์สำเร็จแล้ว</strong>' + (result.queue ? ' — คิว: <span class="font-mono">' + esc(result.queue) + '</span>' : '') +
-          (result.dryRun ? '<div class="text-xs mt-1">โหมด dry-run: ไม่มีการแก้ระบบ</div>' : '<div class="text-xs mt-1">ลองพิมพ์หน้าทดสอบได้เลย</div>');
+          (result.dryRun ? '<div class="text-xs mt-1">โหมดทดลอง: ยังไม่เปลี่ยนเครื่อง</div>' : '<div class="text-xs mt-1">ลองพิมพ์หน้าทดสอบได้เลย</div>');
         box.classList.remove('hidden');
         if (result.queue && !result.dryRun) $('btn-test-print').classList.remove('hidden');
         $('btn-test-print').dataset.queue = result.queue || '';
@@ -1313,7 +1317,7 @@
         $('install-status-label').textContent = 'ติดตั้งไม่สำเร็จ';
         box.className = 'rounded-xl p-4 text-sm bg-red-50 border border-red-200 text-red-900';
         box.innerHTML = '<strong>ไม่สำเร็จ</strong><div class="text-xs mt-1 font-mono break-all">' + esc(result.error || 'ไม่ทราบสาเหตุ') + '</div>' +
-          '<div class="text-xs mt-2">ตรวจ: เครื่องพิมพ์ออนไลน์/IP ถูกต้อง, รัน Agent ด้วยสิทธิ์ Administrator, ดูไดรเวอร์ใน driver store</div>';
+          '<div class="text-xs mt-2">ตรวจสอบ: เครื่องพิมพ์เปิดอยู่และหมายเลข IP ถูกต้อง · บน Windows ให้เปิดโปรแกรมช่วยติดตั้งแบบ Administrator · ถ้าต้องใช้ไฟล์ไดรเวอร์ของผู้ผลิต ให้อัปโหลดในแท็บ “ติดตั้งเอง”</div>';
         box.classList.remove('hidden');
       }
     }
@@ -1437,11 +1441,11 @@ lpstat -v "$QUEUE"
     function renderDriverStore() {
       const list = $('driver-store-list');
       if (!state.agent.connected) {
-        list.innerHTML = '<div class="p-6 text-center text-xs text-slate-400">ยังไม่ได้เชื่อมต่อ Agent</div>';
+        list.innerHTML = '<div class="p-6 text-center text-sm text-slate-400">ยังไม่ได้เชื่อมต่อโปรแกรมช่วยติดตั้ง</div>';
         return;
       }
       if (!state.drivers.length) {
-        list.innerHTML = '<div class="p-6 text-center text-xs text-slate-400">ยังไม่มีไฟล์ไดรเวอร์ในเครื่อง — อัปโหลด .inf (Windows) หรือ .ppd (macOS) ได้เลย</div>';
+        list.innerHTML = '<div class="p-6 text-center text-sm text-slate-400">ยังไม่มีไฟล์ไดรเวอร์ในเครื่อง — กดปุ่ม “อัปโหลดไฟล์ไดรเวอร์” เพื่อเพิ่ม</div>';
         return;
       }
       list.innerHTML = state.drivers.map(d => `
@@ -1459,9 +1463,7 @@ lpstat -v "$QUEUE"
       selectors.forEach(sel => {
         if (!sel) return;
         const current = sel.value;
-        const first = sel.id === 'custom-driver-file'
-          ? 'ใช้ไดรเวอร์กลางของ OS (driverless)'
-          : 'ไดรเวอร์กลางของ OS (driverless)';
+        const first = 'ใช้ไดรเวอร์มาตรฐานของเครื่อง (ไม่ต้องดาวน์โหลด)';
         sel.innerHTML = '<option value="">' + first + '</option>' + state.drivers
           .filter(d => d.kind === 'ppd' || d.kind === 'inf')
           .map(d => '<option value="' + esc(d.file) + '">' + esc(d.file) + '</option>').join('');
@@ -1470,7 +1472,7 @@ lpstat -v "$QUEUE"
     }
 
     async function uploadDriverFile(file) {
-      if (!state.agent.connected) { showToast('ต้องเชื่อมต่อ Agent ก่อนอัปโหลด'); return; }
+      if (!state.agent.connected) { showToast('ต้องเปิดโปรแกรมช่วยติดตั้งก่อนอัปโหลด'); return; }
       if (file.size > 64 * 1024 * 1024) { showToast('ไฟล์ใหญ่เกิน 64 MB'); return; }
       showToast('กำลังอัปโหลด ' + file.name + ' ไปยัง driver store…');
       const b64 = await new Promise((resolve, reject) => {
@@ -1671,7 +1673,7 @@ python3 printhub_agent.py
         const ip = $('custom-ip').value.trim();
         const protocol = $('custom-protocol').value;
         const file = $('custom-driver-file').value;
-        if (!state.agent.connected) { switchTab('agent'); showToast('ต้องเชื่อมต่อ Agent ก่อน'); return; }
+        if (!state.agent.connected) { switchTab('agent'); showToast('ต้องเปิดโปรแกรมช่วยติดตั้งก่อน'); return; }
         openModal({ name: name, ip: ip, protocol: protocol, tab: 'install' });
         // เลือกไฟล์ไดรเวอร์ที่ผู้ใช้เลือกไว้
         $('modal-driver-file').value = file;
@@ -1704,13 +1706,13 @@ python3 printhub_agent.py
     async function retryAgent() {
       state.lnaState = 'unknown';
       await pingAgent(true);
-      showToast(state.agent.connected ? 'เชื่อมต่อ Agent แล้ว'
+      showToast(state.agent.connected ? 'พร้อมใช้งานแล้ว ✓'
         : state.lnaState === 'denied' ? 'เบราว์เซอร์ยังบล็อก Local Network Access — ต้องเปิดสิทธิ์ใน site settings ก่อน'
-        : 'ยังไม่พบ Agent ที่ 127.0.0.1:45800');
+        : 'ยังไม่พบโปรแกรมช่วยติดตั้งในเครื่องนี้');
     }
 
     async function testPrint(queue) {
-      if (!state.agent.connected) { showToast('ต้องเชื่อมต่อ Agent'); return; }
+      if (!state.agent.connected) { showToast('ต้องเปิดโปรแกรมช่วยติดตั้งก่อน'); return; }
       try {
         const res = await agentFetch('/api/test-print', { method: 'POST', body: { queue: queue } }, 40000);
         const r = res.result || {};
