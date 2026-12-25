@@ -1,7 +1,7 @@
 {
   "schema": 1,
-  "updated": "2026-12-24",
-  "notes": "match = ชื่อรุ่นที่ตรวจพบจาก IPP (printer-make-and-model) หรือ mDNS TXT ty= ที่จะถูก map เข้ากับรุ่นนี้ (เทียบแบบไม่สนตัวพิมพ์เล็ก/ใหญ่ และช่องว่าง). package = แพ็กเกจไดรเวอร์ของผู้ผลิต (ไม่บังคับ) ต้องมี url + sha256 จริงเท่านั้น ห้ามใส่ URL ที่ยังไม่ได้ตรวจสอบ",
+  "updated": "2026-12-25",
+  "notes": "match = ชื่อรุ่นที่ตรวจพบจาก IPP (printer-make-and-model) หรือ mDNS TXT ty= ที่จะถูก map เข้ากับรุ่นนี้ (เทียบแบบไม่สนตัวพิมพ์เล็ก/ใหญ่ และช่องว่าง). driverStrategy=driverless คือใช้ไดรเวอร์กลางของ OS ได้ทันที; package คือต้องมีไฟล์ .inf/.ppd ของผู้ผลิต. package = { url, sha256 } ถ้ามีแพ็กเกจจริงที่ตรวจสอบแล้วเท่านั้น (ห้ามใส่ URL ที่ยังไม่ตรวจ)",
   "printers": [
     {
       "id": "generic-ipp",
@@ -20,13 +20,13 @@
         "cups": "everywhere"
       },
       "driverNote": "ใช้ไดรเวอร์มาตรฐานที่มากับ Windows 10/11 และ macOS ได้เลย ไม่ต้องดาวน์โหลดอะไรเพิ่ม",
-      "package": null,
       "osSupport": [
         "win10-64",
         "win11-64",
         "mac-arm",
         "mac-intel"
-      ]
+      ],
+      "package": null
     },
     {
       "id": "hp-m404dn",
@@ -35,26 +35,421 @@
       "type": "Laser",
       "connections": [
         "USB",
-        "Network/IP"
+        "Network/IP",
+        "AirPrint"
       ],
       "match": [
         "HP LaserJet Pro M404",
-        "HP LaserJet Pro M404dn",
-        "HP LaserJet Pro M404dw"
+        "HP LaserJet M404-M405",
+        "HP LaserJet M404"
       ],
       "driverStrategy": "driverless",
       "driver": {
         "windows": "Microsoft IPP Class Driver",
         "cups": "everywhere"
       },
-      "driverNote": "พิมพ์ผ่านเครือข่ายได้ทันทีด้วยไดรเวอร์มาตรฐานของ Windows/macOS ถ้าต้องการฟีเจอร์พิเศษ เช่น PIN หรือ Secure Boot ให้ผู้ดูแลระบบเพิ่มไฟล์ไดรเวอร์ของผู้ผลิต (HP UPD)",
-      "package": null,
+      "driverNote": "รองรับ IPP Everywhere / Mopria — ถ้าต้องการฟีเจอร์พิเศษ เช่น PIN หรือ Secure Boot ให้ผู้ดูแลระบบเพิ่มไฟล์ไดรเวอร์ HP UPD",
       "osSupport": [
         "win10-64",
         "win11-64",
         "mac-arm",
         "mac-intel"
-      ]
+      ],
+      "package": null
+    },
+    {
+      "id": "hp-laserjet-pro-m405dn",
+      "brand": "HP",
+      "model": "LaserJet Pro M405dn",
+      "type": "Laser",
+      "connections": [
+        "USB",
+        "Network/IP",
+        "AirPrint"
+      ],
+      "match": [
+        "HP LaserJet Pro M405",
+        "HP LaserJet M405"
+      ],
+      "driverStrategy": "driverless",
+      "driver": {
+        "windows": "Microsoft IPP Class Driver",
+        "cups": "everywhere"
+      },
+      "driverNote": "ใช้ได้ทันทีด้วยไดรเวอร์มาตรฐาน (AirPrint / IPP Everywhere) ไม่ต้องดาวน์โหลดอะไรเพิ่ม",
+      "osSupport": [
+        "win10-64",
+        "win11-64",
+        "mac-arm",
+        "mac-intel"
+      ],
+      "package": null
+    },
+    {
+      "id": "hp-laserjet-pro-m428fdw",
+      "brand": "HP",
+      "model": "LaserJet Pro M428fdw",
+      "type": "Laser",
+      "connections": [
+        "USB",
+        "Network/IP",
+        "Wi-Fi",
+        "AirPrint"
+      ],
+      "match": [
+        "HP LaserJet Pro M428",
+        "HP LaserJet M428"
+      ],
+      "driverStrategy": "driverless",
+      "driver": {
+        "windows": "Microsoft IPP Class Driver",
+        "cups": "everywhere"
+      },
+      "driverNote": "ใช้ได้ทันทีด้วยไดรเวอร์มาตรฐาน (AirPrint / IPP Everywhere) ไม่ต้องดาวน์โหลดอะไรเพิ่ม",
+      "osSupport": [
+        "win10-64",
+        "win11-64",
+        "mac-arm",
+        "mac-intel"
+      ],
+      "package": null
+    },
+    {
+      "id": "hp-laserjet-pro-mfp-m227fdw",
+      "brand": "HP",
+      "model": "LaserJet Pro MFP M227fdw",
+      "type": "Laser",
+      "connections": [
+        "USB",
+        "Network/IP",
+        "AirPrint"
+      ],
+      "match": [
+        "HP LaserJet Pro MFP M227",
+        "HP LaserJet MFP M227"
+      ],
+      "driverStrategy": "driverless",
+      "driver": {
+        "windows": "Microsoft IPP Class Driver",
+        "cups": "everywhere"
+      },
+      "driverNote": "ใช้ได้ทันทีด้วยไดรเวอร์มาตรฐาน (AirPrint / IPP Everywhere) ไม่ต้องดาวน์โหลดอะไรเพิ่ม",
+      "osSupport": [
+        "win10-64",
+        "win11-64",
+        "mac-arm",
+        "mac-intel"
+      ],
+      "package": null
+    },
+    {
+      "id": "hp-laserjet-pro-mfp-m126nw",
+      "brand": "HP",
+      "model": "LaserJet Pro MFP M126nw",
+      "type": "Laser",
+      "connections": [
+        "USB",
+        "Network/IP",
+        "Wi-Fi",
+        "AirPrint"
+      ],
+      "match": [
+        "HP LaserJet Pro MFP M126",
+        "HP LaserJet M126"
+      ],
+      "driverStrategy": "driverless",
+      "driver": {
+        "windows": "Microsoft IPP Class Driver",
+        "cups": "everywhere"
+      },
+      "driverNote": "ใช้ได้ทันทีด้วยไดรเวอร์มาตรฐาน (AirPrint / IPP Everywhere) ไม่ต้องดาวน์โหลดอะไรเพิ่ม",
+      "osSupport": [
+        "win10-64",
+        "win11-64",
+        "mac-arm",
+        "mac-intel"
+      ],
+      "package": null
+    },
+    {
+      "id": "hp-laserjet-m1005-mfp",
+      "brand": "HP",
+      "model": "LaserJet M1005 MFP",
+      "type": "Laser",
+      "connections": [
+        "USB"
+      ],
+      "match": [
+        "HP LaserJet M1005"
+      ],
+      "driverStrategy": "package",
+      "driver": {
+        "windows": "HP LaserJet M1005",
+        "cups": "PPD ผู้ผลิต (อัปโหลด)"
+      },
+      "driverNote": "ต้องใช้ไฟล์ไดรเวอร์ของผู้ผลิต — ผู้ดูแลระบบอัปโหลดไฟล์ .inf (Windows) หรือ .ppd (macOS) ได้ที่แท็บ “ติดตั้งเอง”",
+      "osSupport": [
+        "win7-32",
+        "win7-64",
+        "win10-64",
+        "win11-64"
+      ],
+      "package": null
+    },
+    {
+      "id": "hp-laserjet-1020",
+      "brand": "HP",
+      "model": "LaserJet 1020",
+      "type": "Laser",
+      "connections": [
+        "USB"
+      ],
+      "match": [
+        "HP LaserJet 1020",
+        "HP LaserJet 1022"
+      ],
+      "driverStrategy": "package",
+      "driver": {
+        "windows": "HP LaserJet 1020 Series",
+        "cups": "PPD ผู้ผลิต (อัปโหลด)"
+      },
+      "driverNote": "ต้องใช้ไฟล์ไดรเวอร์ของผู้ผลิต — ผู้ดูแลระบบอัปโหลดไฟล์ .inf (Windows) หรือ .ppd (macOS) ได้ที่แท็บ “ติดตั้งเอง”",
+      "osSupport": [
+        "win7-32",
+        "win7-64",
+        "win10-64",
+        "win11-64"
+      ],
+      "package": null
+    },
+    {
+      "id": "hp-laserjet-professional-p1102",
+      "brand": "HP",
+      "model": "LaserJet Professional P1102",
+      "type": "Laser",
+      "connections": [
+        "USB"
+      ],
+      "match": [
+        "HP LaserJet Professional P1102",
+        "HP LaserJet P1102"
+      ],
+      "driverStrategy": "package",
+      "driver": {
+        "windows": "HP LaserJet Professional P1102",
+        "cups": "PPD ผู้ผลิต (อัปโหลด)"
+      },
+      "driverNote": "ต้องใช้ไฟล์ไดรเวอร์ของผู้ผลิต — ผู้ดูแลระบบอัปโหลดไฟล์ .inf (Windows) หรือ .ppd (macOS) ได้ที่แท็บ “ติดตั้งเอง”",
+      "osSupport": [
+        "win7-32",
+        "win7-64",
+        "win10-64",
+        "win11-64"
+      ],
+      "package": null
+    },
+    {
+      "id": "hp-laserjet-pro-mfp-m479fdw",
+      "brand": "HP",
+      "model": "LaserJet Pro MFP M479fdw",
+      "type": "Laser",
+      "connections": [
+        "USB",
+        "Network/IP",
+        "Wi-Fi",
+        "AirPrint"
+      ],
+      "match": [
+        "HP Color LaserJet Pro MFP M479",
+        "HP LaserJet Pro MFP M479"
+      ],
+      "driverStrategy": "driverless",
+      "driver": {
+        "windows": "Microsoft IPP Class Driver",
+        "cups": "everywhere"
+      },
+      "driverNote": "ใช้ได้ทันทีด้วยไดรเวอร์มาตรฐาน (AirPrint / IPP Everywhere) ไม่ต้องดาวน์โหลดอะไรเพิ่ม",
+      "osSupport": [
+        "win10-64",
+        "win11-64",
+        "mac-arm",
+        "mac-intel"
+      ],
+      "package": null
+    },
+    {
+      "id": "hp-color-laserjet-pro-mfp-m283fdw",
+      "brand": "HP",
+      "model": "Color LaserJet Pro MFP M283fdw",
+      "type": "Laser",
+      "connections": [
+        "USB",
+        "Network/IP",
+        "Wi-Fi",
+        "AirPrint"
+      ],
+      "match": [
+        "HP Color LaserJet Pro MFP M283",
+        "HP Color LaserJet MFP M283"
+      ],
+      "driverStrategy": "driverless",
+      "driver": {
+        "windows": "Microsoft IPP Class Driver",
+        "cups": "everywhere"
+      },
+      "driverNote": "ใช้ได้ทันทีด้วยไดรเวอร์มาตรฐาน (AirPrint / IPP Everywhere) ไม่ต้องดาวน์โหลดอะไรเพิ่ม",
+      "osSupport": [
+        "win10-64",
+        "win11-64",
+        "mac-arm",
+        "mac-intel"
+      ],
+      "package": null
+    },
+    {
+      "id": "hp-laserjet-enterprise-m605",
+      "brand": "HP",
+      "model": "LaserJet Enterprise M605",
+      "type": "Laser",
+      "connections": [
+        "USB",
+        "Network/IP",
+        "AirPrint"
+      ],
+      "match": [
+        "HP LaserJet Enterprise M605",
+        "HP LaserJet M605"
+      ],
+      "driverStrategy": "driverless",
+      "driver": {
+        "windows": "Microsoft IPP Class Driver",
+        "cups": "everywhere"
+      },
+      "driverNote": "ใช้ได้ทันทีด้วยไดรเวอร์มาตรฐาน (AirPrint / IPP Everywhere) ไม่ต้องดาวน์โหลดอะไรเพิ่ม",
+      "osSupport": [
+        "win10-64",
+        "win11-64",
+        "mac-arm",
+        "mac-intel"
+      ],
+      "package": null
+    },
+    {
+      "id": "hp-smart-tank-510-515-580",
+      "brand": "HP",
+      "model": "Smart Tank 510 / 515 / 580",
+      "type": "Inkjet",
+      "connections": [
+        "USB",
+        "Wi-Fi",
+        "AirPrint"
+      ],
+      "match": [
+        "HP Smart Tank 510",
+        "HP Smart Tank 515",
+        "HP Smart Tank 580"
+      ],
+      "driverStrategy": "driverless",
+      "driver": {
+        "windows": "Microsoft IPP Class Driver",
+        "cups": "everywhere"
+      },
+      "driverNote": "ใช้ได้ทันทีด้วยไดรเวอร์มาตรฐาน (AirPrint / IPP Everywhere) ไม่ต้องดาวน์โหลดอะไรเพิ่ม",
+      "osSupport": [
+        "win10-64",
+        "win11-64",
+        "mac-arm",
+        "mac-intel"
+      ],
+      "package": null
+    },
+    {
+      "id": "hp-deskjet-2700-series",
+      "brand": "HP",
+      "model": "DeskJet 2700 series",
+      "type": "Inkjet",
+      "connections": [
+        "USB",
+        "Wi-Fi",
+        "AirPrint"
+      ],
+      "match": [
+        "HP DeskJet 2700",
+        "HP DeskJet 2710",
+        "HP DeskJet 2720",
+        "HP DeskJet 2723"
+      ],
+      "driverStrategy": "driverless",
+      "driver": {
+        "windows": "Microsoft IPP Class Driver",
+        "cups": "everywhere"
+      },
+      "driverNote": "ใช้ได้ทันทีด้วยไดรเวอร์มาตรฐาน (AirPrint / IPP Everywhere) ไม่ต้องดาวน์โหลดอะไรเพิ่ม",
+      "osSupport": [
+        "win10-64",
+        "win11-64",
+        "mac-arm",
+        "mac-intel"
+      ],
+      "package": null
+    },
+    {
+      "id": "hp-deskjet-ink-advantage-2300-2600",
+      "brand": "HP",
+      "model": "DeskJet Ink Advantage 2300 / 2600",
+      "type": "Inkjet",
+      "connections": [
+        "USB",
+        "Wi-Fi",
+        "AirPrint"
+      ],
+      "match": [
+        "HP DeskJet Ink Advantage 2300",
+        "HP DeskJet Ink Advantage 2600"
+      ],
+      "driverStrategy": "driverless",
+      "driver": {
+        "windows": "Microsoft IPP Class Driver",
+        "cups": "everywhere"
+      },
+      "driverNote": "ใช้ได้ทันทีด้วยไดรเวอร์มาตรฐาน (AirPrint / IPP Everywhere) ไม่ต้องดาวน์โหลดอะไรเพิ่ม",
+      "osSupport": [
+        "win10-64",
+        "win11-64",
+        "mac-arm",
+        "mac-intel"
+      ],
+      "package": null
+    },
+    {
+      "id": "hp-officejet-pro-8020-series",
+      "brand": "HP",
+      "model": "OfficeJet Pro 8020 series",
+      "type": "Inkjet",
+      "connections": [
+        "USB",
+        "Network/IP",
+        "Wi-Fi",
+        "AirPrint"
+      ],
+      "match": [
+        "HP OfficeJet Pro 8020",
+        "HP OfficeJet Pro 8023",
+        "HP OfficeJet Pro 8025"
+      ],
+      "driverStrategy": "driverless",
+      "driver": {
+        "windows": "Microsoft IPP Class Driver",
+        "cups": "everywhere"
+      },
+      "driverNote": "ใช้ได้ทันทีด้วยไดรเวอร์มาตรฐาน (AirPrint / IPP Everywhere) ไม่ต้องดาวน์โหลดอะไรเพิ่ม",
+      "osSupport": [
+        "win10-64",
+        "win11-64",
+        "mac-arm",
+        "mac-intel"
+      ],
+      "package": null
     },
     {
       "id": "canon-mf445dw",
@@ -79,13 +474,403 @@
         "cups": "everywhere"
       },
       "driverNote": "ใช้ได้ทันทีผ่าน AirPrint และไดรเวอร์มาตรฐาน (สั่งพิมพ์และสแกนผ่านเว็บได้) ถ้าต้องการสแกนจากโปรแกรมของ Canon ให้ผู้ดูแลระบบเพิ่มไฟล์ไดรเวอร์ Canon MF",
-      "package": null,
       "osSupport": [
         "win10-64",
         "win11-64",
         "mac-arm",
         "mac-intel"
-      ]
+      ],
+      "package": null
+    },
+    {
+      "id": "canon-imageclass-mf645cx",
+      "brand": "Canon",
+      "model": "imageCLASS MF645cx",
+      "type": "Laser",
+      "connections": [
+        "USB",
+        "Network/IP",
+        "Wi-Fi",
+        "AirPrint"
+      ],
+      "match": [
+        "Canon MF640 Series",
+        "Canon i-SENSYS MF640",
+        "Canon imageCLASS MF645"
+      ],
+      "driverStrategy": "driverless",
+      "driver": {
+        "windows": "Microsoft IPP Class Driver",
+        "cups": "everywhere"
+      },
+      "driverNote": "ใช้ได้ทันทีด้วยไดรเวอร์มาตรฐาน (AirPrint / IPP Everywhere) ไม่ต้องดาวน์โหลดอะไรเพิ่ม",
+      "osSupport": [
+        "win10-64",
+        "win11-64",
+        "mac-arm",
+        "mac-intel"
+      ],
+      "package": null
+    },
+    {
+      "id": "canon-lbp6030-lbp6030w",
+      "brand": "Canon",
+      "model": "LBP6030 / LBP6030w",
+      "type": "Laser",
+      "connections": [
+        "USB"
+      ],
+      "match": [
+        "Canon LBP6030",
+        "Canon i-SENSYS LBP6030"
+      ],
+      "driverStrategy": "package",
+      "driver": {
+        "windows": "Canon LBP6030",
+        "cups": "PPD ผู้ผลิต (อัปโหลด)"
+      },
+      "driverNote": "ต้องใช้ไฟล์ไดรเวอร์ของผู้ผลิต — ผู้ดูแลระบบอัปโหลดไฟล์ .inf (Windows) หรือ .ppd (macOS) ได้ที่แท็บ “ติดตั้งเอง”",
+      "osSupport": [
+        "win7-32",
+        "win7-64",
+        "win10-64",
+        "win11-64"
+      ],
+      "package": null
+    },
+    {
+      "id": "canon-lbp2900",
+      "brand": "Canon",
+      "model": "LBP2900",
+      "type": "Laser",
+      "connections": [
+        "USB"
+      ],
+      "match": [
+        "Canon LBP2900"
+      ],
+      "driverStrategy": "package",
+      "driver": {
+        "windows": "Canon LBP2900",
+        "cups": "PPD ผู้ผลิต (อัปโหลด)"
+      },
+      "driverNote": "ต้องใช้ไฟล์ไดรเวอร์ของผู้ผลิต — ผู้ดูแลระบบอัปโหลดไฟล์ .inf (Windows) หรือ .ppd (macOS) ได้ที่แท็บ “ติดตั้งเอง”",
+      "osSupport": [
+        "win7-32",
+        "win7-64",
+        "win10-64",
+        "win11-64"
+      ],
+      "package": null
+    },
+    {
+      "id": "canon-lbp226dw",
+      "brand": "Canon",
+      "model": "LBP226dw",
+      "type": "Laser",
+      "connections": [
+        "USB",
+        "Network/IP",
+        "Wi-Fi"
+      ],
+      "match": [
+        "Canon LBP226",
+        "Canon i-SENSYS LBP226"
+      ],
+      "driverStrategy": "package",
+      "driver": {
+        "windows": "Canon LBP226",
+        "cups": "PPD ผู้ผลิต (อัปโหลด)"
+      },
+      "driverNote": "ต้องใช้ไฟล์ไดรเวอร์ของผู้ผลิต — ผู้ดูแลระบบอัปโหลดไฟล์ .inf (Windows) หรือ .ppd (macOS) ได้ที่แท็บ “ติดตั้งเอง”",
+      "osSupport": [
+        "win7-32",
+        "win7-64",
+        "win10-64",
+        "win11-64"
+      ],
+      "package": null
+    },
+    {
+      "id": "canon-i-sensys-mf232w",
+      "brand": "Canon",
+      "model": "i-SENSYS MF232w",
+      "type": "Laser",
+      "connections": [
+        "USB",
+        "Network/IP",
+        "Wi-Fi"
+      ],
+      "match": [
+        "Canon MF230 Series",
+        "Canon i-SENSYS MF232",
+        "Canon i-SENSYS MF235"
+      ],
+      "driverStrategy": "package",
+      "driver": {
+        "windows": "Canon MF230 Series",
+        "cups": "PPD ผู้ผลิต (อัปโหลด)"
+      },
+      "driverNote": "ต้องใช้ไฟล์ไดรเวอร์ของผู้ผลิต — ผู้ดูแลระบบอัปโหลดไฟล์ .inf (Windows) หรือ .ppd (macOS) ได้ที่แท็บ “ติดตั้งเอง”",
+      "osSupport": [
+        "win7-32",
+        "win7-64",
+        "win10-64",
+        "win11-64"
+      ],
+      "package": null
+    },
+    {
+      "id": "canon-imageclass-mf3010",
+      "brand": "Canon",
+      "model": "imageCLASS MF3010",
+      "type": "Laser",
+      "connections": [
+        "USB"
+      ],
+      "match": [
+        "Canon MF3010"
+      ],
+      "driverStrategy": "package",
+      "driver": {
+        "windows": "Canon MF3010",
+        "cups": "PPD ผู้ผลิต (อัปโหลด)"
+      },
+      "driverNote": "ต้องใช้ไฟล์ไดรเวอร์ของผู้ผลิต — ผู้ดูแลระบบอัปโหลดไฟล์ .inf (Windows) หรือ .ppd (macOS) ได้ที่แท็บ “ติดตั้งเอง”",
+      "osSupport": [
+        "win7-32",
+        "win7-64",
+        "win10-64",
+        "win11-64"
+      ],
+      "package": null
+    },
+    {
+      "id": "canon-imageclass-mf4410-mf4450",
+      "brand": "Canon",
+      "model": "imageCLASS MF4410 / MF4450",
+      "type": "Laser",
+      "connections": [
+        "USB"
+      ],
+      "match": [
+        "Canon MF4410",
+        "Canon MF4450",
+        "Canon MF4500 Series"
+      ],
+      "driverStrategy": "package",
+      "driver": {
+        "windows": "Canon MF4500 Series",
+        "cups": "PPD ผู้ผลิต (อัปโหลด)"
+      },
+      "driverNote": "ต้องใช้ไฟล์ไดรเวอร์ของผู้ผลิต — ผู้ดูแลระบบอัปโหลดไฟล์ .inf (Windows) หรือ .ppd (macOS) ได้ที่แท็บ “ติดตั้งเอง”",
+      "osSupport": [
+        "win7-32",
+        "win7-64",
+        "win10-64",
+        "win11-64"
+      ],
+      "package": null
+    },
+    {
+      "id": "canon-pixma-g3010-g3020",
+      "brand": "Canon",
+      "model": "PIXMA G3010 / G3020",
+      "type": "Inkjet",
+      "connections": [
+        "USB",
+        "Wi-Fi",
+        "AirPrint"
+      ],
+      "match": [
+        "Canon G3010 series",
+        "Canon G3020 series",
+        "Canon PIXMA G3010"
+      ],
+      "driverStrategy": "driverless",
+      "driver": {
+        "windows": "Microsoft IPP Class Driver",
+        "cups": "everywhere"
+      },
+      "driverNote": "ใช้ได้ทันทีด้วยไดรเวอร์มาตรฐาน (AirPrint / IPP Everywhere) ไม่ต้องดาวน์โหลดอะไรเพิ่ม",
+      "osSupport": [
+        "win10-64",
+        "win11-64",
+        "mac-arm",
+        "mac-intel"
+      ],
+      "package": null
+    },
+    {
+      "id": "canon-pixma-g2010",
+      "brand": "Canon",
+      "model": "PIXMA G2010",
+      "type": "Inkjet",
+      "connections": [
+        "USB"
+      ],
+      "match": [
+        "Canon G2010 series",
+        "Canon PIXMA G2010"
+      ],
+      "driverStrategy": "package",
+      "driver": {
+        "windows": "Canon G2010 series",
+        "cups": "PPD ผู้ผลิต (อัปโหลด)"
+      },
+      "driverNote": "ต้องใช้ไฟล์ไดรเวอร์ของผู้ผลิต — ผู้ดูแลระบบอัปโหลดไฟล์ .inf (Windows) หรือ .ppd (macOS) ได้ที่แท็บ “ติดตั้งเอง”",
+      "osSupport": [
+        "win7-32",
+        "win7-64",
+        "win10-64",
+        "win11-64"
+      ],
+      "package": null
+    },
+    {
+      "id": "canon-pixma-g1010",
+      "brand": "Canon",
+      "model": "PIXMA G1010",
+      "type": "Inkjet",
+      "connections": [
+        "USB"
+      ],
+      "match": [
+        "Canon G1010 series",
+        "Canon PIXMA G1010"
+      ],
+      "driverStrategy": "package",
+      "driver": {
+        "windows": "Canon G1010 series",
+        "cups": "PPD ผู้ผลิต (อัปโหลด)"
+      },
+      "driverNote": "ต้องใช้ไฟล์ไดรเวอร์ของผู้ผลิต — ผู้ดูแลระบบอัปโหลดไฟล์ .inf (Windows) หรือ .ppd (macOS) ได้ที่แท็บ “ติดตั้งเอง”",
+      "osSupport": [
+        "win7-32",
+        "win7-64",
+        "win10-64",
+        "win11-64"
+      ],
+      "package": null
+    },
+    {
+      "id": "canon-pixma-ts3470-ts3370",
+      "brand": "Canon",
+      "model": "PIXMA TS3470 / TS3370",
+      "type": "Inkjet",
+      "connections": [
+        "USB",
+        "Wi-Fi",
+        "AirPrint"
+      ],
+      "match": [
+        "Canon TS3400 series",
+        "Canon TS3300 series",
+        "Canon TS3470",
+        "Canon TS3370"
+      ],
+      "driverStrategy": "driverless",
+      "driver": {
+        "windows": "Microsoft IPP Class Driver",
+        "cups": "everywhere"
+      },
+      "driverNote": "ใช้ได้ทันทีด้วยไดรเวอร์มาตรฐาน (AirPrint / IPP Everywhere) ไม่ต้องดาวน์โหลดอะไรเพิ่ม",
+      "osSupport": [
+        "win10-64",
+        "win11-64",
+        "mac-arm",
+        "mac-intel"
+      ],
+      "package": null
+    },
+    {
+      "id": "canon-pixma-tr4570",
+      "brand": "Canon",
+      "model": "PIXMA TR4570",
+      "type": "Inkjet",
+      "connections": [
+        "USB",
+        "Wi-Fi",
+        "AirPrint"
+      ],
+      "match": [
+        "Canon TR4500 series",
+        "Canon TR4570"
+      ],
+      "driverStrategy": "driverless",
+      "driver": {
+        "windows": "Microsoft IPP Class Driver",
+        "cups": "everywhere"
+      },
+      "driverNote": "ใช้ได้ทันทีด้วยไดรเวอร์มาตรฐาน (AirPrint / IPP Everywhere) ไม่ต้องดาวน์โหลดอะไรเพิ่ม",
+      "osSupport": [
+        "win10-64",
+        "win11-64",
+        "mac-arm",
+        "mac-intel"
+      ],
+      "package": null
+    },
+    {
+      "id": "canon-imagerunner-advance-c3530",
+      "brand": "Canon",
+      "model": "imageRUNNER ADVANCE C3530",
+      "type": "Laser",
+      "connections": [
+        "USB",
+        "Network/IP",
+        "Wi-Fi",
+        "AirPrint"
+      ],
+      "match": [
+        "Canon iR-ADV C35",
+        "Canon iR-ADV C37",
+        "Canon iR C3530",
+        "Canon imageRUNNER ADVANCE C35"
+      ],
+      "driverStrategy": "driverless",
+      "driver": {
+        "windows": "Microsoft IPP Class Driver",
+        "cups": "everywhere"
+      },
+      "driverNote": "ใช้ได้ทันทีด้วยไดรเวอร์มาตรฐาน (AirPrint / IPP Everywhere) ไม่ต้องดาวน์โหลดอะไรเพิ่ม",
+      "osSupport": [
+        "win10-64",
+        "win11-64",
+        "mac-arm",
+        "mac-intel"
+      ],
+      "package": null
+    },
+    {
+      "id": "canon-imagerunner-2625-2630",
+      "brand": "Canon",
+      "model": "imageRUNNER 2625 / 2630",
+      "type": "Laser",
+      "connections": [
+        "USB",
+        "Network/IP",
+        "AirPrint"
+      ],
+      "match": [
+        "Canon iR 2625",
+        "Canon iR 2630",
+        "Canon imageRUNNER 2625",
+        "Canon iR2625"
+      ],
+      "driverStrategy": "driverless",
+      "driver": {
+        "windows": "Microsoft IPP Class Driver",
+        "cups": "everywhere"
+      },
+      "driverNote": "ใช้ได้ทันทีด้วยไดรเวอร์มาตรฐาน (AirPrint / IPP Everywhere) ไม่ต้องดาวน์โหลดอะไรเพิ่ม",
+      "osSupport": [
+        "win10-64",
+        "win11-64",
+        "mac-arm",
+        "mac-intel"
+      ],
+      "package": null
     },
     {
       "id": "epson-l3250",
@@ -108,13 +893,371 @@
         "cups": "everywhere"
       },
       "driverNote": "ต่อผ่าน Wi-Fi/LAN ใช้ได้ทันทีด้วยไดรเวอร์มาตรฐาน ถ้าเสียบสาย USB หรืออยากเห็นระดับหมึกในโปรแกรมของผู้ผลิต ให้เพิ่มไฟล์ไดรเวอร์ Epson",
-      "package": null,
       "osSupport": [
         "win10-64",
         "win11-64",
         "mac-arm",
         "mac-intel"
-      ]
+      ],
+      "package": null
+    },
+    {
+      "id": "epson-ecotank-l3210",
+      "brand": "Epson",
+      "model": "EcoTank L3210",
+      "type": "Inkjet",
+      "connections": [
+        "USB",
+        "Wi-Fi",
+        "AirPrint"
+      ],
+      "match": [
+        "EPSON L3210 Series",
+        "EPSON L3210"
+      ],
+      "driverStrategy": "driverless",
+      "driver": {
+        "windows": "Microsoft IPP Class Driver",
+        "cups": "everywhere"
+      },
+      "driverNote": "ใช้ได้ทันทีด้วยไดรเวอร์มาตรฐาน (AirPrint / IPP Everywhere) ไม่ต้องดาวน์โหลดอะไรเพิ่ม",
+      "osSupport": [
+        "win10-64",
+        "win11-64",
+        "mac-arm",
+        "mac-intel"
+      ],
+      "package": null
+    },
+    {
+      "id": "epson-ecotank-l3150",
+      "brand": "Epson",
+      "model": "EcoTank L3150",
+      "type": "Inkjet",
+      "connections": [
+        "USB",
+        "Wi-Fi",
+        "AirPrint"
+      ],
+      "match": [
+        "EPSON L3150 Series",
+        "EPSON L3150"
+      ],
+      "driverStrategy": "driverless",
+      "driver": {
+        "windows": "Microsoft IPP Class Driver",
+        "cups": "everywhere"
+      },
+      "driverNote": "ใช้ได้ทันทีด้วยไดรเวอร์มาตรฐาน (AirPrint / IPP Everywhere) ไม่ต้องดาวน์โหลดอะไรเพิ่ม",
+      "osSupport": [
+        "win10-64",
+        "win11-64",
+        "mac-arm",
+        "mac-intel"
+      ],
+      "package": null
+    },
+    {
+      "id": "epson-ecotank-l3110",
+      "brand": "Epson",
+      "model": "EcoTank L3110",
+      "type": "Inkjet",
+      "connections": [
+        "USB"
+      ],
+      "match": [
+        "EPSON L3110 Series",
+        "EPSON L3110"
+      ],
+      "driverStrategy": "package",
+      "driver": {
+        "windows": "EPSON L3110 Series",
+        "cups": "PPD ผู้ผลิต (อัปโหลด)"
+      },
+      "driverNote": "ต้องใช้ไฟล์ไดรเวอร์ของผู้ผลิต — ผู้ดูแลระบบอัปโหลดไฟล์ .inf (Windows) หรือ .ppd (macOS) ได้ที่แท็บ “ติดตั้งเอง”",
+      "osSupport": [
+        "win7-32",
+        "win7-64",
+        "win10-64",
+        "win11-64"
+      ],
+      "package": null
+    },
+    {
+      "id": "epson-ecotank-l120",
+      "brand": "Epson",
+      "model": "EcoTank L120",
+      "type": "Inkjet",
+      "connections": [
+        "USB"
+      ],
+      "match": [
+        "EPSON L120 Series",
+        "EPSON L120"
+      ],
+      "driverStrategy": "package",
+      "driver": {
+        "windows": "EPSON L120 Series",
+        "cups": "PPD ผู้ผลิต (อัปโหลด)"
+      },
+      "driverNote": "ต้องใช้ไฟล์ไดรเวอร์ของผู้ผลิต — ผู้ดูแลระบบอัปโหลดไฟล์ .inf (Windows) หรือ .ppd (macOS) ได้ที่แท็บ “ติดตั้งเอง”",
+      "osSupport": [
+        "win7-32",
+        "win7-64",
+        "win10-64",
+        "win11-64"
+      ],
+      "package": null
+    },
+    {
+      "id": "epson-ecotank-l5290",
+      "brand": "Epson",
+      "model": "EcoTank L5290",
+      "type": "Inkjet",
+      "connections": [
+        "USB",
+        "Wi-Fi",
+        "AirPrint"
+      ],
+      "match": [
+        "EPSON L5290 Series",
+        "EPSON L5290"
+      ],
+      "driverStrategy": "driverless",
+      "driver": {
+        "windows": "Microsoft IPP Class Driver",
+        "cups": "everywhere"
+      },
+      "driverNote": "ใช้ได้ทันทีด้วยไดรเวอร์มาตรฐาน (AirPrint / IPP Everywhere) ไม่ต้องดาวน์โหลดอะไรเพิ่ม",
+      "osSupport": [
+        "win10-64",
+        "win11-64",
+        "mac-arm",
+        "mac-intel"
+      ],
+      "package": null
+    },
+    {
+      "id": "epson-workforce-m3170",
+      "brand": "Epson",
+      "model": "WorkForce M3170",
+      "type": "Inkjet",
+      "connections": [
+        "USB",
+        "Wi-Fi",
+        "AirPrint"
+      ],
+      "match": [
+        "EPSON M3170 Series",
+        "EPSON M3170"
+      ],
+      "driverStrategy": "driverless",
+      "driver": {
+        "windows": "Microsoft IPP Class Driver",
+        "cups": "everywhere"
+      },
+      "driverNote": "ใช้ได้ทันทีด้วยไดรเวอร์มาตรฐาน (AirPrint / IPP Everywhere) ไม่ต้องดาวน์โหลดอะไรเพิ่ม",
+      "osSupport": [
+        "win10-64",
+        "win11-64",
+        "mac-arm",
+        "mac-intel"
+      ],
+      "package": null
+    },
+    {
+      "id": "epson-workforce-m200",
+      "brand": "Epson",
+      "model": "WorkForce M200",
+      "type": "Inkjet",
+      "connections": [
+        "USB",
+        "Wi-Fi"
+      ],
+      "match": [
+        "EPSON M200 Series",
+        "EPSON M200"
+      ],
+      "driverStrategy": "package",
+      "driver": {
+        "windows": "EPSON M200 Series",
+        "cups": "PPD ผู้ผลิต (อัปโหลด)"
+      },
+      "driverNote": "ต้องใช้ไฟล์ไดรเวอร์ของผู้ผลิต — ผู้ดูแลระบบอัปโหลดไฟล์ .inf (Windows) หรือ .ppd (macOS) ได้ที่แท็บ “ติดตั้งเอง”",
+      "osSupport": [
+        "win7-32",
+        "win7-64",
+        "win10-64",
+        "win11-64"
+      ],
+      "package": null
+    },
+    {
+      "id": "epson-workforce-wf-2850",
+      "brand": "Epson",
+      "model": "WorkForce WF-2850",
+      "type": "Inkjet",
+      "connections": [
+        "USB",
+        "Wi-Fi",
+        "AirPrint"
+      ],
+      "match": [
+        "EPSON WF-2850 Series",
+        "EPSON WF-2850"
+      ],
+      "driverStrategy": "driverless",
+      "driver": {
+        "windows": "Microsoft IPP Class Driver",
+        "cups": "everywhere"
+      },
+      "driverNote": "ใช้ได้ทันทีด้วยไดรเวอร์มาตรฐาน (AirPrint / IPP Everywhere) ไม่ต้องดาวน์โหลดอะไรเพิ่ม",
+      "osSupport": [
+        "win10-64",
+        "win11-64",
+        "mac-arm",
+        "mac-intel"
+      ],
+      "package": null
+    },
+    {
+      "id": "epson-workforce-pro-wf-c5790",
+      "brand": "Epson",
+      "model": "WorkForce Pro WF-C5790",
+      "type": "Inkjet",
+      "connections": [
+        "USB",
+        "Network/IP",
+        "Wi-Fi",
+        "AirPrint"
+      ],
+      "match": [
+        "EPSON WF-C5790 Series",
+        "EPSON WF-C5790"
+      ],
+      "driverStrategy": "driverless",
+      "driver": {
+        "windows": "Microsoft IPP Class Driver",
+        "cups": "everywhere"
+      },
+      "driverNote": "ใช้ได้ทันทีด้วยไดรเวอร์มาตรฐาน (AirPrint / IPP Everywhere) ไม่ต้องดาวน์โหลดอะไรเพิ่ม",
+      "osSupport": [
+        "win10-64",
+        "win11-64",
+        "mac-arm",
+        "mac-intel"
+      ],
+      "package": null
+    },
+    {
+      "id": "epson-tmt82iii",
+      "brand": "Epson",
+      "model": "TM-T82III Receipt POS",
+      "type": "Receipt POS",
+      "connections": [
+        "USB",
+        "Network/IP"
+      ],
+      "match": [
+        "EPSON TM-T82III",
+        "EPSON TM-T82III Receipt",
+        "TM-T82III"
+      ],
+      "driverStrategy": "package",
+      "driver": {
+        "windows": "EPSON TM-T82III Receipt",
+        "cups": "raw (ESC/POS)"
+      },
+      "driverNote": "เครื่องพิมพ์ใบเสร็จต้องใช้ไดรเวอร์ของผู้ผลิต (Epson TM) หรือส่งข้อมูลตรงผ่านช่อง RAW 9100 — ผู้ดูแลระบบอัปโหลดไฟล์ไดรเวอร์ในแท็บ “ติดตั้งเอง”",
+      "osSupport": [
+        "win7-32",
+        "win7-64",
+        "win10-64",
+        "win11-64"
+      ],
+      "package": null
+    },
+    {
+      "id": "epson-tm-t88vi-receipt-pos",
+      "brand": "Epson",
+      "model": "TM-T88VI Receipt POS",
+      "type": "Receipt POS",
+      "connections": [
+        "USB",
+        "Network/IP"
+      ],
+      "match": [
+        "EPSON TM-T88VI",
+        "EPSON TM-T88VI Receipt"
+      ],
+      "driverStrategy": "package",
+      "driver": {
+        "windows": "EPSON TM-T88VI Receipt",
+        "cups": "raw (ESC/POS)"
+      },
+      "driverNote": "ต้องใช้ไฟล์ไดรเวอร์ของผู้ผลิต — ผู้ดูแลระบบอัปโหลดไฟล์ .inf (Windows) หรือ .ppd (macOS) ได้ที่แท็บ “ติดตั้งเอง”",
+      "osSupport": [
+        "win7-32",
+        "win7-64",
+        "win10-64",
+        "win11-64"
+      ],
+      "package": null
+    },
+    {
+      "id": "epson-tm-u220-dot-matrix-pos",
+      "brand": "Epson",
+      "model": "TM-U220 Dot Matrix POS",
+      "type": "Receipt POS",
+      "connections": [
+        "USB",
+        "Network/IP"
+      ],
+      "match": [
+        "EPSON TM-U220",
+        "EPSON TM-U220 Receipt"
+      ],
+      "driverStrategy": "package",
+      "driver": {
+        "windows": "EPSON TM-U220 Receipt",
+        "cups": "raw (ESC/POS)"
+      },
+      "driverNote": "ต้องใช้ไฟล์ไดรเวอร์ของผู้ผลิต — ผู้ดูแลระบบอัปโหลดไฟล์ .inf (Windows) หรือ .ppd (macOS) ได้ที่แท็บ “ติดตั้งเอง”",
+      "osSupport": [
+        "win7-32",
+        "win7-64",
+        "win10-64",
+        "win11-64"
+      ],
+      "package": null
+    },
+    {
+      "id": "epson-tm-m30iii-receipt-pos",
+      "brand": "Epson",
+      "model": "TM-m30III Receipt POS",
+      "type": "Receipt POS",
+      "connections": [
+        "USB",
+        "Network/IP",
+        "Wi-Fi"
+      ],
+      "match": [
+        "EPSON TM-m30III",
+        "EPSON TM-m30III Receipt"
+      ],
+      "driverStrategy": "package",
+      "driver": {
+        "windows": "EPSON TM-m30III Receipt",
+        "cups": "raw (ESC/POS)"
+      },
+      "driverNote": "ต้องใช้ไฟล์ไดรเวอร์ของผู้ผลิต — ผู้ดูแลระบบอัปโหลดไฟล์ .inf (Windows) หรือ .ppd (macOS) ได้ที่แท็บ “ติดตั้งเอง”",
+      "osSupport": [
+        "win7-32",
+        "win7-64",
+        "win10-64",
+        "win11-64"
+      ],
+      "package": null
     },
     {
       "id": "brother-l2375dw",
@@ -138,98 +1281,719 @@
         "cups": "everywhere"
       },
       "driverNote": "ใช้ได้ทันทีด้วยไดรเวอร์มาตรฐาน (AirPrint / IPP Everywhere)",
-      "package": null,
       "osSupport": [
         "win10-64",
         "win11-64",
         "mac-arm",
         "mac-intel"
-      ]
+      ],
+      "package": null
     },
     {
-      "id": "zebra-zd220",
-      "brand": "Zebra",
-      "model": "ZD220 Thermal Label",
-      "type": "Label",
-      "connections": [
-        "USB",
-        "Network/IP"
-      ],
-      "match": [
-        "ZDesigner ZD220",
-        "Zebra ZD220",
-        "ZD220"
-      ],
-      "driverStrategy": "package",
-      "driver": {
-        "windows": "ZDesigner ZD220-203dpi ZPL",
-        "cups": "raw"
-      },
-      "driverNote": "เครื่องพิมพ์ฉลากต้องใช้ไดรเวอร์ของผู้ผลิต (ZDesigner) — ให้ผู้ดูแลระบบอัปโหลดไฟล์ .inf (Windows) หรือ .ppd (macOS) ในแท็บ “ติดตั้งเอง”",
-      "package": null,
-      "osSupport": [
-        "win7-32",
-        "win7-64",
-        "win10-64",
-        "win11-64"
-      ]
-    },
-    {
-      "id": "epson-tmt82iii",
-      "brand": "Epson",
-      "model": "TM-T82III Receipt POS",
-      "type": "Receipt POS",
-      "connections": [
-        "USB",
-        "Network/IP"
-      ],
-      "match": [
-        "EPSON TM-T82III",
-        "EPSON TM-T82III Receipt",
-        "TM-T82III"
-      ],
-      "driverStrategy": "package",
-      "driver": {
-        "windows": "EPSON TM-T82III Receipt",
-        "cups": "raw"
-      },
-      "driverNote": "เครื่องพิมพ์ใบเสร็จต้องใช้ไดรเวอร์ของผู้ผลิต (Epson TM) หรือส่งข้อมูลตรงผ่านช่อง RAW 9100 — ให้ผู้ดูแลระบบอัปโหลดไฟล์ไดรเวอร์ในแท็บ “ติดตั้งเอง”",
-      "package": null,
-      "osSupport": [
-        "win7-32",
-        "win7-64",
-        "win10-64",
-        "win11-64"
-      ]
-    },
-    {
-      "id": "ricoh-imc2000",
-      "brand": "Ricoh",
-      "model": "IM C2000",
+      "id": "brother-hl-l2350dw",
+      "brand": "Brother",
+      "model": "HL-L2350DW",
       "type": "Laser",
       "connections": [
+        "USB",
         "Network/IP",
         "Wi-Fi",
         "AirPrint"
       ],
       "match": [
-        "RICOH IM C2000",
-        "Ricoh IM C2000",
-        "IM C2000"
+        "Brother HL-L2350DW series",
+        "Brother HL-L2350DW"
       ],
       "driverStrategy": "driverless",
       "driver": {
         "windows": "Microsoft IPP Class Driver",
         "cups": "everywhere"
       },
-      "driverNote": "ใช้ได้ทันทีด้วยไดรเวอร์มาตรฐาน ถ้าต้องการฟีเจอร์เย็บเล่ม/จัดชุด ต้องใช้ไดรเวอร์ PCL6 ของผู้ผลิต",
-      "package": null,
+      "driverNote": "ใช้ได้ทันทีด้วยไดรเวอร์มาตรฐาน (AirPrint / IPP Everywhere) ไม่ต้องดาวน์โหลดอะไรเพิ่ม",
       "osSupport": [
         "win10-64",
         "win11-64",
         "mac-arm",
         "mac-intel"
-      ]
+      ],
+      "package": null
+    },
+    {
+      "id": "brother-hl-l2320d",
+      "brand": "Brother",
+      "model": "HL-L2320D",
+      "type": "Laser",
+      "connections": [
+        "USB"
+      ],
+      "match": [
+        "Brother HL-L2320D series",
+        "Brother HL-L2320D"
+      ],
+      "driverStrategy": "package",
+      "driver": {
+        "windows": "Brother HL-L2320D series",
+        "cups": "PPD ผู้ผลิต (อัปโหลด)"
+      },
+      "driverNote": "ต้องใช้ไฟล์ไดรเวอร์ของผู้ผลิต — ผู้ดูแลระบบอัปโหลดไฟล์ .inf (Windows) หรือ .ppd (macOS) ได้ที่แท็บ “ติดตั้งเอง”",
+      "osSupport": [
+        "win7-32",
+        "win7-64",
+        "win10-64",
+        "win11-64"
+      ],
+      "package": null
+    },
+    {
+      "id": "brother-hl-l2360dn",
+      "brand": "Brother",
+      "model": "HL-L2360DN",
+      "type": "Laser",
+      "connections": [
+        "USB",
+        "Network/IP"
+      ],
+      "match": [
+        "Brother HL-L2360DN series",
+        "Brother HL-L2360DN"
+      ],
+      "driverStrategy": "package",
+      "driver": {
+        "windows": "Brother HL-L2360DN series",
+        "cups": "PPD ผู้ผลิต (อัปโหลด)"
+      },
+      "driverNote": "ต้องใช้ไฟล์ไดรเวอร์ของผู้ผลิต — ผู้ดูแลระบบอัปโหลดไฟล์ .inf (Windows) หรือ .ppd (macOS) ได้ที่แท็บ “ติดตั้งเอง”",
+      "osSupport": [
+        "win7-32",
+        "win7-64",
+        "win10-64",
+        "win11-64"
+      ],
+      "package": null
+    },
+    {
+      "id": "brother-hl-l5100dn",
+      "brand": "Brother",
+      "model": "HL-L5100DN",
+      "type": "Laser",
+      "connections": [
+        "USB",
+        "Network/IP",
+        "AirPrint"
+      ],
+      "match": [
+        "Brother HL-L5100DN series",
+        "Brother HL-L5100DN"
+      ],
+      "driverStrategy": "driverless",
+      "driver": {
+        "windows": "Microsoft IPP Class Driver",
+        "cups": "everywhere"
+      },
+      "driverNote": "ใช้ได้ทันทีด้วยไดรเวอร์มาตรฐาน (AirPrint / IPP Everywhere) ไม่ต้องดาวน์โหลดอะไรเพิ่ม",
+      "osSupport": [
+        "win10-64",
+        "win11-64",
+        "mac-arm",
+        "mac-intel"
+      ],
+      "package": null
+    },
+    {
+      "id": "brother-dcp-l2531dw",
+      "brand": "Brother",
+      "model": "DCP-L2531DW",
+      "type": "Laser",
+      "connections": [
+        "USB",
+        "Network/IP",
+        "Wi-Fi",
+        "AirPrint"
+      ],
+      "match": [
+        "Brother DCP-L2531DW series",
+        "Brother DCP-L2531DW"
+      ],
+      "driverStrategy": "driverless",
+      "driver": {
+        "windows": "Microsoft IPP Class Driver",
+        "cups": "everywhere"
+      },
+      "driverNote": "ใช้ได้ทันทีด้วยไดรเวอร์มาตรฐาน (AirPrint / IPP Everywhere) ไม่ต้องดาวน์โหลดอะไรเพิ่ม",
+      "osSupport": [
+        "win10-64",
+        "win11-64",
+        "mac-arm",
+        "mac-intel"
+      ],
+      "package": null
+    },
+    {
+      "id": "brother-dcp-l2550dw",
+      "brand": "Brother",
+      "model": "DCP-L2550DW",
+      "type": "Laser",
+      "connections": [
+        "USB",
+        "Network/IP",
+        "Wi-Fi",
+        "AirPrint"
+      ],
+      "match": [
+        "Brother DCP-L2550DW series",
+        "Brother DCP-L2550DW"
+      ],
+      "driverStrategy": "driverless",
+      "driver": {
+        "windows": "Microsoft IPP Class Driver",
+        "cups": "everywhere"
+      },
+      "driverNote": "ใช้ได้ทันทีด้วยไดรเวอร์มาตรฐาน (AirPrint / IPP Everywhere) ไม่ต้องดาวน์โหลดอะไรเพิ่ม",
+      "osSupport": [
+        "win10-64",
+        "win11-64",
+        "mac-arm",
+        "mac-intel"
+      ],
+      "package": null
+    },
+    {
+      "id": "brother-mfc-l2700dw",
+      "brand": "Brother",
+      "model": "MFC-L2700DW",
+      "type": "Laser",
+      "connections": [
+        "USB",
+        "Network/IP",
+        "Wi-Fi",
+        "AirPrint"
+      ],
+      "match": [
+        "Brother MFC-L2700DW series",
+        "Brother MFC-L2700DW"
+      ],
+      "driverStrategy": "driverless",
+      "driver": {
+        "windows": "Microsoft IPP Class Driver",
+        "cups": "everywhere"
+      },
+      "driverNote": "ใช้ได้ทันทีด้วยไดรเวอร์มาตรฐาน (AirPrint / IPP Everywhere) ไม่ต้องดาวน์โหลดอะไรเพิ่ม",
+      "osSupport": [
+        "win10-64",
+        "win11-64",
+        "mac-arm",
+        "mac-intel"
+      ],
+      "package": null
+    },
+    {
+      "id": "brother-mfc-l2715dw",
+      "brand": "Brother",
+      "model": "MFC-L2715DW",
+      "type": "Laser",
+      "connections": [
+        "USB",
+        "Network/IP",
+        "Wi-Fi",
+        "AirPrint"
+      ],
+      "match": [
+        "Brother MFC-L2715DW series",
+        "Brother MFC-L2715DW"
+      ],
+      "driverStrategy": "driverless",
+      "driver": {
+        "windows": "Microsoft IPP Class Driver",
+        "cups": "everywhere"
+      },
+      "driverNote": "ใช้ได้ทันทีด้วยไดรเวอร์มาตรฐาน (AirPrint / IPP Everywhere) ไม่ต้องดาวน์โหลดอะไรเพิ่ม",
+      "osSupport": [
+        "win10-64",
+        "win11-64",
+        "mac-arm",
+        "mac-intel"
+      ],
+      "package": null
+    },
+    {
+      "id": "brother-mfc-l3750cdw",
+      "brand": "Brother",
+      "model": "MFC-L3750CDW",
+      "type": "Laser",
+      "connections": [
+        "USB",
+        "Network/IP",
+        "Wi-Fi",
+        "AirPrint"
+      ],
+      "match": [
+        "Brother MFC-L3750CDW series",
+        "Brother MFC-L3750CDW"
+      ],
+      "driverStrategy": "driverless",
+      "driver": {
+        "windows": "Microsoft IPP Class Driver",
+        "cups": "everywhere"
+      },
+      "driverNote": "ใช้ได้ทันทีด้วยไดรเวอร์มาตรฐาน (AirPrint / IPP Everywhere) ไม่ต้องดาวน์โหลดอะไรเพิ่ม",
+      "osSupport": [
+        "win10-64",
+        "win11-64",
+        "mac-arm",
+        "mac-intel"
+      ],
+      "package": null
+    },
+    {
+      "id": "brother-hl-1210w",
+      "brand": "Brother",
+      "model": "HL-1210W",
+      "type": "Laser",
+      "connections": [
+        "USB",
+        "Wi-Fi"
+      ],
+      "match": [
+        "Brother HL-1210W series",
+        "Brother HL-1210W",
+        "Brother HL-1200"
+      ],
+      "driverStrategy": "package",
+      "driver": {
+        "windows": "Brother HL-1210W series",
+        "cups": "PPD ผู้ผลิต (อัปโหลด)"
+      },
+      "driverNote": "ต้องใช้ไฟล์ไดรเวอร์ของผู้ผลิต — ผู้ดูแลระบบอัปโหลดไฟล์ .inf (Windows) หรือ .ppd (macOS) ได้ที่แท็บ “ติดตั้งเอง”",
+      "osSupport": [
+        "win7-32",
+        "win7-64",
+        "win10-64",
+        "win11-64"
+      ],
+      "package": null
+    },
+    {
+      "id": "brother-ql-820nwb-label",
+      "brand": "Brother",
+      "model": "QL-820NWB Label",
+      "type": "Label",
+      "connections": [
+        "USB",
+        "Network/IP",
+        "Wi-Fi"
+      ],
+      "match": [
+        "Brother QL-820NWB",
+        "Brother QL-820NWB Label"
+      ],
+      "driverStrategy": "package",
+      "driver": {
+        "windows": "Brother QL-820NWB",
+        "cups": "raw (ZPL/Raster)"
+      },
+      "driverNote": "เครื่องพิมพ์ฉลาก DK ต้องใช้ไดรเวอร์ของผู้ผลิต — ผู้ดูแลระบบอัปโหลดไฟล์ไดรเวอร์ในแท็บ “ติดตั้งเอง”",
+      "osSupport": [
+        "win7-32",
+        "win7-64",
+        "win10-64",
+        "win11-64"
+      ],
+      "package": null
+    },
+    {
+      "id": "brother-td-4550dnwb-label",
+      "brand": "Brother",
+      "model": "TD-4550DNWB Label",
+      "type": "Label",
+      "connections": [
+        "USB",
+        "Network/IP",
+        "Wi-Fi"
+      ],
+      "match": [
+        "Brother TD-4550DNWB",
+        "Brother TD-4550DNWB Label"
+      ],
+      "driverStrategy": "package",
+      "driver": {
+        "windows": "Brother TD-4550DNWB",
+        "cups": "raw (ZPL/Raster)"
+      },
+      "driverNote": "ต้องใช้ไฟล์ไดรเวอร์ของผู้ผลิต — ผู้ดูแลระบบอัปโหลดไฟล์ .inf (Windows) หรือ .ppd (macOS) ได้ที่แท็บ “ติดตั้งเอง”",
+      "osSupport": [
+        "win7-32",
+        "win7-64",
+        "win10-64",
+        "win11-64"
+      ],
+      "package": null
+    },
+    {
+      "id": "fuji-xerox-apeos-3060-3560",
+      "brand": "Fuji Xerox",
+      "model": "Apeos 3060 / 3560",
+      "type": "Laser",
+      "connections": [
+        "USB",
+        "Network/IP",
+        "AirPrint"
+      ],
+      "match": [
+        "Apeos 3060",
+        "Apeos 3560",
+        "FUJIFILM Apeos 3060",
+        "FUJIFILM Apeos 3560"
+      ],
+      "driverStrategy": "driverless",
+      "driver": {
+        "windows": "Microsoft IPP Class Driver",
+        "cups": "everywhere"
+      },
+      "driverNote": "ใช้ได้ทันทีด้วยไดรเวอร์มาตรฐาน (AirPrint / IPP Everywhere) ไม่ต้องดาวน์โหลดอะไรเพิ่ม",
+      "osSupport": [
+        "win10-64",
+        "win11-64",
+        "mac-arm",
+        "mac-intel"
+      ],
+      "package": null
+    },
+    {
+      "id": "fuji-xerox-apeosport-vii-c3373-c2273",
+      "brand": "Fuji Xerox",
+      "model": "ApeosPort-VII C3373 / C2273",
+      "type": "Laser",
+      "connections": [
+        "USB",
+        "Network/IP",
+        "AirPrint"
+      ],
+      "match": [
+        "ApeosPort-VII C3373",
+        "ApeosPort-VII C2273",
+        "ApeosPort-VII C33",
+        "ApeosPort-VII C22"
+      ],
+      "driverStrategy": "driverless",
+      "driver": {
+        "windows": "Microsoft IPP Class Driver",
+        "cups": "everywhere"
+      },
+      "driverNote": "ใช้ได้ทันทีด้วยไดรเวอร์มาตรฐาน (AirPrint / IPP Everywhere) ไม่ต้องดาวน์โหลดอะไรเพิ่ม",
+      "osSupport": [
+        "win10-64",
+        "win11-64",
+        "mac-arm",
+        "mac-intel"
+      ],
+      "package": null
+    },
+    {
+      "id": "fuji-xerox-docucentre-vi-c2271-c3371",
+      "brand": "Fuji Xerox",
+      "model": "DocuCentre-VI C2271 / C3371",
+      "type": "Laser",
+      "connections": [
+        "USB",
+        "Network/IP",
+        "AirPrint"
+      ],
+      "match": [
+        "DocuCentre-VI C2271",
+        "DocuCentre-VI C3371",
+        "DocuCentre-VI C22",
+        "DocuCentre-VI C33"
+      ],
+      "driverStrategy": "driverless",
+      "driver": {
+        "windows": "Microsoft IPP Class Driver",
+        "cups": "everywhere"
+      },
+      "driverNote": "ใช้ได้ทันทีด้วยไดรเวอร์มาตรฐาน (AirPrint / IPP Everywhere) ไม่ต้องดาวน์โหลดอะไรเพิ่ม",
+      "osSupport": [
+        "win10-64",
+        "win11-64",
+        "mac-arm",
+        "mac-intel"
+      ],
+      "package": null
+    },
+    {
+      "id": "fuji-xerox-apeosport-vii-4023-5023",
+      "brand": "Fuji Xerox",
+      "model": "ApeosPort-VII 4023 / 5023",
+      "type": "Laser",
+      "connections": [
+        "USB",
+        "Network/IP",
+        "AirPrint"
+      ],
+      "match": [
+        "ApeosPort-VII 4023",
+        "ApeosPort-VII 5023",
+        "Apeos 4023",
+        "Apeos 5023"
+      ],
+      "driverStrategy": "driverless",
+      "driver": {
+        "windows": "Microsoft IPP Class Driver",
+        "cups": "everywhere"
+      },
+      "driverNote": "ใช้ได้ทันทีด้วยไดรเวอร์มาตรฐาน (AirPrint / IPP Everywhere) ไม่ต้องดาวน์โหลดอะไรเพิ่ม",
+      "osSupport": [
+        "win10-64",
+        "win11-64",
+        "mac-arm",
+        "mac-intel"
+      ],
+      "package": null
+    },
+    {
+      "id": "fuji-xerox-docuprint-p225d",
+      "brand": "Fuji Xerox",
+      "model": "DocuPrint P225d",
+      "type": "Laser",
+      "connections": [
+        "USB"
+      ],
+      "match": [
+        "DocuPrint P225d",
+        "Fuji Xerox DocuPrint P225d"
+      ],
+      "driverStrategy": "package",
+      "driver": {
+        "windows": "Fuji Xerox DocuPrint P225d",
+        "cups": "PPD ผู้ผลิต (อัปโหลด)"
+      },
+      "driverNote": "ต้องใช้ไฟล์ไดรเวอร์ของผู้ผลิต — ผู้ดูแลระบบอัปโหลดไฟล์ .inf (Windows) หรือ .ppd (macOS) ได้ที่แท็บ “ติดตั้งเอง”",
+      "osSupport": [
+        "win7-32",
+        "win7-64",
+        "win10-64",
+        "win11-64"
+      ],
+      "package": null
+    },
+    {
+      "id": "fuji-xerox-docuprint-m225dw",
+      "brand": "Fuji Xerox",
+      "model": "DocuPrint M225dw",
+      "type": "Laser",
+      "connections": [
+        "USB",
+        "Wi-Fi",
+        "AirPrint"
+      ],
+      "match": [
+        "DocuPrint M225dw",
+        "Fuji Xerox DocuPrint M225dw"
+      ],
+      "driverStrategy": "driverless",
+      "driver": {
+        "windows": "Microsoft IPP Class Driver",
+        "cups": "everywhere"
+      },
+      "driverNote": "ใช้ได้ทันทีด้วยไดรเวอร์มาตรฐาน (AirPrint / IPP Everywhere) ไม่ต้องดาวน์โหลดอะไรเพิ่ม",
+      "osSupport": [
+        "win10-64",
+        "win11-64",
+        "mac-arm",
+        "mac-intel"
+      ],
+      "package": null
+    },
+    {
+      "id": "fuji-xerox-docucentre-sc2022",
+      "brand": "Fuji Xerox",
+      "model": "DocuCentre SC2022",
+      "type": "Laser",
+      "connections": [
+        "USB",
+        "Network/IP",
+        "AirPrint"
+      ],
+      "match": [
+        "DocuCentre SC2022",
+        "ApeosPort SC2022"
+      ],
+      "driverStrategy": "driverless",
+      "driver": {
+        "windows": "Microsoft IPP Class Driver",
+        "cups": "everywhere"
+      },
+      "driverNote": "ใช้ได้ทันทีด้วยไดรเวอร์มาตรฐาน (AirPrint / IPP Everywhere) ไม่ต้องดาวน์โหลดอะไรเพิ่ม",
+      "osSupport": [
+        "win10-64",
+        "win11-64",
+        "mac-arm",
+        "mac-intel"
+      ],
+      "package": null
+    },
+    {
+      "id": "samsung-xpress-m2020-m2020w",
+      "brand": "Samsung",
+      "model": "Xpress M2020 / M2020W",
+      "type": "Laser",
+      "connections": [
+        "USB",
+        "Wi-Fi"
+      ],
+      "match": [
+        "Samsung M2020 Series",
+        "Samsung Xpress M2020",
+        "SL-M2020"
+      ],
+      "driverStrategy": "package",
+      "driver": {
+        "windows": "Samsung M2020 Series",
+        "cups": "PPD ผู้ผลิต (อัปโหลด)"
+      },
+      "driverNote": "ดาวน์โหลดไดรเวอร์ Samsung / HP Smart (ธุรกิจเครื่องพิมพ์ Samsung อยู่ภายใต้ HP แล้ว)",
+      "osSupport": [
+        "win7-32",
+        "win7-64",
+        "win10-64",
+        "win11-64"
+      ],
+      "package": null
+    },
+    {
+      "id": "samsung-xpress-m2070-m2070w",
+      "brand": "Samsung",
+      "model": "Xpress M2070 / M2070W",
+      "type": "Laser",
+      "connections": [
+        "USB",
+        "Wi-Fi"
+      ],
+      "match": [
+        "Samsung M2070 Series",
+        "Samsung Xpress M2070",
+        "SL-M2070"
+      ],
+      "driverStrategy": "package",
+      "driver": {
+        "windows": "Samsung M2070 Series",
+        "cups": "PPD ผู้ผลิต (อัปโหลด)"
+      },
+      "driverNote": "ต้องใช้ไฟล์ไดรเวอร์ของผู้ผลิต — ผู้ดูแลระบบอัปโหลดไฟล์ .inf (Windows) หรือ .ppd (macOS) ได้ที่แท็บ “ติดตั้งเอง”",
+      "osSupport": [
+        "win7-32",
+        "win7-64",
+        "win10-64",
+        "win11-64"
+      ],
+      "package": null
+    },
+    {
+      "id": "samsung-xpress-m2830dw",
+      "brand": "Samsung",
+      "model": "Xpress M2830DW",
+      "type": "Laser",
+      "connections": [
+        "USB",
+        "Wi-Fi"
+      ],
+      "match": [
+        "Samsung M2830DW",
+        "Samsung Xpress M2830",
+        "SL-M2830"
+      ],
+      "driverStrategy": "package",
+      "driver": {
+        "windows": "Samsung M2830DW Series",
+        "cups": "PPD ผู้ผลิต (อัปโหลด)"
+      },
+      "driverNote": "ต้องใช้ไฟล์ไดรเวอร์ของผู้ผลิต — ผู้ดูแลระบบอัปโหลดไฟล์ .inf (Windows) หรือ .ppd (macOS) ได้ที่แท็บ “ติดตั้งเอง”",
+      "osSupport": [
+        "win7-32",
+        "win7-64",
+        "win10-64",
+        "win11-64"
+      ],
+      "package": null
+    },
+    {
+      "id": "pantum-p2500-p2500w",
+      "brand": "Pantum",
+      "model": "P2500 / P2500W",
+      "type": "Laser",
+      "connections": [
+        "USB",
+        "Wi-Fi"
+      ],
+      "match": [
+        "Pantum P2500",
+        "Pantum P2500W"
+      ],
+      "driverStrategy": "package",
+      "driver": {
+        "windows": "Pantum P2500 Series",
+        "cups": "PPD ผู้ผลิต (อัปโหลด)"
+      },
+      "driverNote": "ต้องใช้ไฟล์ไดรเวอร์ของผู้ผลิต — ผู้ดูแลระบบอัปโหลดไฟล์ .inf (Windows) หรือ .ppd (macOS) ได้ที่แท็บ “ติดตั้งเอง”",
+      "osSupport": [
+        "win7-32",
+        "win7-64",
+        "win10-64",
+        "win11-64"
+      ],
+      "package": null
+    },
+    {
+      "id": "pantum-m6500-m6500nw",
+      "brand": "Pantum",
+      "model": "M6500 / M6500NW",
+      "type": "Laser",
+      "connections": [
+        "USB",
+        "Wi-Fi"
+      ],
+      "match": [
+        "Pantum M6500",
+        "Pantum M6500NW"
+      ],
+      "driverStrategy": "package",
+      "driver": {
+        "windows": "Pantum M6500 Series",
+        "cups": "PPD ผู้ผลิต (อัปโหลด)"
+      },
+      "driverNote": "ต้องใช้ไฟล์ไดรเวอร์ของผู้ผลิต — ผู้ดูแลระบบอัปโหลดไฟล์ .inf (Windows) หรือ .ppd (macOS) ได้ที่แท็บ “ติดตั้งเอง”",
+      "osSupport": [
+        "win7-32",
+        "win7-64",
+        "win10-64",
+        "win11-64"
+      ],
+      "package": null
+    },
+    {
+      "id": "pantum-bm5100adw",
+      "brand": "Pantum",
+      "model": "BM5100ADW",
+      "type": "Laser",
+      "connections": [
+        "USB",
+        "Wi-Fi"
+      ],
+      "match": [
+        "Pantum BM5100",
+        "Pantum BM5100ADW"
+      ],
+      "driverStrategy": "package",
+      "driver": {
+        "windows": "Pantum BM5100 Series",
+        "cups": "PPD ผู้ผลิต (อัปโหลด)"
+      },
+      "driverNote": "ต้องใช้ไฟล์ไดรเวอร์ของผู้ผลิต — ผู้ดูแลระบบอัปโหลดไฟล์ .inf (Windows) หรือ .ppd (macOS) ได้ที่แท็บ “ติดตั้งเอง”",
+      "osSupport": [
+        "win7-32",
+        "win7-64",
+        "win10-64",
+        "win11-64"
+      ],
+      "package": null
     },
     {
       "id": "kyocera-p2040dn",
@@ -252,13 +2016,826 @@
         "cups": "everywhere"
       },
       "driverNote": "ใช้ได้ทันทีด้วยไดรเวอร์มาตรฐาน (AirPrint / IPP Everywhere)",
-      "package": null,
       "osSupport": [
         "win10-64",
         "win11-64",
         "mac-arm",
         "mac-intel"
-      ]
+      ],
+      "package": null
+    },
+    {
+      "id": "kyocera-ecosys-m2040dn",
+      "brand": "Kyocera",
+      "model": "ECOSYS M2040dn",
+      "type": "Laser",
+      "connections": [
+        "USB",
+        "Network/IP",
+        "Wi-Fi",
+        "AirPrint"
+      ],
+      "match": [
+        "Kyocera ECOSYS M2040dn",
+        "ECOSYS M2040dn"
+      ],
+      "driverStrategy": "driverless",
+      "driver": {
+        "windows": "Microsoft IPP Class Driver",
+        "cups": "everywhere"
+      },
+      "driverNote": "ใช้ได้ทันทีด้วยไดรเวอร์มาตรฐาน (AirPrint / IPP Everywhere) ไม่ต้องดาวน์โหลดอะไรเพิ่ม",
+      "osSupport": [
+        "win10-64",
+        "win11-64",
+        "mac-arm",
+        "mac-intel"
+      ],
+      "package": null
+    },
+    {
+      "id": "kyocera-ecosys-m2540dn-m2640idw",
+      "brand": "Kyocera",
+      "model": "ECOSYS M2540dn / M2640idw",
+      "type": "Laser",
+      "connections": [
+        "USB",
+        "Network/IP",
+        "Wi-Fi",
+        "AirPrint"
+      ],
+      "match": [
+        "Kyocera ECOSYS M2540",
+        "Kyocera ECOSYS M2640"
+      ],
+      "driverStrategy": "driverless",
+      "driver": {
+        "windows": "Microsoft IPP Class Driver",
+        "cups": "everywhere"
+      },
+      "driverNote": "ใช้ได้ทันทีด้วยไดรเวอร์มาตรฐาน (AirPrint / IPP Everywhere) ไม่ต้องดาวน์โหลดอะไรเพิ่ม",
+      "osSupport": [
+        "win10-64",
+        "win11-64",
+        "mac-arm",
+        "mac-intel"
+      ],
+      "package": null
+    },
+    {
+      "id": "kyocera-taskalfa-2553ci-3253ci",
+      "brand": "Kyocera",
+      "model": "TASKalfa 2553ci / 3253ci",
+      "type": "Laser",
+      "connections": [
+        "USB",
+        "Network/IP",
+        "AirPrint"
+      ],
+      "match": [
+        "TASKalfa 2553ci",
+        "TASKalfa 3253ci",
+        "Kyocera TASKalfa 2553"
+      ],
+      "driverStrategy": "driverless",
+      "driver": {
+        "windows": "Microsoft IPP Class Driver",
+        "cups": "everywhere"
+      },
+      "driverNote": "ใช้ได้ทันทีด้วยไดรเวอร์มาตรฐาน (AirPrint / IPP Everywhere) ไม่ต้องดาวน์โหลดอะไรเพิ่ม",
+      "osSupport": [
+        "win10-64",
+        "win11-64",
+        "mac-arm",
+        "mac-intel"
+      ],
+      "package": null
+    },
+    {
+      "id": "kyocera-ecosys-fs-1025mfp",
+      "brand": "Kyocera",
+      "model": "ECOSYS FS-1025MFP",
+      "type": "Laser",
+      "connections": [
+        "USB",
+        "Network/IP"
+      ],
+      "match": [
+        "FS-1025MFP",
+        "Kyocera FS-1025"
+      ],
+      "driverStrategy": "package",
+      "driver": {
+        "windows": "Kyocera FS-1025MFP",
+        "cups": "PPD ผู้ผลิต (อัปโหลด)"
+      },
+      "driverNote": "ต้องใช้ไฟล์ไดรเวอร์ของผู้ผลิต — ผู้ดูแลระบบอัปโหลดไฟล์ .inf (Windows) หรือ .ppd (macOS) ได้ที่แท็บ “ติดตั้งเอง”",
+      "osSupport": [
+        "win7-32",
+        "win7-64",
+        "win10-64",
+        "win11-64"
+      ],
+      "package": null
+    },
+    {
+      "id": "ricoh-imc2000",
+      "brand": "Ricoh",
+      "model": "IM C2000",
+      "type": "Laser",
+      "connections": [
+        "USB",
+        "Network/IP",
+        "Wi-Fi",
+        "AirPrint"
+      ],
+      "match": [
+        "RICOH IM C2000",
+        "Ricoh IM C2000",
+        "IM C2000"
+      ],
+      "driverStrategy": "driverless",
+      "driver": {
+        "windows": "Microsoft IPP Class Driver",
+        "cups": "everywhere"
+      },
+      "driverNote": "ใช้ได้ทันทีด้วยไดรเวอร์มาตรฐาน (AirPrint / IPP Everywhere) — ฟีเจอร์ stap/เย็บเล่มต้องใช้ไดรเวอร์ PCL6",
+      "osSupport": [
+        "win10-64",
+        "win11-64",
+        "mac-arm",
+        "mac-intel"
+      ],
+      "package": null
+    },
+    {
+      "id": "ricoh-im-c3000-c3500",
+      "brand": "Ricoh",
+      "model": "IM C3000 / C3500",
+      "type": "Laser",
+      "connections": [
+        "USB",
+        "Network/IP",
+        "Wi-Fi",
+        "AirPrint"
+      ],
+      "match": [
+        "RICOH IM C3000",
+        "RICOH IM C3500",
+        "Ricoh IM C3000"
+      ],
+      "driverStrategy": "driverless",
+      "driver": {
+        "windows": "Microsoft IPP Class Driver",
+        "cups": "everywhere"
+      },
+      "driverNote": "ใช้ได้ทันทีด้วยไดรเวอร์มาตรฐาน (AirPrint / IPP Everywhere) ไม่ต้องดาวน์โหลดอะไรเพิ่ม",
+      "osSupport": [
+        "win10-64",
+        "win11-64",
+        "mac-arm",
+        "mac-intel"
+      ],
+      "package": null
+    },
+    {
+      "id": "ricoh-im-2702-3702",
+      "brand": "Ricoh",
+      "model": "IM 2702 / 3702",
+      "type": "Laser",
+      "connections": [
+        "USB",
+        "Network/IP",
+        "AirPrint"
+      ],
+      "match": [
+        "RICOH IM 2702",
+        "RICOH IM 3702",
+        "Ricoh IM 2702"
+      ],
+      "driverStrategy": "driverless",
+      "driver": {
+        "windows": "Microsoft IPP Class Driver",
+        "cups": "everywhere"
+      },
+      "driverNote": "ใช้ได้ทันทีด้วยไดรเวอร์มาตรฐาน (AirPrint / IPP Everywhere) ไม่ต้องดาวน์โหลดอะไรเพิ่ม",
+      "osSupport": [
+        "win10-64",
+        "win11-64",
+        "mac-arm",
+        "mac-intel"
+      ],
+      "package": null
+    },
+    {
+      "id": "ricoh-mp-2014-2014ad",
+      "brand": "Ricoh",
+      "model": "MP 2014 / 2014AD",
+      "type": "Laser",
+      "connections": [
+        "USB",
+        "Network/IP"
+      ],
+      "match": [
+        "RICOH MP 2014",
+        "Ricoh MP 2014"
+      ],
+      "driverStrategy": "package",
+      "driver": {
+        "windows": "Ricoh MP 2014",
+        "cups": "PPD ผู้ผลิต (อัปโหลด)"
+      },
+      "driverNote": "ต้องใช้ไฟล์ไดรเวอร์ของผู้ผลิต — ผู้ดูแลระบบอัปโหลดไฟล์ .inf (Windows) หรือ .ppd (macOS) ได้ที่แท็บ “ติดตั้งเอง”",
+      "osSupport": [
+        "win7-32",
+        "win7-64",
+        "win10-64",
+        "win11-64"
+      ],
+      "package": null
+    },
+    {
+      "id": "ricoh-sp-230dnw",
+      "brand": "Ricoh",
+      "model": "SP 230DNw",
+      "type": "Laser",
+      "connections": [
+        "USB",
+        "Network/IP",
+        "Wi-Fi"
+      ],
+      "match": [
+        "RICOH SP 230",
+        "Ricoh SP 230DNw"
+      ],
+      "driverStrategy": "package",
+      "driver": {
+        "windows": "Ricoh SP 230DNw",
+        "cups": "PPD ผู้ผลิต (อัปโหลด)"
+      },
+      "driverNote": "ต้องใช้ไฟล์ไดรเวอร์ของผู้ผลิต — ผู้ดูแลระบบอัปโหลดไฟล์ .inf (Windows) หรือ .ppd (macOS) ได้ที่แท็บ “ติดตั้งเอง”",
+      "osSupport": [
+        "win7-32",
+        "win7-64",
+        "win10-64",
+        "win11-64"
+      ],
+      "package": null
+    },
+    {
+      "id": "lexmark-mb2236adw",
+      "brand": "Lexmark",
+      "model": "MB2236adw",
+      "type": "Laser",
+      "connections": [
+        "USB",
+        "Network/IP",
+        "Wi-Fi",
+        "AirPrint"
+      ],
+      "match": [
+        "Lexmark MB2236",
+        "Lexmark MB2236adw"
+      ],
+      "driverStrategy": "driverless",
+      "driver": {
+        "windows": "Microsoft IPP Class Driver",
+        "cups": "everywhere"
+      },
+      "driverNote": "ใช้ได้ทันทีด้วยไดรเวอร์มาตรฐาน (AirPrint / IPP Everywhere) ไม่ต้องดาวน์โหลดอะไรเพิ่ม",
+      "osSupport": [
+        "win10-64",
+        "win11-64",
+        "mac-arm",
+        "mac-intel"
+      ],
+      "package": null
+    },
+    {
+      "id": "lexmark-mx421ade",
+      "brand": "Lexmark",
+      "model": "MX421ade",
+      "type": "Laser",
+      "connections": [
+        "USB",
+        "Network/IP",
+        "AirPrint"
+      ],
+      "match": [
+        "Lexmark MX421",
+        "Lexmark MX421ade"
+      ],
+      "driverStrategy": "driverless",
+      "driver": {
+        "windows": "Microsoft IPP Class Driver",
+        "cups": "everywhere"
+      },
+      "driverNote": "ใช้ได้ทันทีด้วยไดรเวอร์มาตรฐาน (AirPrint / IPP Everywhere) ไม่ต้องดาวน์โหลดอะไรเพิ่ม",
+      "osSupport": [
+        "win10-64",
+        "win11-64",
+        "mac-arm",
+        "mac-intel"
+      ],
+      "package": null
+    },
+    {
+      "id": "oki-mc363dn",
+      "brand": "OKI",
+      "model": "MC363dn",
+      "type": "Laser",
+      "connections": [
+        "USB",
+        "Network/IP",
+        "AirPrint"
+      ],
+      "match": [
+        "OKI MC363",
+        "OKI MC363dn"
+      ],
+      "driverStrategy": "driverless",
+      "driver": {
+        "windows": "Microsoft IPP Class Driver",
+        "cups": "everywhere"
+      },
+      "driverNote": "ใช้ได้ทันทีด้วยไดรเวอร์มาตรฐาน (AirPrint / IPP Everywhere) ไม่ต้องดาวน์โหลดอะไรเพิ่ม",
+      "osSupport": [
+        "win10-64",
+        "win11-64",
+        "mac-arm",
+        "mac-intel"
+      ],
+      "package": null
+    },
+    {
+      "id": "zebra-zd220",
+      "brand": "Zebra",
+      "model": "ZD220 Thermal Label",
+      "type": "Label",
+      "connections": [
+        "USB",
+        "Network/IP"
+      ],
+      "match": [
+        "ZDesigner ZD220",
+        "Zebra ZD220",
+        "ZD220"
+      ],
+      "driverStrategy": "package",
+      "driver": {
+        "windows": "ZDesigner ZD220-203dpi ZPL",
+        "cups": "raw (ZPL)"
+      },
+      "driverNote": "ป้ายฉลากต้องใช้ไดรเวอร์ ZDesigner (สั่ง ZPL ตรง) — วางไฟล์ .inf ของ ZDesigner ใน driver store หรือใส่ url + sha256 ใน catalog",
+      "osSupport": [
+        "win7-32",
+        "win7-64",
+        "win10-64",
+        "win11-64"
+      ],
+      "package": null
+    },
+    {
+      "id": "zebra-zd230-thermal-label",
+      "brand": "Zebra",
+      "model": "ZD230 Thermal Label",
+      "type": "Label",
+      "connections": [
+        "USB",
+        "Network/IP"
+      ],
+      "match": [
+        "ZDesigner ZD230",
+        "Zebra ZD230",
+        "ZD230"
+      ],
+      "driverStrategy": "package",
+      "driver": {
+        "windows": "ZDesigner ZD230-203dpi ZPL",
+        "cups": "raw (ZPL)"
+      },
+      "driverNote": "ต้องใช้ไฟล์ไดรเวอร์ของผู้ผลิต — ผู้ดูแลระบบอัปโหลดไฟล์ .inf (Windows) หรือ .ppd (macOS) ได้ที่แท็บ “ติดตั้งเอง”",
+      "osSupport": [
+        "win7-32",
+        "win7-64",
+        "win10-64",
+        "win11-64"
+      ],
+      "package": null
+    },
+    {
+      "id": "zebra-zd421-thermal-label",
+      "brand": "Zebra",
+      "model": "ZD421 Thermal Label",
+      "type": "Label",
+      "connections": [
+        "USB",
+        "Network/IP",
+        "Wi-Fi"
+      ],
+      "match": [
+        "ZDesigner ZD421",
+        "Zebra ZD421",
+        "ZD421"
+      ],
+      "driverStrategy": "package",
+      "driver": {
+        "windows": "ZDesigner ZD421-203dpi ZPL",
+        "cups": "raw (ZPL)"
+      },
+      "driverNote": "ต้องใช้ไฟล์ไดรเวอร์ของผู้ผลิต — ผู้ดูแลระบบอัปโหลดไฟล์ .inf (Windows) หรือ .ppd (macOS) ได้ที่แท็บ “ติดตั้งเอง”",
+      "osSupport": [
+        "win7-32",
+        "win7-64",
+        "win10-64",
+        "win11-64"
+      ],
+      "package": null
+    },
+    {
+      "id": "zebra-gk420t-gx430t",
+      "brand": "Zebra",
+      "model": "GK420t / GX430t",
+      "type": "Label",
+      "connections": [
+        "USB",
+        "Network/IP"
+      ],
+      "match": [
+        "ZDesigner GK420t",
+        "ZDesigner GX430t",
+        "Zebra GK420t"
+      ],
+      "driverStrategy": "package",
+      "driver": {
+        "windows": "ZDesigner GK420t",
+        "cups": "raw (ZPL)"
+      },
+      "driverNote": "ต้องใช้ไฟล์ไดรเวอร์ของผู้ผลิต — ผู้ดูแลระบบอัปโหลดไฟล์ .inf (Windows) หรือ .ppd (macOS) ได้ที่แท็บ “ติดตั้งเอง”",
+      "osSupport": [
+        "win7-32",
+        "win7-64",
+        "win10-64",
+        "win11-64"
+      ],
+      "package": null
+    },
+    {
+      "id": "zebra-zt411-zt421",
+      "brand": "Zebra",
+      "model": "ZT411 / ZT421",
+      "type": "Label",
+      "connections": [
+        "USB",
+        "Network/IP"
+      ],
+      "match": [
+        "ZDesigner ZT411",
+        "ZDesigner ZT421",
+        "Zebra ZT411"
+      ],
+      "driverStrategy": "package",
+      "driver": {
+        "windows": "ZDesigner ZT411-203dpi ZPL",
+        "cups": "raw (ZPL)"
+      },
+      "driverNote": "ต้องใช้ไฟล์ไดรเวอร์ของผู้ผลิต — ผู้ดูแลระบบอัปโหลดไฟล์ .inf (Windows) หรือ .ppd (macOS) ได้ที่แท็บ “ติดตั้งเอง”",
+      "osSupport": [
+        "win7-32",
+        "win7-64",
+        "win10-64",
+        "win11-64"
+      ],
+      "package": null
+    },
+    {
+      "id": "tsc-te210-te310",
+      "brand": "TSC",
+      "model": "TE210 / TE310",
+      "type": "Label",
+      "connections": [
+        "USB",
+        "Network/IP"
+      ],
+      "match": [
+        "TSC TE210",
+        "TSC TE310",
+        "TSC TE200"
+      ],
+      "driverStrategy": "package",
+      "driver": {
+        "windows": "TSC TE210",
+        "cups": "raw (TSPL)"
+      },
+      "driverNote": "เครื่องพิมพ์ฉลากต้องใช้ไดรเวอร์ของผู้ผลิต (TSC) — อัปโหลดไฟล์ในแท็บ “ติดตั้งเอง”",
+      "osSupport": [
+        "win7-32",
+        "win7-64",
+        "win10-64",
+        "win11-64"
+      ],
+      "package": null
+    },
+    {
+      "id": "tsc-ttp-244-pro",
+      "brand": "TSC",
+      "model": "TTP-244 Pro",
+      "type": "Label",
+      "connections": [
+        "USB",
+        "Network/IP"
+      ],
+      "match": [
+        "TSC TTP-244",
+        "TTP-244 Pro"
+      ],
+      "driverStrategy": "package",
+      "driver": {
+        "windows": "TSC TTP-244 Pro",
+        "cups": "raw (TSPL)"
+      },
+      "driverNote": "ต้องใช้ไฟล์ไดรเวอร์ของผู้ผลิต — ผู้ดูแลระบบอัปโหลดไฟล์ .inf (Windows) หรือ .ppd (macOS) ได้ที่แท็บ “ติดตั้งเอง”",
+      "osSupport": [
+        "win7-32",
+        "win7-64",
+        "win10-64",
+        "win11-64"
+      ],
+      "package": null
+    },
+    {
+      "id": "godex-g500-g530",
+      "brand": "Godex",
+      "model": "G500 / G530",
+      "type": "Label",
+      "connections": [
+        "USB",
+        "Network/IP"
+      ],
+      "match": [
+        "Godex G500",
+        "Godex G530",
+        "GODEX G500"
+      ],
+      "driverStrategy": "package",
+      "driver": {
+        "windows": "Godex G500",
+        "cups": "raw (EZPL)"
+      },
+      "driverNote": "ต้องใช้ไฟล์ไดรเวอร์ของผู้ผลิต — ผู้ดูแลระบบอัปโหลดไฟล์ .inf (Windows) หรือ .ppd (macOS) ได้ที่แท็บ “ติดตั้งเอง”",
+      "osSupport": [
+        "win7-32",
+        "win7-64",
+        "win10-64",
+        "win11-64"
+      ],
+      "package": null
+    },
+    {
+      "id": "xprinter-xp-365b-label",
+      "brand": "Xprinter",
+      "model": "XP-365B Label",
+      "type": "Label",
+      "connections": [
+        "USB"
+      ],
+      "match": [
+        "Xprinter XP-365B",
+        "XP-365B"
+      ],
+      "driverStrategy": "package",
+      "driver": {
+        "windows": "Xprinter XP-365B",
+        "cups": "raw (TSPL)"
+      },
+      "driverNote": "ต้องใช้ไฟล์ไดรเวอร์ของผู้ผลิต — ผู้ดูแลระบบอัปโหลดไฟล์ .inf (Windows) หรือ .ppd (macOS) ได้ที่แท็บ “ติดตั้งเอง”",
+      "osSupport": [
+        "win7-32",
+        "win7-64",
+        "win10-64",
+        "win11-64"
+      ],
+      "package": null
+    },
+    {
+      "id": "xprinter-xp-n160ii-receipt",
+      "brand": "Xprinter",
+      "model": "XP-N160II Receipt",
+      "type": "Receipt POS",
+      "connections": [
+        "USB",
+        "Network/IP"
+      ],
+      "match": [
+        "Xprinter XP-N160II",
+        "XP-N160II"
+      ],
+      "driverStrategy": "package",
+      "driver": {
+        "windows": "Xprinter XP-N160II",
+        "cups": "raw (ESC/POS)"
+      },
+      "driverNote": "ต้องใช้ไฟล์ไดรเวอร์ของผู้ผลิต — ผู้ดูแลระบบอัปโหลดไฟล์ .inf (Windows) หรือ .ppd (macOS) ได้ที่แท็บ “ติดตั้งเอง”",
+      "osSupport": [
+        "win7-32",
+        "win7-64",
+        "win10-64",
+        "win11-64"
+      ],
+      "package": null
+    },
+    {
+      "id": "star-micronics-tsp650ii",
+      "brand": "Star Micronics",
+      "model": "TSP650II",
+      "type": "Receipt POS",
+      "connections": [
+        "USB",
+        "Network/IP"
+      ],
+      "match": [
+        "Star TSP650II",
+        "Star TSP654II",
+        "TSP650II"
+      ],
+      "driverStrategy": "package",
+      "driver": {
+        "windows": "Star TSP650II",
+        "cups": "raw (ESC/POS)"
+      },
+      "driverNote": "ต้องใช้ไฟล์ไดรเวอร์ของผู้ผลิต — ผู้ดูแลระบบอัปโหลดไฟล์ .inf (Windows) หรือ .ppd (macOS) ได้ที่แท็บ “ติดตั้งเอง”",
+      "osSupport": [
+        "win7-32",
+        "win7-64",
+        "win10-64",
+        "win11-64"
+      ],
+      "package": null
+    },
+    {
+      "id": "star-micronics-tsp100iv",
+      "brand": "Star Micronics",
+      "model": "TSP100IV",
+      "type": "Receipt POS",
+      "connections": [
+        "USB",
+        "Network/IP"
+      ],
+      "match": [
+        "Star TSP100IV",
+        "TSP100IV",
+        "Star TSP100"
+      ],
+      "driverStrategy": "package",
+      "driver": {
+        "windows": "Star TSP100IV",
+        "cups": "raw (ESC/POS)"
+      },
+      "driverNote": "ต้องใช้ไฟล์ไดรเวอร์ของผู้ผลิต — ผู้ดูแลระบบอัปโหลดไฟล์ .inf (Windows) หรือ .ppd (macOS) ได้ที่แท็บ “ติดตั้งเอง”",
+      "osSupport": [
+        "win7-32",
+        "win7-64",
+        "win10-64",
+        "win11-64"
+      ],
+      "package": null
+    },
+    {
+      "id": "star-micronics-mc-print3",
+      "brand": "Star Micronics",
+      "model": "mC-Print3",
+      "type": "Receipt POS",
+      "connections": [
+        "USB",
+        "Network/IP"
+      ],
+      "match": [
+        "Star mC-Print3",
+        "mC-Print3"
+      ],
+      "driverStrategy": "package",
+      "driver": {
+        "windows": "Star mC-Print3",
+        "cups": "raw (ESC/POS)"
+      },
+      "driverNote": "ต้องใช้ไฟล์ไดรเวอร์ของผู้ผลิต — ผู้ดูแลระบบอัปโหลดไฟล์ .inf (Windows) หรือ .ppd (macOS) ได้ที่แท็บ “ติดตั้งเอง”",
+      "osSupport": [
+        "win7-32",
+        "win7-64",
+        "win10-64",
+        "win11-64"
+      ],
+      "package": null
+    },
+    {
+      "id": "bixolon-srp-350plusiii",
+      "brand": "Bixolon",
+      "model": "SRP-350plusIII",
+      "type": "Receipt POS",
+      "connections": [
+        "USB",
+        "Network/IP"
+      ],
+      "match": [
+        "Bixolon SRP-350plusIII",
+        "SRP-350plusIII",
+        "Bixolon SRP-350"
+      ],
+      "driverStrategy": "package",
+      "driver": {
+        "windows": "Bixolon SRP-350plusIII",
+        "cups": "raw (ESC/POS)"
+      },
+      "driverNote": "ต้องใช้ไฟล์ไดรเวอร์ของผู้ผลิต — ผู้ดูแลระบบอัปโหลดไฟล์ .inf (Windows) หรือ .ppd (macOS) ได้ที่แท็บ “ติดตั้งเอง”",
+      "osSupport": [
+        "win7-32",
+        "win7-64",
+        "win10-64",
+        "win11-64"
+      ],
+      "package": null
+    },
+    {
+      "id": "bixolon-srp-q300",
+      "brand": "Bixolon",
+      "model": "SRP-Q300",
+      "type": "Receipt POS",
+      "connections": [
+        "USB",
+        "Network/IP"
+      ],
+      "match": [
+        "Bixolon SRP-Q300",
+        "SRP-Q300"
+      ],
+      "driverStrategy": "package",
+      "driver": {
+        "windows": "Bixolon SRP-Q300",
+        "cups": "raw (ESC/POS)"
+      },
+      "driverNote": "ต้องใช้ไฟล์ไดรเวอร์ของผู้ผลิต — ผู้ดูแลระบบอัปโหลดไฟล์ .inf (Windows) หรือ .ppd (macOS) ได้ที่แท็บ “ติดตั้งเอง”",
+      "osSupport": [
+        "win7-32",
+        "win7-64",
+        "win10-64",
+        "win11-64"
+      ],
+      "package": null
+    },
+    {
+      "id": "rongta-rp80-receipt",
+      "brand": "Rongta",
+      "model": "RP80 Receipt",
+      "type": "Receipt POS",
+      "connections": [
+        "USB",
+        "Network/IP"
+      ],
+      "match": [
+        "Rongta RP80",
+        "RP80USE",
+        "Rongta RP326"
+      ],
+      "driverStrategy": "package",
+      "driver": {
+        "windows": "Rongta RP80",
+        "cups": "raw (ESC/POS)"
+      },
+      "driverNote": "ต้องใช้ไฟล์ไดรเวอร์ของผู้ผลิต — ผู้ดูแลระบบอัปโหลดไฟล์ .inf (Windows) หรือ .ppd (macOS) ได้ที่แท็บ “ติดตั้งเอง”",
+      "osSupport": [
+        "win7-32",
+        "win7-64",
+        "win10-64",
+        "win11-64"
+      ],
+      "package": null
+    },
+    {
+      "id": "citizen-ct-s310ii",
+      "brand": "Citizen",
+      "model": "CT-S310II",
+      "type": "Receipt POS",
+      "connections": [
+        "USB",
+        "Network/IP"
+      ],
+      "match": [
+        "Citizen CT-S310II",
+        "CT-S310II"
+      ],
+      "driverStrategy": "package",
+      "driver": {
+        "windows": "Citizen CT-S310II",
+        "cups": "raw (ESC/POS)"
+      },
+      "driverNote": "ต้องใช้ไฟล์ไดรเวอร์ของผู้ผลิต — ผู้ดูแลระบบอัปโหลดไฟล์ .inf (Windows) หรือ .ppd (macOS) ได้ที่แท็บ “ติดตั้งเอง”",
+      "osSupport": [
+        "win7-32",
+        "win7-64",
+        "win10-64",
+        "win11-64"
+      ],
+      "package": null
     }
   ]
 }

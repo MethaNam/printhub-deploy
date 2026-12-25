@@ -125,6 +125,9 @@ python3 printhub_agent.py --dry-run          # หรือ PowerShell: -DryRun
 }
 ```
 
+**ปัจจุบันมี 101 รุ่น / 19 ยี่ห้อ + generic** (HP, Canon, Epson, Brother, Fuji Xerox, Samsung, Pantum, Kyocera, Ricoh, Lexmark, OKI, Zebra, TSC, Godex, Xprinter, Star Micronics, Bixolon, Rongta, Citizen) — แบ่งเป็นติดตั้งได้ทันที (driverless) 51 รุ่น และต้องใช้ไฟล์ไดรเวอร์ผู้ผลิต 50 รุ่น — ตรวจความถูกต้องของ catalog ด้วย `python3 tests/test_catalog.py`
+ชื่อรุ่นถูก normalize ก่อนเทียบ (`_` → ช่องว่าง, ยุบช่องว่าง, ไม่สนตัวพิมพ์เล็ก/ใหญ่) เช่น `Apeos_3060` หรือ `Brother HL-L2375DW series` จับคู่ได้; ถ้าไม่ตรงรุ่นไหนจะ fallback ไป generic IPP Everywhere
+
 - `driverStrategy: "driverless"` = ติดตั้งได้ทันทีด้วยไดรเวอร์กลางของ OS (ไม่ต้องดาวน์โหลดอะไร)
 - `driverStrategy: "package"` = ต้องมีไฟล์ผู้ผลิต: อัปโหลด `.inf` (Windows) / `.ppd` (macOS) เข้า driver store ที่แท็บ “ติดตั้งเอง” แล้วเลือกไฟล์ก่อนติดตั้ง (แอปจะไม่ใส่ URL ที่ยังไม่ตรวจสอบลงใน catalog ให้)
 - แก้ JSON ในรีโปแล้ว commit → หน้าเว็บโหลดไฟล์ใหม่ทันที (`cache: no-store`)
@@ -183,6 +186,9 @@ python3 tests/loadtest.py http://127.0.0.1:45800/ --users 100 --paths /health,/a
 # ฝั่ง Python agent (28 tests: IPP encode/parse, mDNS packet parser, HTTP API, CORS, validation,
 # upload, web proxy/allowlist, 100 concurrent requests)
 python3 tests/test_agent.py -v
+
+# ตรวจ catalog: schema, id ซ้ำ, การ match ชื่อรุ่นจริงจาก IPP, ไม่มี URL ไดรเวอร์ที่ไม่ได้ตรวจสอบ (9 tests)
+python3 tests/test_catalog.py -v
 
 # load test 100 ผู้ใช้พร้อมกัน (ดูข้อ 6)
 python3 tests/loadtest.py https://methanam.github.io/printhub-deploy/ --users 100

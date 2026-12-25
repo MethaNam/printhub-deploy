@@ -929,21 +929,34 @@
       renderPrinters();
     }
 
+    /* ทำชื่อรุ่นให้เป็นรูปเดียวกันก่อนเทียบ: ตัวพิมพ์เล็ก, _ หรือ / แทนด้วยช่องว่าง, ยุบช่องว่างซ้ำ
+       (ชื่อที่เครื่องพิมพ์รายงานมาไม่มาตรฐาน เช่น "Apeos_3060" หรือ "Brother  HL-L2375DW  series") */
+    function normalizeModelName(value) {
+      return String(value || '').toLowerCase().replace(/[_\/]+/g, ' ').replace(/\s+/g, ' ').trim();
+    }
+
     function findCatalogMatch(makeModel) {
-      const hay = String(makeModel || '').toLowerCase().replace(/\s+/g, ' ').trim();
+      const hay = normalizeModelName(makeModel);
       if (!hay) return null;
       const specific = state.catalog.filter(p => p.id !== 'generic-ipp');
       for (const p of specific) {
         for (const m of (p.match || [])) {
           if (m === '*') continue;
-          if (hay === m.toLowerCase() || hay.includes(m.toLowerCase()) || m.toLowerCase().includes(hay)) return p;
+          const needle = normalizeModelName(m);
+          if (hay === needle || hay.includes(needle) || needle.includes(hay)) return p;
         }
       }
       return state.catalog.find(p => p.id === 'generic-ipp') || null;
     }
 
     /* สีประจำแบรนด์ + วงกลมตัวอักษร (ช่วยให้คนจำรุ่นได้เร็ว) */
-    const BRAND_COLORS = { HP: '#0096D6', Canon: '#CC0000', Epson: '#003399', Brother: '#0067B1', Zebra: '#F58220', Ricoh: '#E60012', Kyocera: '#C8102E', Generic: '#64748B' };
+    const BRAND_COLORS = {
+      HP: '#0096D6', Canon: '#CC0000', Epson: '#003399', Brother: '#0067B1',
+      'Fuji Xerox': '#E60012', Samsung: '#1428A0', Pantum: '#E4002B', Kyocera: '#C8102E',
+      Ricoh: '#E60012', Lexmark: '#0085CA', OKI: '#D0021B', Zebra: '#F58220',
+      TSC: '#00529B', Godex: '#00A057', Xprinter: '#F03C54', 'Star Micronics': '#003C71',
+      Bixolon: '#0067B1', Rongta: '#1E88E5', Citizen: '#0072CE', Generic: '#64748B',
+    };
     function brandColor(brand) { return BRAND_COLORS[brand] || '#4F46E5'; }
     function brandAvatar(brand, cls = 'w-12 h-12 text-lg') {
       const letter = String(brand || '?').trim().charAt(0).toUpperCase() || '?';
