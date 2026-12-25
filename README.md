@@ -180,7 +180,7 @@ python3 tests/loadtest.py http://127.0.0.1:45800/ --users 100 --paths /health,/a
 ## 7. ทดสอบ
 
 ```bash
-# ฝั่ง Python agent (26 tests: IPP encode/parse, mDNS packet parser, HTTP API, CORS, validation,
+# ฝั่ง Python agent (28 tests: IPP encode/parse, mDNS packet parser, HTTP API, CORS, validation,
 # upload, web proxy/allowlist, 100 concurrent requests)
 python3 tests/test_agent.py -v
 
@@ -190,6 +190,18 @@ python3 tests/loadtest.py https://methanam.github.io/printhub-deploy/ --users 10
 # ฝั่ง PowerShell agent: ตรวจ IPP encoder/decoder เทียบ fixture ชุดเดียวกับ Python
 pwsh -File agent/PrintHubAgent.ps1 -SelfTest        # หรือ powershell.exe บน Windows
 ```
+
+### แก้ไข CSS / ธีมสี (สำหรับผู้ดูแล)
+
+CSS ถูก compile ไว้ล่วงหน้า (ไม่มี Tailwind CDN ตอน runtime) — แก้ไฟล์แล้วรัน:
+
+```bash
+npx tailwindcss -c tailwind.config.js -i assets/input.css -o assets/app.css --minify
+```
+
+- `tailwind.config.js` = สีแบรนด์ (hp/canon/epson/...), ฟอนต์, path ของ content (`index.html`)
+- `assets/input.css` = `@tailwind` + สไตล์เฉพาะ (`.btn-big`, `.step-badge`, `.icon-bubble`, ปรับขนาดตัวอักษรให้อ่านง่าย)
+- ธีมสี/ไอคอนทั้งหมดอยู่ใน `index.html` (inline SVG, ไม่มีไฟล์ภาพภายนอก) + ตัวอักษรย่อในวงกลมสีตามยี่ห้อ (`BRAND_COLORS` ใน JS)
 
 ## 8. สถานะการตรวจสอบ (ซื่อสัตย์กับสิ่งที่ยังไม่ได้ทดสอบ)
 
