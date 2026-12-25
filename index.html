@@ -129,6 +129,7 @@
         <div class="flex items-center gap-4">
           <div id="os-detect-pill" class="flex items-center gap-2 text-xs bg-slate-100 text-slate-700 border border-slate-200 px-3 py-2 rounded-full font-medium">
             <span class="w-2 h-2 rounded-full bg-slate-400"></span>
+            <span id="os-detect-icon" class="inline-flex items-center"></span>
             <span id="os-detect-text">กำลังตรวจระบบ…</span>
           </div>
           <div class="h-9 w-9 rounded-full bg-slate-200 flex items-center justify-center text-xs font-bold text-slate-700 border border-slate-300">IT</div>
@@ -270,18 +271,21 @@
                   <span class="text-xs font-medium text-slate-500">ระบบปฏิบัติการของเครื่องนี้:</span>
                   <span id="catalog-os-badge" class="inline-flex items-center px-2 py-0.5 rounded text-[11px] font-semibold bg-emerald-100 text-emerald-800">auto</span>
                 </div>
-                <p id="catalog-os-text" class="text-sm font-bold text-slate-900 mt-0.5">กำลังตรวจสอบ…</p>
+                <div class="flex items-center gap-2 mt-0.5">
+                  <span id="catalog-os-icon" class="inline-flex items-center text-slate-600"></span>
+                  <p id="catalog-os-text" class="text-sm font-bold text-slate-900">กำลังตรวจสอบ…</p>
+                </div>
               </div>
               <div class="text-xs text-slate-500">ตรงเงื่อนไข <span id="printer-count" class="font-bold text-slate-900">0</span> รุ่น</div>
             </div>
             <div class="flex flex-wrap gap-2" id="os-pills">
-              <button data-os="all" class="os-pill px-3.5 py-1.5 rounded-lg text-xs font-medium border transition-all">ทั้งหมด</button>
-              <button data-os="win7-32" class="os-pill px-3.5 py-1.5 rounded-lg text-xs font-medium border transition-all">Windows 7 (32-bit)</button>
-              <button data-os="win7-64" class="os-pill px-3.5 py-1.5 rounded-lg text-xs font-medium border transition-all">Windows 7 (64-bit)</button>
-              <button data-os="win10-64" class="os-pill px-3.5 py-1.5 rounded-lg text-xs font-medium border transition-all">Windows 10 (64-bit)</button>
-              <button data-os="win11-64" class="os-pill px-3.5 py-1.5 rounded-lg text-xs font-medium border transition-all">Windows 11 (64-bit)</button>
-              <button data-os="mac-arm" class="os-pill px-3.5 py-1.5 rounded-lg text-xs font-medium border transition-all">macOS (Apple Silicon)</button>
-              <button data-os="mac-intel" class="os-pill px-3.5 py-1.5 rounded-lg text-xs font-medium border transition-all">macOS (Intel)</button>
+              <button data-os="all" class="os-pill inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-lg text-xs font-medium border transition-all"><svg class="w-4 h-4 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></svg>ทั้งหมด</button>
+              <button data-os="win7-32" class="os-pill inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-lg text-xs font-medium border transition-all"><svg class="w-4 h-4 shrink-0" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M3 5.6 10.4 4.6v6.9H3V5.6Zm8.5-1.2L21 3v8.5h-9.5V4.4ZM3 12.6h7.4v6.9L3 18.5v-5.9Zm8.5 0H21V21l-9.5-1.3v-7.1Z"/></svg>Windows 7 (32-bit)</button>
+              <button data-os="win7-64" class="os-pill inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-lg text-xs font-medium border transition-all"><svg class="w-4 h-4 shrink-0" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M3 5.6 10.4 4.6v6.9H3V5.6Zm8.5-1.2L21 3v8.5h-9.5V4.4ZM3 12.6h7.4v6.9L3 18.5v-5.9Zm8.5 0H21V21l-9.5-1.3v-7.1Z"/></svg>Windows 7 (64-bit)</button>
+              <button data-os="win10-64" class="os-pill inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-lg text-xs font-medium border transition-all"><svg class="w-4 h-4 shrink-0" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M3 5.6 10.4 4.6v6.9H3V5.6Zm8.5-1.2L21 3v8.5h-9.5V4.4ZM3 12.6h7.4v6.9L3 18.5v-5.9Zm8.5 0H21V21l-9.5-1.3v-7.1Z"/></svg>Windows 10 (64-bit)</button>
+              <button data-os="win11-64" class="os-pill inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-lg text-xs font-medium border transition-all"><svg class="w-4 h-4 shrink-0" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M3 5.6 10.4 4.6v6.9H3V5.6Zm8.5-1.2L21 3v8.5h-9.5V4.4ZM3 12.6h7.4v6.9L3 18.5v-5.9Zm8.5 0H21V21l-9.5-1.3v-7.1Z"/></svg>Windows 11 (64-bit)</button>
+              <button data-os="mac-arm" class="os-pill inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-lg text-xs font-medium border transition-all"><svg class="w-4 h-4 shrink-0" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M16.4 1.4c0 1.1-.5 2.2-1.2 3-.7.9-2 1.6-3 1.5-.1-.9.4-2.1 1.1-2.8.7-.8 2-1.5 3.1-1.7zM20.9 17.1c-.5 1.2-.8 1.8-1.5 2.8-1 1.5-2.3 3.4-3.9 3.4-1.5 0-1.9-1-3.9-.9-2 0-2.4 1-3.9 1-1.7 0-2.9-1.7-3.9-3.2-2.7-4.2-2.9-9.1-1.3-11.8 1.2-1.9 3-3 4.7-3 1.8 0 2.9 1 4.3 1 1.4 0 2.3-1 4.3-1 1.5 0 3.2.8 4.3 2.3-3.8 2.1-3.2 7.5.7 9.4z"/></svg>macOS (Apple Silicon)</button>
+              <button data-os="mac-intel" class="os-pill inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-lg text-xs font-medium border transition-all"><svg class="w-4 h-4 shrink-0" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M16.4 1.4c0 1.1-.5 2.2-1.2 3-.7.9-2 1.6-3 1.5-.1-.9.4-2.1 1.1-2.8.7-.8 2-1.5 3.1-1.7zM20.9 17.1c-.5 1.2-.8 1.8-1.5 2.8-1 1.5-2.3 3.4-3.9 3.4-1.5 0-1.9-1-3.9-.9-2 0-2.4 1-3.9 1-1.7 0-2.9-1.7-3.9-3.2-2.7-4.2-2.9-9.1-1.3-11.8 1.2-1.9 3-3 4.7-3 1.8 0 2.9 1 4.3 1 1.4 0 2.3-1 4.3-1 1.5 0 3.2.8 4.3 2.3-3.8 2.1-3.2 7.5.7 9.4z"/></svg>macOS (Intel)</button>
             </div>
           </div>
 
@@ -894,17 +898,33 @@
       void sourceLabel;
     }
 
+    /* ไอคอนระบบปฏิบัติการ (Windows / macOS) — ใช้ทั้งปุ่มกรองและช่องที่ตรวจพบ */
+    const OS_ICON_SVG = {
+      win: '<svg class="w-4 h-4 shrink-0" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M3 5.6 10.4 4.6v6.9H3V5.6Zm8.5-1.2L21 3v8.5h-9.5V4.4ZM3 12.6h7.4v6.9L3 18.5v-5.9Zm8.5 0H21V21l-9.5-1.3v-7.1Z"/></svg>',
+      mac: '<svg class="w-4 h-4 shrink-0" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M16.4 1.4c0 1.1-.5 2.2-1.2 3-.7.9-2 1.6-3 1.5-.1-.9.4-2.1 1.1-2.8.7-.8 2-1.5 3.1-1.7zM20.9 17.1c-.5 1.2-.8 1.8-1.5 2.8-1 1.5-2.3 3.4-3.9 3.4-1.5 0-1.9-1-3.9-.9-2 0-2.4 1-3.9 1-1.7 0-2.9-1.7-3.9-3.2-2.7-4.2-2.9-9.1-1.3-11.8 1.2-1.9 3-3 4.7-3 1.8 0 2.9 1 4.3 1 1.4 0 2.3-1 4.3-1 1.5 0 3.2.8 4.3 2.3-3.8 2.1-3.2 7.5.7 9.4z"/></svg>',
+      other: '<svg class="w-4 h-4 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c3 3.5 3 14.5 0 18M12 3c-3 3.5-3 14.5 0 18"/></svg>',
+    };
+    function osIconSvg(osKey) {
+      const k = String(osKey || '');
+      if (k.startsWith('win')) return OS_ICON_SVG.win;
+      if (k.startsWith('mac')) return OS_ICON_SVG.mac;
+      return OS_ICON_SVG.other;
+    }
+
     function renderOS() {
       const label = state.osLabel.split(' · ')[0];
       $('os-detect-text').textContent = label;
       $('side-os-label').textContent = label;
+      const iconHtml = osIconSvg(state.osKey);
+      if ($('os-detect-icon')) $('os-detect-icon').innerHTML = iconHtml;
+      if ($('catalog-os-icon')) $('catalog-os-icon').innerHTML = iconHtml;
       $('catalog-os-text').textContent = state.osLabel;
       $('catalog-os-badge').textContent = { agent: 'ยืนยันแล้ว', 'client-hints': 'จากเบราว์เซอร์', 'user-agent': 'ประมาณการ' }[state.osSource] || 'auto';
       $('catalog-os-badge').className = 'inline-flex items-center px-2 py-0.5 rounded text-[11px] font-semibold ' +
         (state.osSource === 'agent' ? 'bg-emerald-100 text-emerald-800' : 'bg-amber-100 text-amber-800');
       document.querySelectorAll('.os-pill').forEach(btn => {
         const active = btn.dataset.os === state.osKey || (state.osKey === 'mac-any' && btn.dataset.os === 'mac-arm');
-        btn.className = 'os-pill px-3.5 py-1.5 rounded-lg text-xs border transition-all ' + (active
+        btn.className = 'os-pill inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-lg text-xs border transition-all ' + (active
           ? 'font-semibold border-brand bg-brand text-white shadow-sm'
           : 'font-medium border-slate-200 bg-slate-50 text-slate-600 hover:bg-slate-100 hover:text-slate-900');
       });
