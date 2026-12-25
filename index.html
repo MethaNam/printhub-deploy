@@ -1260,7 +1260,7 @@
     async function startInstall() {
       const spec = modalSpec();
       if (!/^\d{1,3}(\.\d{1,3}){3}$/.test(spec.ip)) { showToast('กรุณากรอก IP ให้ถูกต้อง'); return; }
-      if (!state.agent.connected) { showToast('ยังไม่ได้เชื่อมต่อ Agent'); return; }
+      if (!state.agent.connected) { showToast('ยังไม่ได้เชื่อมต่อโปรแกรมช่วยติดตั้ง'); return; }
 
       $('install-config-area').classList.add('hidden');
       $('install-progress-area').classList.remove('hidden');
@@ -1474,7 +1474,7 @@ lpstat -v "$QUEUE"
     async function uploadDriverFile(file) {
       if (!state.agent.connected) { showToast('ต้องเปิดโปรแกรมช่วยติดตั้งก่อนอัปโหลด'); return; }
       if (file.size > 64 * 1024 * 1024) { showToast('ไฟล์ใหญ่เกิน 64 MB'); return; }
-      showToast('กำลังอัปโหลด ' + file.name + ' ไปยัง driver store…');
+      showToast('กำลังบันทึกไฟล์ ' + file.name + ' ไว้ในเครื่อง…');
       const b64 = await new Promise((resolve, reject) => {
         const fr = new FileReader();
         fr.onload = () => resolve(String(fr.result).split(',')[1] || '');
